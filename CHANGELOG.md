@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.3-husband (Re-pesagem Real da Coxa Direita + Cabelo Traseiro Recolhido no Capuz)
+- **Coxa direita no `Witch's outfit` (`LIGHT_T1_TORSO_0/1.nif`):**
+  - Removidos pesos cruzados (`NPC L Thigh`, `AcaSplitSkirtL1/L2`, `NPC Spine`) e arrasto de pelve nos vértices frontais sobre a coxa direita (`Low_Skirt02`), transferindo diretamente para `NPC R Thigh [RThg]` para a saia subir 1:1 com a perna ao andar, correr e agachar.
+- **Cabelo sob o capuz (`hair1/2/3/drape/`):**
+  - Mechas traseiras (`Y > 3.0, Z < 111.0`) dos 3 cabelos `drape/` recolhidas suavemente para dentro do capuz, mantendo 100% da franja e das mechas frontais intactas e preservando o cabelo longo normal quando sem capuz/capa.
+
 ## v0.3.2-husband (Correção Cirúrgica de Clipping na Coxa Direita e Capuz)
 - **Coxa direita no `Witch's outfit` (`LIGHT_T1_TORSO_0/1.nif` + `SplitSkirt.xml` + `BrownStockings`):**
   - Folga radial suave aplicada em `Low_Skirt02` sobre a coxa direita (`min_gap >= 1.35` sobre corpo + meia rendada).
