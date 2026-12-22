@@ -20,9 +20,8 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 ### Ecossistema UNP / BHUNP + Física Corporal
 - [**BHUNP (UUNP Next Generation) SSE**](https://www.nexusmods.com/skyrimspecialedition/mods/31126) *(corpo base UNP com física 3BBB/SMP para NPCs e armaduras)*
 - [**CBPC - Physics with Collisions for SSE and VR**](https://www.nexusmods.com/skyrimspecialedition/mods/21224) *(física corporal leve e suave; opcional se escolher SMP puro no FOMOD do BHUNP)*
-- [**BHUNP Skyrim Vanilla Outfits**](https://www.nexusmods.com/skyrimspecialedition/mods/116403) *(conversão BodySlide de todas as armaduras vanilla + DLCs para BHUNP)*
-  - *Alternativa pronta (sem precisar rodar BodySlide):* [**BHUNP Skyrim Vanilla Outfits and CC AE - Pre-Built**](https://www.nexusmods.com/skyrimspecialedition/mods/129705)
-- [**BodySlide and Outfit Studio**](https://www.nexusmods.com/skyrimspecialedition/mods/201) *(necessário apenas se quiser dar Batch Build no BHUNP / armaduras vanilla)*
+- [**BodySlide and Outfit Studio**](https://www.nexusmods.com/skyrimspecialedition/mods/201) *(para dar Batch Build no BHUNP e em eventuais pacotes de armaduras BHUNP)*
+- *(Opcional)* **Armaduras Vanilla para BHUNP:** na própria página do [**BHUNP (#31126)**](https://www.nexusmods.com/skyrimspecialedition/mods/31126), abra **Requirements → Mods requiring this file** ou pesquise [**BHUNP Vanilla Outfits no Nexus**](https://www.nexusmods.com/games/skyrimspecialedition/mods?keyword=BHUNP+Vanilla+Outfits) *(muitos pacotes exigem estar logado com filtro "Adult Content" ativado no Nexus)*.
 
 ### Recomendados (Co-op e Cabelos com Capuzes)
 - [**Skyrim Together Reborn**](https://www.nexusmods.com/skyrimspecialedition/mods/69993) *(co-op — manter a mesma versão e ordem de carga em todos os PCs)*
@@ -64,7 +63,7 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 2. **Instale o ecossistema UNP / BHUNP no MO2:**
    - [**BHUNP (UUNP Next Generation) SSE**](https://www.nexusmods.com/skyrimspecialedition/mods/31126) *(no FOMOD, selecione `BHUNP 3BBB` e `SMP` ou `CBPC + SMP`)*.
    - [**CBPC - Physics with Collisions**](https://www.nexusmods.com/skyrimspecialedition/mods/21224) *(se escolheu `CBPC + SMP` no BHUNP)*.
-   - [**BHUNP Skyrim Vanilla Outfits**](https://www.nexusmods.com/skyrimspecialedition/mods/116403) *(+ [**BodySlide**](https://www.nexusmods.com/skyrimspecialedition/mods/201) para dar Batch Build no preset `UNP`)* **ou** a versão pronta [**Pre-Built**](https://www.nexusmods.com/skyrimspecialedition/mods/129705).
+   - *(Opcional)* Se quiser que todas as armaduras vanilla tenham física BHUNP, baixe um pacote de [**BHUNP Vanilla Outfits**](https://www.nexusmods.com/games/skyrimspecialedition/mods?keyword=BHUNP+Vanilla+Outfits) e dê Batch Build no [**BodySlide**](https://www.nexusmods.com/skyrimspecialedition/mods/201) usando o preset `UNP` *(com `HDT-SMP Vanilla Armors`, as armaduras vanilla já funcionam sem precisar desse passo)*.
 3. **Instale os dois ZIPs UNP/BHUNP da Acalypha** da pre-release [**v0.3.0-husband**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.3.0-husband):
    - **Mod 1 (`appearance`):** no FOMOD, escolha **Eu jogo como Acalypha (Solo e Co-op)** no PC da jogadora e **Eu jogo com outro personagem (Co-op Viewer)** no PC dos amigos.
    - **Mod 2 (`items`):** instalação direta.
