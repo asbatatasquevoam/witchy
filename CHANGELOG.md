@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.5-husband (Slots `31 Hair` + `41 LongHair` no Capuz do Shearling Outfit)
+- **`AcalyphaItems.esp`:** adicionados os slots `31 (Hair)` e `41 (LongHair)` (mantendo o slot `59`) no `BOD2` de `KNMP_Armor2` (`Shearling outfit`) e `KNMP_HoodAA` (`HHHoodOn_0/1.nif`), sem afetar `KNMP_Armor4` (`Shearling outfit hoodless`).
+  - Ativa o **Hood Mode** nativo do **Dynamic Helmet Hair** (mantém a franja/frente do rosto dentro do capuz e corta 100% da parte traseira do cabelo em qualquer cabelo) e o ocultamento vanilla quando sem Dynamic Helmet Hair.
+
 ## v0.3.4-husband (Re-rig Completo da Coxa Direita no `HHChest_0/1.nif` — Shearling Outfit)
 - **Pesos e ossos refeitos em todos os 6 shapes da saia de `HHChest_0/1.nif`** (`UNP_chest`, `UNP_fur`, `UNP_furBack`, `UNP_chainFront`, `UNP_chainBack`, `UNP_chainRings`):
   - Removidos 100% dos pesos de `NPC R Calf` / `AcaRobeEnd0/1` (que puxavam a saia para trás através da coxa ao agachar) e pesos cruzados de `NPC L Thigh` / `AcaRobeLeft0/1`.
