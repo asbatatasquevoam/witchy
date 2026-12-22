@@ -19,7 +19,7 @@ import build_v01_beta as bv
 REPO = SCRATCH / "witchy_v02"
 WS = pathlib.Path(r"C:\Users\cesar\Desktop\Mod da Princesa")
 ITEMS = REPO / "items"
-MOD1 = REPO / "mod1_appearance_body"
+MOD1 = REPO / "appearance"
 
 
 def main():

@@ -4,7 +4,7 @@ Estrutura separada em **dois mods independentes** para Skyrim Special Edition / 
 
 ## Estrutura do Repositório
 
-### 1. `mod1_appearance_body/` — Acalypha: Aparência e Corpo (CBBE BodySlide)
+### 1. `appearance/` — Acalypha: Aparência e Corpo (CBBE BodySlide)
 - **Corpo oficial `CBBE Body Physics`** ajustado matematicamente às proporções da Acalypha original, com bake 3D completo UNP→CBBE (pele porcelana, tanquinho, coluna 3D, pés porcelana, antebraços e mãos escuras) e costuras `NeckSeam`/`WristSize`/`AnkleSize` fechadas.
 - **Unhas longas de bruxa** enxertadas nas mãos CBBE (sem clipping em punho fechado e preservadas no Batch Build via `AcalyphaHandsNails.nif`).
 - **BodySlide oficial (137 sliders):** `Acalypha - Body (CBBE).osp`, grupo `Acalypha Body` e preset `Acalypha - Original Proportions (CBBE)` registrado em todos os grupos vanilla CBBE e HDT-SMP.
