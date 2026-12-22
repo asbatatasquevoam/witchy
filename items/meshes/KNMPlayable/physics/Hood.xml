@@ -2,15 +2,16 @@
 <system>
   <bone name="NPC Head [Head]"/>
   <bone name="NPC Neck [Neck]"/>
+  <bone name="NPC Spine2 [Spn2]"/>
   <per-triangle-shape name="Hood">
     <shared>internal</shared>
-    <margin>0.28</margin>
+    <margin>0.42</margin>
     <tag>AcalyphaShoulders</tag>
     <can-collide-with-tag>AcalyphaHair</can-collide-with-tag>
   </per-triangle-shape>
   <per-triangle-shape name="FurHood">
     <shared>internal</shared>
-    <margin>0.28</margin>
+    <margin>0.42</margin>
     <tag>AcalyphaShoulders</tag>
     <can-collide-with-tag>AcalyphaHair</can-collide-with-tag>
   </per-triangle-shape>

@@ -42,7 +42,7 @@ Function Initialize()
         ShearlingFur = Game.GetFormFromFile(0x110A, gear)
         LegacyWitch = Game.GetFormFromFile(0x1102, gear)
         LegacyRobe = Game.GetFormFromFile(0x1104, gear)
-        LegacyHoodless = Game.GetFormFromFile(0x1101, gear)
+        LegacyHoodless = Game.GetFormFromFile(0x1103, gear)
     Else
         WitchCloak = None
         WitchFur = None

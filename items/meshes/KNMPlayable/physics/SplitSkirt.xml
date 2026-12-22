@@ -95,7 +95,7 @@
       <linearEquilibrium x="0" y="0" z="0"/>
       <angularLowerLimit x="-0.14" y="-0.17" z="-0.0924"/>
       <angularUpperLimit x="0.14" y="0.17" z="0.0924"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -109,9 +109,9 @@
       <linearStiffness x="16" y="16" z="26"/>
       <linearDamping x="1.9" y="1.9" z="2.5"/>
       <linearEquilibrium x="0" y="0" z="0"/>
-      <angularLowerLimit x="-0.55" y="-0.45" z="-0.20"/>
-      <angularUpperLimit x="0.55" y="0.45" z="0.20"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularLowerLimit x="-1.35" y="-0.90" z="-0.35"/>
+      <angularUpperLimit x="1.35" y="0.90" z="0.35"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -123,9 +123,9 @@
       <linearStiffness x="16" y="16" z="26"/>
       <linearDamping x="1.9" y="1.9" z="2.5"/>
       <linearEquilibrium x="0" y="0" z="0"/>
-      <angularLowerLimit x="-0.55" y="-0.45" z="-0.20"/>
-      <angularUpperLimit x="0.55" y="0.45" z="0.20"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularLowerLimit x="-1.35" y="-0.90" z="-0.35"/>
+      <angularUpperLimit x="1.35" y="0.90" z="0.35"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -139,9 +139,9 @@
       <linearStiffness x="16" y="16" z="26"/>
       <linearDamping x="1.9" y="1.9" z="2.5"/>
       <linearEquilibrium x="0" y="0" z="0"/>
-      <angularLowerLimit x="-0.55" y="-0.45" z="-0.20"/>
-      <angularUpperLimit x="0.55" y="0.45" z="0.20"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularLowerLimit x="-1.35" y="-0.90" z="-0.35"/>
+      <angularUpperLimit x="1.35" y="0.90" z="0.35"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -153,9 +153,9 @@
       <linearStiffness x="16" y="16" z="26"/>
       <linearDamping x="1.9" y="1.9" z="2.5"/>
       <linearEquilibrium x="0" y="0" z="0"/>
-      <angularLowerLimit x="-0.55" y="-0.45" z="-0.20"/>
-      <angularUpperLimit x="0.55" y="0.45" z="0.20"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularLowerLimit x="-1.35" y="-0.90" z="-0.35"/>
+      <angularUpperLimit x="1.35" y="0.90" z="0.35"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -171,7 +171,7 @@
       <linearEquilibrium x="0" y="0" z="0"/>
       <angularLowerLimit x="-0.215" y="-0.255" z="-0.1419"/>
       <angularUpperLimit x="0.215" y="0.255" z="0.1419"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -185,7 +185,7 @@
       <linearEquilibrium x="0" y="0" z="0"/>
       <angularLowerLimit x="-0.215" y="-0.255" z="-0.1419"/>
       <angularUpperLimit x="0.215" y="0.255" z="0.1419"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -201,7 +201,7 @@
       <linearEquilibrium x="0" y="0" z="0"/>
       <angularLowerLimit x="-0.215" y="-0.255" z="-0.1419"/>
       <angularUpperLimit x="0.215" y="0.255" z="0.1419"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -215,7 +215,7 @@
       <linearEquilibrium x="0" y="0" z="0"/>
       <angularLowerLimit x="-0.215" y="-0.255" z="-0.1419"/>
       <angularUpperLimit x="0.215" y="0.255" z="0.1419"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -229,9 +229,9 @@
       <linearStiffness x="16" y="16" z="26"/>
       <linearDamping x="1.9" y="1.9" z="2.5"/>
       <linearEquilibrium x="0" y="0" z="0"/>
-      <angularLowerLimit x="-0.55" y="-0.45" z="-0.20"/>
-      <angularUpperLimit x="0.55" y="0.45" z="0.20"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularLowerLimit x="-1.35" y="-0.90" z="-0.35"/>
+      <angularUpperLimit x="1.35" y="0.90" z="0.35"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -243,16 +243,16 @@
       <linearStiffness x="16" y="16" z="26"/>
       <linearDamping x="1.9" y="1.9" z="2.5"/>
       <linearEquilibrium x="0" y="0" z="0"/>
-      <angularLowerLimit x="-0.55" y="-0.45" z="-0.20"/>
-      <angularUpperLimit x="0.55" y="0.45" z="0.20"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularLowerLimit x="-1.35" y="-0.90" z="-0.35"/>
+      <angularUpperLimit x="1.35" y="0.90" z="0.35"/>
+      <angularStiffness x="14" y="14" z="16"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
   </constraint-group>
   <per-vertex-shape name="Low_Skirt02">
     <shared>internal</shared>
-    <margin>0.22</margin>
+    <margin>0.32</margin>
     <tag>AcalyphaSkirtPanel</tag>
     <can-collide-with-tag>AcalyphaWaist</can-collide-with-tag>
     <can-collide-with-tag>AcalyphaBodyCol</can-collide-with-tag>

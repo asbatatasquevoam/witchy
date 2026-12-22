@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.2-husband (Correção Cirúrgica de Clipping na Coxa Direita e Capuz)
+- **Coxa direita no `Witch's outfit` (`LIGHT_T1_TORSO_0/1.nif` + `SplitSkirt.xml` + `BrownStockings`):**
+  - Folga radial suave aplicada em `Low_Skirt02` sobre a coxa direita (`min_gap >= 1.35` sobre corpo + meia rendada).
+  - Pesos de `AcaSplitSkirtFront*`/`SkirtFBone03` nos vértices frontais da coxa direita transferidos para `NPC R Thigh [RThg]` para a saia acompanhar a perna ao agachar.
+  - Adicionado `StockingsCollision.xml` em `BrownStockings_0/1.nif` (`tag AcalyphaBodyCol`, `margin 0.35`) e suavizado `SplitSkirt.xml` (`angularStiffness 42 → 14`, limite angular `±1.35 rad`).
+- **Cabelo atrás do capuz (`HHHoodOn_0/1.nif` + `Hood.xml` + `Feathers.xml` + `AcalyphaHairSwitch.pex`):**
+  - Expandida suavemente a parte traseira do capuz (`+1.4` em `+Y`), reforçado `Hood.xml` (`margin 0.42`) e adicionada colisão contra `AcalyphaHair` em `Feathers.xml`.
+  - Incluído `Witch's outfit` (`0x1103`) no `AcalyphaHairSwitch.pex` para ativar o cabelo `drape/` automaticamente nos 3 sets.
+
 ## v0.3.1-husband (Física Faster HDT-SMP nas Roupas + Colisão de Coxa e Capuz)
 - **Física Faster HDT-SMP restaurada em todos os outfits de `items/`:**
   - Portados todos os 16 NIFs UNP com ossos de física HDT-SMP para `items/meshes/KNMPlayable/armor1..3/` + 12 XMLs de física em `items/meshes/KNMPlayable/physics/` (`WitchCloak.xml`, `Hood.xml`, `ShoulderCape.xml`, `WitchSkirt.xml`, `Mantle.xml`, `Robe.xml`, `Feathers.xml`, `SplitSkirt.xml`, `Tunic.xml`, etc.).
