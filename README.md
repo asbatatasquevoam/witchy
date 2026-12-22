@@ -21,7 +21,6 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 - [**BHUNP (UUNP Next Generation) SSE**](https://www.nexusmods.com/skyrimspecialedition/mods/31126) *(corpo base UNP com física 3BBB/SMP para NPCs e armaduras)*
 - [**CBPC - Physics with Collisions for SSE and VR**](https://www.nexusmods.com/skyrimspecialedition/mods/21224) *(física corporal leve e suave; opcional se escolher SMP puro no FOMOD do BHUNP)*
 - [**BodySlide and Outfit Studio**](https://www.nexusmods.com/skyrimspecialedition/mods/201) *(para dar Batch Build no BHUNP e em eventuais pacotes de armaduras BHUNP)*
-- *(Opcional)* **Armaduras Vanilla para BHUNP:** na própria página do [**BHUNP (#31126)**](https://www.nexusmods.com/skyrimspecialedition/mods/31126), abra **Requirements → Mods requiring this file** ou pesquise [**BHUNP Vanilla Outfits no Nexus**](https://www.nexusmods.com/games/skyrimspecialedition/mods?keyword=BHUNP+Vanilla+Outfits) *(muitos pacotes exigem estar logado com filtro "Adult Content" ativado no Nexus)*.
 
 ### Recomendados (Co-op e Cabelos com Capuzes)
 - [**Skyrim Together Reborn**](https://www.nexusmods.com/skyrimspecialedition/mods/69993) *(co-op — manter a mesma versão e ordem de carga em todos os PCs)*
