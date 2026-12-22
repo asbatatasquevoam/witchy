@@ -2,25 +2,32 @@
 
 Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / Anniversary Edition**, dividida em **dois mods independentes** com corpo **UNP 4K nativo** (compatível com **BHUNP / UUNP** e **Faster HDT-SMP**), sem dependência de CBBE.
 
-> **Branch ativa:** [`husband`](https://github.com/asbatatasquevoam/witchy/tree/husband)
+> **Pre-release da branch `husband` (pronta para MO2):** [**v0.3.0-husband**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.3.0-husband)
+> - **Mod 1 (Aparência + Corpo UNP 4K):** [Acalypha.-.1.Appearance.UNP-BHUNP.v0.3.0-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.3.0-husband/Acalypha.-.1.Appearance.UNP-BHUNP.v0.3.0-husband.zip)
+> - **Mod 2 (Roupas UNP + Cajado + Magias):** [Acalypha.-.2.Items.UNP-BHUNP.v0.3.0-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.3.0-husband/Acalypha.-.2.Items.UNP-BHUNP.v0.3.0-husband.zip)
 
 ---
 
-## Requisitos
+## Requisitos e Links de Download (Nexus Mods)
 
-### Obrigatórios
+### Obrigatórios (Base)
 - **Skyrim Special Edition / AE** `1.7.104` (Steam)
-- **SKSE64** `2.3.1` *(exigido pelo plugin `AcalyphaPeer168.dll` no co-op)*
-- **XP32 Maximum Skeleton Special Extended (XPMSE)**
-- **RaceMenu** *(para os 6 presets `.jslot`)*
-- **Faster HDT-SMP** *(física dos cabelos e variantes drape)*
+- [**SKSE64**](https://skse.silverlock.org/) `2.3.1` *(exigido pelo plugin `AcalyphaPeer168.dll` no co-op)*
+- [**XP32 Maximum Skeleton Special Extended (XPMSSE)**](https://www.nexusmods.com/skyrimspecialedition/mods/1988)
+- [**RaceMenu**](https://www.nexusmods.com/skyrimspecialedition/mods/19080) *(para os 6 presets `.jslot`)*
+- [**FSMP - Faster HDT-SMP**](https://www.nexusmods.com/skyrimspecialedition/mods/57339) *(física dos cabelos e variantes drape)*
 
-### Recomendados para UNP / BHUNP + Física Corporal
-- **BHUNP (UUNP Next Generation) SSE** *(corpo base UNP com física 3BBB/SMP para NPCs e armaduras)*
-- **CBPC - Physics with Collisions for SSE and VR** *(ou usar o modo Faster HDT-SMP incluso no BHUNP)*
-- **BHUNP Vanilla Armors** + **BodySlide and Outfit Studio** *(para alinhar todas as armaduras vanilla ao shape UNP/BHUNP com física)*
-- **Skyrim Together Reborn** *(para jogar em co-op — mesma versão e ordem de carga em todos os PCs)*
-- **Dynamic Helmet Hair** + **Hair Suppression Fix** *(melhor encaixe de cabelos com capuzes)*
+### Ecossistema UNP / BHUNP + Física Corporal
+- [**BHUNP (UUNP Next Generation) SSE**](https://www.nexusmods.com/skyrimspecialedition/mods/31126) *(corpo base UNP com física 3BBB/SMP para NPCs e armaduras)*
+- [**CBPC - Physics with Collisions for SSE and VR**](https://www.nexusmods.com/skyrimspecialedition/mods/21224) *(física corporal leve e suave; opcional se escolher SMP puro no FOMOD do BHUNP)*
+- [**BHUNP Skyrim Vanilla Outfits**](https://www.nexusmods.com/skyrimspecialedition/mods/116403) *(conversão BodySlide de todas as armaduras vanilla + DLCs para BHUNP)*
+  - *Alternativa pronta (sem precisar rodar BodySlide):* [**BHUNP Skyrim Vanilla Outfits and CC AE - Pre-Built**](https://www.nexusmods.com/skyrimspecialedition/mods/129705)
+- [**BodySlide and Outfit Studio**](https://www.nexusmods.com/skyrimspecialedition/mods/201) *(necessário apenas se quiser dar Batch Build no BHUNP / armaduras vanilla)*
+
+### Recomendados (Co-op e Cabelos com Capuzes)
+- [**Skyrim Together Reborn**](https://www.nexusmods.com/skyrimspecialedition/mods/69993) *(co-op — manter a mesma versão e ordem de carga em todos os PCs)*
+- [**Dynamic Helmet Hair**](https://www.nexusmods.com/skyrimspecialedition/mods/201462) *(ajusta o cabelo dinamicamente sob capuzes/elmos abertos)*
+- [**Hair Suppression Fix**](https://www.nexusmods.com/skyrimspecialedition/mods/179400) *(corrige ocultação de cabelos SMP multi-slot sob elmos/capuzes)*
 
 ---
 
@@ -52,13 +59,13 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 1. **Desative todos os mods CBBE no MO2:**
    - `Caliente's Beautiful Bodies Enhancer -CBBE-`
    - `HDT-SMP Vanilla Armors CBBE fix`
-   - Quaisquer presets ou outputs antigos de BodySlide CBBE (`Different Bodies - CBBE BodySlide Presets`, `BodySlide HDT`, e limpe meshes antigos de `Overwrite` se houver).
+   - Quaisquer presets ou outputs antigos de BodySlide CBBE (`Different Bodies - CBBE BodySlide Presets`, `BodySlide HDT`, `Acalypha BodySlide Output` e meshes antigos em `Overwrite`).
    - Versões antigas CBBE da Acalypha.
 2. **Instale o ecossistema UNP / BHUNP no MO2:**
-   - **BHUNP (UUNP Next Generation) SSE** (no FOMOD, selecione **SMP / Faster HDT-SMP** ou **CBPC + SMP** e corpo **BHUNP 3BBB**).
-   - **CBPC - Physics with Collisions for SSE and VR** *(se escolheu CBPC no BHUNP)*.
-   - **BodySlide and Outfit Studio** *(ative no MO2 se quiser dar Batch Build nas armaduras vanilla BHUNP)*.
-3. **Instale os dois novos ZIPs UNP/BHUNP da Acalypha:**
+   - [**BHUNP (UUNP Next Generation) SSE**](https://www.nexusmods.com/skyrimspecialedition/mods/31126) *(no FOMOD, selecione `BHUNP 3BBB` e `SMP` ou `CBPC + SMP`)*.
+   - [**CBPC - Physics with Collisions**](https://www.nexusmods.com/skyrimspecialedition/mods/21224) *(se escolheu `CBPC + SMP` no BHUNP)*.
+   - [**BHUNP Skyrim Vanilla Outfits**](https://www.nexusmods.com/skyrimspecialedition/mods/116403) *(+ [**BodySlide**](https://www.nexusmods.com/skyrimspecialedition/mods/201) para dar Batch Build no preset `UNP`)* **ou** a versão pronta [**Pre-Built**](https://www.nexusmods.com/skyrimspecialedition/mods/129705).
+3. **Instale os dois ZIPs UNP/BHUNP da Acalypha** da pre-release [**v0.3.0-husband**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.3.0-husband):
    - **Mod 1 (`appearance`):** no FOMOD, escolha **Eu jogo como Acalypha (Solo e Co-op)** no PC da jogadora e **Eu jogo com outro personagem (Co-op Viewer)** no PC dos amigos.
    - **Mod 2 (`items`):** instalação direta.
 4. **Ordem de Plugins (lado direito do MO2):** mantenha `AcalyphaAppearance.esp` acima de `AcalyphaItems.esp` na **mesma ordem em todos os PCs**.
