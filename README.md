@@ -2,9 +2,9 @@
 
 Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / Anniversary Edition**, dividida em **dois mods independentes** com corpo **UNP 4K nativo** (compatível com **BHUNP / UUNP** e **Faster HDT-SMP**), sem dependência de CBBE.
 
-> **Pre-release da branch `husband` (pronta para MO2):** [**v0.3.0-husband**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.3.0-husband)
-> - **Mod 1 (Aparência + Corpo UNP 4K):** [Acalypha.-.1.Appearance.UNP-BHUNP.v0.3.0-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.3.0-husband/Acalypha.-.1.Appearance.UNP-BHUNP.v0.3.0-husband.zip)
-> - **Mod 2 (Roupas UNP + Cajado + Magias):** [Acalypha.-.2.Items.UNP-BHUNP.v0.3.0-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.3.0-husband/Acalypha.-.2.Items.UNP-BHUNP.v0.3.0-husband.zip)
+> **Pre-release da branch `husband` (pronta para MO2):** [**v0.3.6-husband**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.3.6-husband)
+> - **Mod 1 (Aparência + Corpo UNP 4K):** [Acalypha.-.1.Appearance.UNP-BHUNP.v0.3.6-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.3.6-husband/Acalypha.-.1.Appearance.UNP-BHUNP.v0.3.6-husband.zip)
+> - **Mod 2 (Roupas UNP + Cajado + Magias):** [Acalypha.-.2.Items.UNP-BHUNP.v0.3.6-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.3.6-husband/Acalypha.-.2.Items.UNP-BHUNP.v0.3.6-husband.zip)
 
 ---
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.6-husband (Correção definitiva dos Cabelos da Acalypha `SBP_131_HAIR` + `HHChest` Estático)
+- **Cabelos da Acalypha (`hair1/2/3`, normais e `drape/`):**
+  - Corrigido o `BSDismemberSkinInstance` de `31 (0x001F — slot de armadura/peruca)` para **`131 (0x0083 — SBP_131_HAIR)`** em `hair1`, `hair2` e variantes `hairHL`/`drape`. Agora todos os cabelos da Acalypha são ocultados/recortados corretamente por qualquer capuz/capacete (inclusive no **Hood Mode** do Dynamic Helmet Hair), igual aos cabelos vanilla e KS Hairdos.
+- **Vestido `Shearling outfit` (`HHChest_0.nif` e `HHChest_1.nif`):**
+  - Removida a física HDT-SMP (`Robe.xml`) de `HHChest_0/1.nif` e remapeados 100% dos pesos de `AcaRobe*` diretamente nos ossos do esqueleto (`NPC R Thigh`, `NPC L Thigh`, `NPC Pelvis`), eliminando o clipping na coxa direita ao andar, correr e agachar.
+
 ## v0.3.5-husband (Slots `31 Hair` + `41 LongHair` no Capuz do Shearling Outfit)
 - **`AcalyphaItems.esp`:** adicionados os slots `31 (Hair)` e `41 (LongHair)` (mantendo o slot `59`) no `BOD2` de `KNMP_Armor2` (`Shearling outfit`) e `KNMP_HoodAA` (`HHHoodOn_0/1.nif`), sem afetar `KNMP_Armor4` (`Shearling outfit hoodless`).
   - Ativa o **Hood Mode** nativo do **Dynamic Helmet Hair** (mantém a franja/frente do rosto dentro do capuz e corta 100% da parte traseira do cabelo em qualquer cabelo) e o ocultamento vanilla quando sem Dynamic Helmet Hair.
