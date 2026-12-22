@@ -1,0 +1,47 @@
+ACALYPHA   /   ITEMS ONLY                                     1.2.5
+Skyrim Special Edition
+
+INSTALL
+Install the ZIP as a separate mod in MO2 and enable AcalyphaItems.esp.
+You can keep AcalyphaAppearance.esp and your chosen appearance package enabled.
+This pack includes no RaceMenu presets or player skin override.
+
+If you used Items Only 1.2.4, take off the old wearable body first,
+close the inventory and wait for the normal body to return. Make a
+separate save. Exit Skyrim and replace the previous Items Only mod
+in MO2 so the old equipment script is removed. Keep only one version active.
+
+Use this on a character that does not depend on the older KNMPlayable
+bundle. The separate plugin supplies new copies of the items. It does
+not transfer items or learned spells from a save using the older bundle.
+Avoid loading both gear packs together. Keep a backup of existing saves.
+
+CRAFTING
+Use a tanning rack. Each of the 11 recipes costs one leather strip.
+
+  Royal outfit                     No cape or shoulder pelt
+  Royal outfit capeless            Keeps the pelt
+  Royal outfit peltless            Keeps the cape
+  Shearling outfit                 Hooded
+  Shearling outfit hoodless        No hood
+  Witch's outfit                   Tall boots
+  Witch's outfit unshod            Bare feet
+  Skull of the Ominous King        Enchanted staff
+  Spell tome: Umbral               Teaches Prismatic Beam
+  Spell tome: Ominousness          Teaches Stranglehold
+  Spell tome: Ragnarök             Teaches Umbral Mass
+
+The three spell scripts, spell effects, staff enchantment and all original
+equipment meshes and textures are included. The Umbral Orb is an
+internal magic object.
+
+The outfits retain their original fit. They can change how the body looks
+while worn. No clothing priority patch is needed.
+The separate appearance mod's hair switch checks older AcalyphaGear IDs.
+It will not automatically drape hair for these outfits.
+
+For Skyrim Together testing use the same items pack and matching plugin
+order on both computers. The archive was checked offline. In-game visuals
+and synchronization with a second client are unverified.
+
+Original Acalypha assets by Teylin and Mr.Cat of KumoNekoMods.
