@@ -28,16 +28,18 @@ def main():
     hn_shapes = [hn.strings[struct.unpack_from("<i", bd, 0)[0]] for bt, bd in hn.blocks if bt == "BSTriShape"]
     print("  Actual shapes in AcalyphaHandsNails.nif:", hn_shapes)
 
-    print("\n=== 2. CHECK ALL 6 .jslot PRESETS ===")
-    for jp in sorted((ST1 / "00_Core/SKSE/Plugins/CharGen/Presets").glob("*.jslot")):
-        jd = json.loads(jp.read_text(encoding="utf-8"))
-        act = jd["actor"]
-        active_tints = [(t["index"], hex(t["color"]), pathlib.Path(t["texture"]).name)
-                        for t in jd["tintInfo"] if (t["color"] >> 24) > 0]
-        print(f"  {jp.name}: hairColor=0x{act['hairColor']:06X} weight={act['weight']} active_tints={len(active_tints)}")
-        if jp.name.startswith("Acalypha 1"):
-            for at in active_tints:
-                print("    ", at)
+    print("\n=== 2. CHECK WITCH RACEMENU PRESET ===")
+    presets = ST1 / "00_Core/SKSE/Plugins/CharGen/Presets"
+    jp = presets / "Witch.jslot"
+    if list(presets.glob("*.jslot")) != [jp]:
+        raise ValueError("Expected only Witch.jslot in the RaceMenu presets folder")
+    jd = json.loads(jp.read_text(encoding="utf-8"))
+    act = jd["actor"]
+    active_tints = [(t["index"], hex(t["color"]), pathlib.Path(t["texture"]).name)
+                    for t in jd["tintInfo"] if (t["color"] >> 24) > 0]
+    print(f"  {jp.name}: hairColor=0x{act['hairColor']:06X} weight={act['weight']} active_tints={len(active_tints)}")
+    for at in active_tints:
+        print("    ", at)
 
     print("\n=== 3. CHECK TEXTURE CLOSURE IN MOD 1 & MOD 2 NIFS ===")
     for lbl, core in (("Mod1", ST1 / "00_Core"), ("Mod2", ST2)):

@@ -13,7 +13,7 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 - **SKSE64** `2.3.1` *(exigido pelo plugin `AcalyphaPeer168.dll` no co-op)*
 - **CBBE** (*Caliente's Beautiful Bodies Enhancer*)
 - **XP32 Maximum Skeleton Special Extended (XPMSE)**
-- **RaceMenu** *(para os 6 presets `.jslot`)*
+- **RaceMenu** *(para carregar o preset `Witch.jslot`)*
 - **Faster HDT-SMP** *(física dos cabelos)*
 
 ### Recomendados / Opcionais
@@ -26,12 +26,12 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 
 ## Estrutura do Projeto 
 
-### 1. `appearance/` — Aparência, Corpo CBBE e Presets (`AcalyphaAppearance.esp`)
+### 1. `appearance/` — Aparência, Corpo CBBE e preset Witch (`AcalyphaAppearance.esp`)
 - **Corpo `CBBE Body Physics` ajustado** matematicamente para as proporções da Acalypha original, com costuras de `NeckSeam`, `WristSize` e `AnkleSize` calibradas para Weight 0–100.
 - **Texturas 3D bakeadas (UNP → CBBE):** pele porcelana, tanquinho e relevo 3D da coluna no normal map (`_msn`), pés porcelana e antebraços/mãos escuras.
 - **Unhas longas de bruxa** enxertadas nas mãos CBBE (pontas calibradas para não atravessar a mão em punho fechado e preservadas no Batch Build via `AcalyphaHandsNails.nif`).
 - **Rosto, olhos rúnicos brilhantes (azul e branco), sobrancelhas e 3 estilos de cabelo (+ variantes *drape*)** com física Faster HDT-SMP.
-- **6 presets RaceMenu (`.jslot`)** limpos (cabelo preto carvão `0x202424`, sem warpaints vanilla).
+- **Preset Witch para RaceMenu** com o rosto de [Witch](https://github.com/capuccinoaddict/witch), cabelo 3 preto e olhos azuis. As malhas já incluem os ajustes dos olhos e dos lábios.
 - **BodySlide oficial (137 sliders):** grupo `Acalypha Body` e preset `Acalypha - Original Proportions (CBBE)` registrado em todos os grupos vanilla CBBE e HDT-SMP.
 - **Suporte nativo a Skyrim Together Reborn:** `AcalyphaPeer168.dll` + `AcalyphaPeerAppearance.pex` inclusos no núcleo (`00_Core`) para visibilidade entre jogadores sem Dark Face Bug e sem crash no RaceMenu.
 
@@ -50,14 +50,14 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 
 ## Instalação no MO2
 
-1. Desative/remova versões antigas da Acalypha (não misture `AcalyphaGear.esp` antigo com `AcalyphaItems.esp`).
+1. Ao atualizar no MO2, substitua a instalação anterior de `appearance` para remover os seis presets antigos. Desative/remova versões antigas da Acalypha (não misture `AcalyphaGear.esp` antigo com `AcalyphaItems.esp`).
 2. Instale os **dois ZIPs** da última Release no MO2:
    - **Mod 1 (`appearance`):** no instalador FOMOD, escolha:
      - **Eu jogo como Acalypha (Solo e Co-op)** → no PC de quem joga com a personagem.
      - **Eu jogo com outro personagem (Co-op Viewer)** → nos PCs dos amigos (mantém o corpo deles intacto e exibe a Acalypha nos jogadores remotos).
    - **Mod 2 (`items`):** instalação direta.
 3. Na aba **Plugins** (lado direito do MO2), mantenha `AcalyphaAppearance.esp` acima de `AcalyphaItems.esp` na **mesma ordem em todos os PCs**.
-4. No jogo, abra o RaceMenu (`showracemenu`), aba **Presets** (`F9`), e carregue um dos 6 presets `Acalypha 1..6` (raça recomendada: **Nord**, sexo feminino, peso 0).
+4. No jogo, abra o RaceMenu (`showracemenu`), aba **Presets** (`F9`), e carregue **Witch** em uma personagem nórdica com peso 0. Não é preciso importar `Acalypha_Sculpt.nif`.
 
 ---
 
@@ -85,7 +85,7 @@ Os meshes já funcionam direto após a instalação, mas se quiser alinhar **tod
 
 ```text
 witchy/
-├── appearance/   # Mod 1: AcalyphaAppearance.esp, corpo CBBE, texturas, cabelos HDT-SMP, presets, DLL/scripts co-op e FOMOD
+├── appearance/   # Mod 1: AcalyphaAppearance.esp, corpo CBBE, texturas, cabelos HDT-SMP, preset Witch, DLL/scripts co-op e FOMOD
 ├── items/        # Mod 2: AcalyphaItems.esp, outfits, cajado, 3 magias e projeto CBBE BodySlide (14 peças)
 ├── tools/        # Scripts Python de conversão, bake 3D UNP→CBBE, ajuste de sliders, build e verificação
 └── CHANGELOG.md  # Histórico de versões

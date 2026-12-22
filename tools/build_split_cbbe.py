@@ -7,7 +7,6 @@ Build TWO 100% independent, genuine CBBE + BodySlide + Faster HDT-SMP mods:
 Never modifies C:\\Modding\\MO2\\ or original archives.
 """
 import io
-import json
 import pathlib
 import shutil
 import struct
@@ -262,6 +261,17 @@ def build_cbbe_body_osp(dst_bs_dir: pathlib.Path, hands_with_nails_nif: pathlib.
     print("[OK] Built Mod 1 official CBBE BodySlide OSP (137 sliders), SliderGroups & fitted Preset")
 
 
+def copy_witch_face(core):
+    """Install the checked-in face and its single RaceMenu preset."""
+    source = pathlib.Path(__file__).resolve().parents[1] / "appearance/00_Core"
+    for part in ("head", "eyes", "brows", "mouth"):
+        folder = pathlib.Path("meshes/acalypha_player") / part
+        shutil.copytree(source / folder, core / folder)
+    preset = pathlib.Path("SKSE/Plugins/CharGen/Presets/Witch.jslot")
+    (core / preset).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source / preset, core / preset)
+
+
 def build_mod1():
     print("\n=== BUILDING MOD 1: Appearance and Body (CBBE BodySlide) ===")
     if STAGE1.exists():
@@ -269,17 +279,16 @@ def build_mod1():
     core = STAGE1 / "00_Core"
     core.mkdir(parents=True, exist_ok=True)
 
-    # 1. Copy Head, Eyes, Brows, Mouth, Hairs (incl. drape), Physics XMLs for Hair/Drape, Presets, Sculpt, Scripts, DLL
+    # The legacy staging tree contains the old face and six obsolete presets.
     vcore = V168 / "00_Core"
-    for sub in ("meshes/acalypha_player/head", "meshes/acalypha_player/eyes",
-                "meshes/acalypha_player/brows", "meshes/acalypha_player/mouth",
-                "meshes/acalypha_player/hair1", "meshes/acalypha_player/hair2",
+    for sub in ("meshes/acalypha_player/hair1", "meshes/acalypha_player/hair2",
                 "meshes/acalypha_player/hair3",
                 "textures/acalypha_player/brows", "textures/acalypha_player/eyes",
                 "textures/acalypha_player/hair1", "textures/acalypha_player/hair2",
-                "textures/acalypha_player/hair3",
-                "SKSE"):
+                "textures/acalypha_player/hair3"):
         shutil.copytree(vcore / sub, core / sub)
+    shutil.copytree(vcore / "SKSE", core / "SKSE", ignore=shutil.ignore_patterns("*.jslot"))
+    copy_witch_face(core)
 
     # Hair & Drape SMP XMLs + fix hairHL shapes
     (core / "meshes/acalypha_player/physics").mkdir(parents=True, exist_ok=True)
@@ -289,19 +298,6 @@ def build_mod1():
 
     # Fix Sculpt NIF global bone indices
     bv.fix_sse_skin_partition_global_indices(core / "SKSE/Plugins/CharGen/Acalypha_Sculpt.nif")
-
-    # Clean all 6 RaceMenu .jslot presets:
-    #   - hairColor -> 0x202424 (2106404, Acalypha's charcoal/jet-black hair tint)
-    #   - disable stray vanilla warpaints (WarPaint_01, WarPaint_03, BothiahTattoo_01)
-    bad_warpaints = {"femaleheadwarpaint_01.dds", "femaleheadwarpaint_03.dds", "femaleheadbothiahtattoo_01.dds"}
-    for jp in sorted((core / "SKSE/Plugins/CharGen/Presets").glob("*.jslot")):
-        jd = json.loads(jp.read_text(encoding="utf-8"))
-        jd["actor"]["hairColor"] = 2106404  # 0x202424
-        for t in jd.get("tintInfo", []):
-            if pathlib.Path(t.get("texture", "")).name.lower() in bad_warpaints:
-                t["color"] = 0x00FFFFFF
-        jp.write_text(json.dumps(jd, indent=3), encoding="utf-8")
-    print("[OK] Cleaned 6 RaceMenu .jslot presets (jet-black hair 0x202424, removed stray vanilla warpaints)")
 
     # Head textures (original Acalypha 4K porcelain; keep official FaceTint stype=4 on femalehead.nif
     # so RaceMenu never crashes and face/body SkinTone always matches 100%)
@@ -376,7 +372,7 @@ def build_mod1():
   <Author>asbatatasquevoam</Author>
   <Version>{VERSION_STR}</Version>
   <Website>https://github.com/asbatatasquevoam/witchy</Website>
-  <Description>Mod 1 (Independente): Rosto, cabelos com física Faster HDT-SMP, olhos rúnicos, 6 presets RaceMenu limpos (cabelo preto), corpo CBBE Body Physics ajustado + bake 3D completo (tanquinho, coluna 3D, pés porcelana, mãos escuras, unhas de bruxa), projeto BodySlide oficial (137 sliders) e visibilidade universal no Skyrim Together Reborn.</Description>
+  <Description>Mod 1 (Independente): Rosto, cabelos com física Faster HDT-SMP, olhos rúnicos, preset Witch para RaceMenu (cabelo preto e olhos azuis), corpo CBBE Body Physics ajustado + bake 3D completo (tanquinho, coluna 3D, pés porcelana, mãos escuras, unhas de bruxa), projeto BodySlide oficial (137 sliders) e visibilidade universal no Skyrim Together Reborn.</Description>
 </fomod>
 """, encoding="utf-8")
     (STAGE1 / "fomod/ModuleConfig.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
