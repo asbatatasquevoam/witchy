@@ -2,6 +2,7 @@
 <SliderPresets>
     <Preset name="Acalypha - Original Proportions (CBBE)" set="CBBE Body Physics">
         <Group name="Acalypha Body"/>
+        <Group name="Acalypha Items"/>
         <Group name="Acalypha Outfits"/>
         <Group name="CBBE"/>
         <Group name="CBBE Bodies"/>

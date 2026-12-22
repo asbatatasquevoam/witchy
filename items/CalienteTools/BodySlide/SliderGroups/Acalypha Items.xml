@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SliderGroups>
+    <Group name="Acalypha Items">
+        <Member name="Acalypha Items - Wild Witch Torso" />
+        <Member name="Acalypha Items - Wild Witch Skirt" />
+        <Member name="Acalypha Items - Wild Witch Gauntlets" />
+        <Member name="Acalypha Items - Wild Witch Boots" />
+        <Member name="Acalypha Items - Scarlet Dawn Boots" />
+        <Member name="Acalypha Items - Fur Hood" />
+        <Member name="Acalypha Items - Wild Witch Cloak" />
+        <Member name="Acalypha Items - Shoulder Cape" />
+        <Member name="Acalypha Items - Hooded Robe Chest" />
+        <Member name="Acalypha Items - Fur Mantle" />
+        <Member name="Acalypha Items - Brown Stockings" />
+        <Member name="Acalypha Items - Dark Feathers Top" />
+        <Member name="Acalypha Items - Dark Feathers Split Skirt" />
+        <Member name="Acalypha Items - Dark Feathers Mantle" />
+    </Group>
+    <Group name="Acalypha Outfits">
+        <Member name="Acalypha Items - Wild Witch Torso" />
+        <Member name="Acalypha Items - Wild Witch Skirt" />
+        <Member name="Acalypha Items - Wild Witch Gauntlets" />
+        <Member name="Acalypha Items - Wild Witch Boots" />
+        <Member name="Acalypha Items - Scarlet Dawn Boots" />
+        <Member name="Acalypha Items - Fur Hood" />
+        <Member name="Acalypha Items - Wild Witch Cloak" />
+        <Member name="Acalypha Items - Shoulder Cape" />
+        <Member name="Acalypha Items - Hooded Robe Chest" />
+        <Member name="Acalypha Items - Fur Mantle" />
+        <Member name="Acalypha Items - Brown Stockings" />
+        <Member name="Acalypha Items - Dark Feathers Top" />
+        <Member name="Acalypha Items - Dark Feathers Split Skirt" />
+        <Member name="Acalypha Items - Dark Feathers Mantle" />
+    </Group>
+    <Group name="CBBE">
+        <Member name="Acalypha Items - Wild Witch Torso" />
+        <Member name="Acalypha Items - Wild Witch Skirt" />
+        <Member name="Acalypha Items - Wild Witch Gauntlets" />
+        <Member name="Acalypha Items - Wild Witch Boots" />
+        <Member name="Acalypha Items - Scarlet Dawn Boots" />
+        <Member name="Acalypha Items - Fur Hood" />
+        <Member name="Acalypha Items - Wild Witch Cloak" />
+        <Member name="Acalypha Items - Shoulder Cape" />
+        <Member name="Acalypha Items - Hooded Robe Chest" />
+        <Member name="Acalypha Items - Fur Mantle" />
+        <Member name="Acalypha Items - Brown Stockings" />
+        <Member name="Acalypha Items - Dark Feathers Top" />
+        <Member name="Acalypha Items - Dark Feathers Split Skirt" />
+        <Member name="Acalypha Items - Dark Feathers Mantle" />
+    </Group>
+</SliderGroups>
