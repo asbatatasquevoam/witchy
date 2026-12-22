@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>Acalypha - 1. Appearance and Body (CBBE BodySlide) v0.2.1</moduleName>
+  <moduleName>Acalypha - 1. Appearance and Body (UNP/BHUNP SSE) v0.3.0-husband</moduleName>
   <moduleImage path="fomod\images\main.png" />
   <requiredInstallFiles>
     <folder source="00_Core" destination="" priority="0" />
@@ -8,10 +8,10 @@
   <installSteps order="Explicit">
     <installStep name="Seu personagem neste PC">
       <optionalFileGroups order="Explicit">
-        <group name="Ambas as opções incluem suporte completo a Skyrim Together Reborn (AcalyphaPeer168.dll) e BodySlide CBBE." type="SelectExactlyOne">
+        <group name="Ambas as opções incluem suporte completo a Skyrim Together Reborn (AcalyphaPeer168.dll) e corpo UNP 4K nativo." type="SelectExactlyOne">
           <plugins order="Explicit">
             <plugin name="Eu jogo como Acalypha (Solo e Co-op)">
-              <description>Aplica o corpo CBBE Body Physics da Acalypha ao seu personagem feminino em raças compatíveis e permite enxergar outros jogadores usando o preset no Skyrim Together Reborn.</description>
+              <description>Aplica o corpo 4K UNP original da Acalypha (com tanquinho, coluna 3D, mãos escuras e unhas de bruxa) ao seu personagem feminino e permite enxergar outros jogadores usando o preset no Skyrim Together Reborn.</description>
               <image path="fomod\images\hair3.png" />
               <files><folder source="01_PlayerBody" destination="" priority="1" /></files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>

@@ -29,7 +29,7 @@ Function Initialize()
     RegisterForMenu("RaceSex Menu")
     RegisterForMenu("InventoryMenu")
     String appearance = "AcalyphaAppearance.esp"
-    String gear = "AcalyphaGear.esp"
+    String gear = "AcalyphaItems.esp"
     Close1 = Game.GetFormFromFile(0x815, appearance) as HeadPart
     Close2 = Game.GetFormFromFile(0x818, appearance) as HeadPart
     Close3 = Game.GetFormFromFile(0x81B, appearance) as HeadPart
@@ -37,12 +37,12 @@ Function Initialize()
     Draped2 = Game.GetFormFromFile(0x888, appearance) as HeadPart
     Draped3 = Game.GetFormFromFile(0x88B, appearance) as HeadPart
     If Game.IsPluginInstalled(gear)
-        WitchCloak = Game.GetFormFromFile(0x83B, gear)
-        WitchFur = Game.GetFormFromFile(0x83C, gear)
-        ShearlingFur = Game.GetFormFromFile(0x83E, gear)
-        LegacyWitch = Game.GetFormFromFile(0x830, gear)
-        LegacyRobe = Game.GetFormFromFile(0x831, gear)
-        LegacyHoodless = Game.GetFormFromFile(0x832, gear)
+        WitchCloak = Game.GetFormFromFile(0x1101, gear)
+        WitchFur = Game.GetFormFromFile(0x1109, gear)
+        ShearlingFur = Game.GetFormFromFile(0x110A, gear)
+        LegacyWitch = Game.GetFormFromFile(0x1102, gear)
+        LegacyRobe = Game.GetFormFromFile(0x1104, gear)
+        LegacyHoodless = Game.GetFormFromFile(0x1101, gear)
     Else
         WitchCloak = None
         WitchFur = None
