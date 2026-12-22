@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system>
+  <!-- Acalypha Mantle. Each branch follows a separate animated parent. -->
+  <bone name="AcaMantleBack0"/>
+  <bone name="AcaMantleL0"/>
+  <bone name="AcaMantleShoulderL0"/>
+  <bone name="AcaMantleR0"/>
+  <bone name="AcaMantleShoulderR0"/>
+  <bone name="AcaMantleBack1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-2.45"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.72</wind-factor>
+  </bone>
+  <bone name="AcaMantleL1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-2.45"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.72</wind-factor>
+  </bone>
+  <bone name="AcaMantleShoulderL1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-2.45"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.72</wind-factor>
+  </bone>
+  <bone name="AcaMantleR1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-2.45"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.72</wind-factor>
+  </bone>
+  <bone name="AcaMantleShoulderR1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-2.45"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.72</wind-factor>
+  </bone>
+  <constraint-group>
+    <generic-constraint bodyA="AcaMantleBack1" bodyB="AcaMantleBack0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.42" y="-0.336" z="-0.0924"/>
+      <linearUpperLimit x="0.42" y="0.336" z="0.0924"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.15" y="-0.21" z="-0.099"/>
+      <angularUpperLimit x="0.15" y="0.21" z="0.099"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaMantleL1" bodyB="AcaMantleL0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.42" y="-0.336" z="-0.0924"/>
+      <linearUpperLimit x="0.42" y="0.336" z="0.0924"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.15" y="-0.21" z="-0.099"/>
+      <angularUpperLimit x="0.15" y="0.21" z="0.099"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaMantleShoulderL1" bodyB="AcaMantleShoulderL0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.42" y="-0.336" z="-0.0924"/>
+      <linearUpperLimit x="0.42" y="0.336" z="0.0924"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.15" y="-0.21" z="-0.099"/>
+      <angularUpperLimit x="0.15" y="0.21" z="0.099"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaMantleR1" bodyB="AcaMantleR0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.42" y="-0.336" z="-0.0924"/>
+      <linearUpperLimit x="0.42" y="0.336" z="0.0924"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.15" y="-0.21" z="-0.099"/>
+      <angularUpperLimit x="0.15" y="0.21" z="0.099"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaMantleShoulderR1" bodyB="AcaMantleShoulderR0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.42" y="-0.336" z="-0.0924"/>
+      <linearUpperLimit x="0.42" y="0.336" z="0.0924"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.15" y="-0.21" z="-0.099"/>
+      <angularUpperLimit x="0.15" y="0.21" z="0.099"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <per-triangle-shape name="Fur_Bottom">
+    <shared>internal</shared>
+    <margin>0.8</margin>
+    <tag>AcalyphaShoulders</tag>
+    <can-collide-with-tag>AcalyphaHair</can-collide-with-tag>
+  </per-triangle-shape>
+</system>

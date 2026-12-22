@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system>
+  <bone name="NPC Head [Head]"/>
+  <bone name="NPC Neck [Neck]"/>
+  <per-triangle-shape name="Hood">
+    <shared>internal</shared>
+    <margin>0.28</margin>
+    <tag>AcalyphaShoulders</tag>
+    <can-collide-with-tag>AcalyphaHair</can-collide-with-tag>
+  </per-triangle-shape>
+  <per-triangle-shape name="FurHood">
+    <shared>internal</shared>
+    <margin>0.28</margin>
+    <tag>AcalyphaShoulders</tag>
+    <can-collide-with-tag>AcalyphaHair</can-collide-with-tag>
+  </per-triangle-shape>
+</system>

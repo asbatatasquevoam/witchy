@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.1-husband (Física Faster HDT-SMP nas Roupas + Colisão de Coxa e Capuz)
+- **Física Faster HDT-SMP restaurada em todos os outfits de `items/`:**
+  - Portados todos os 16 NIFs UNP com ossos de física HDT-SMP para `items/meshes/KNMPlayable/armor1..3/` + 12 XMLs de física em `items/meshes/KNMPlayable/physics/` (`WitchCloak.xml`, `Hood.xml`, `ShoulderCape.xml`, `WitchSkirt.xml`, `Mantle.xml`, `Robe.xml`, `Feathers.xml`, `SplitSkirt.xml`, `Tunic.xml`, etc.).
+- **Correção de clipping da coxa ao correr/agachar (`Witch's outfit` e `Royal outfit`):**
+  - Adicionado `BodyCollision.xml` (`<per-triangle-shape name="Body">`, tag `AcalyphaBodyCol`) em `femalebody_0/1.nif` de ambos os mods.
+  - Atualizados `SplitSkirt.xml` e `WitchSkirt.xml` para colidir com `AcalyphaBodyCol` e ampliado o limite angular/linear frontal dos painéis da saia.
+- **Correção de clipping do cabelo com o capuz (`Shearling outfit`):**
+  - Reforçado `Hood.xml` com colisores de triângulo tanto em `Hood` quanto em `FurHood` (`margin 0.28`) contra `AcalyphaHair`.
+
 ## v0.3.0-husband (UNP / BHUNP Nativo)
 - **Migração completa de CBBE → UNP / BHUNP nativo:**
   - Removidas todas as configurações e pastas `CalienteTools/` (CBBE BodySlide) de `appearance/` e `items/`.
