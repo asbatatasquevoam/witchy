@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system>
+  <!-- Acalypha WitchSkirt. Each branch follows a separate animated parent. -->
+  <bone name="AcaWitchSkirtHip0"/>
+  <bone name="AcaWitchSkirtLeft0"/>
+  <bone name="AcaWitchSkirtRight0"/>
+  <bone name="AcaWitchSkirtTrainL0"/>
+  <bone name="AcaWitchSkirtTrainR0"/>
+  <bone name="AcaWitchSkirtHip1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-2.1"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.52</wind-factor>
+  </bone>
+  <bone name="AcaWitchSkirtLeft1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-4"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.84</wind-factor>
+  </bone>
+  <bone name="AcaWitchSkirtLeft2">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-4"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.84</wind-factor>
+  </bone>
+  <bone name="AcaWitchSkirtRight1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-4"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.84</wind-factor>
+  </bone>
+  <bone name="AcaWitchSkirtRight2">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-4"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.84</wind-factor>
+  </bone>
+  <bone name="AcaWitchSkirtTrainL1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-4.2"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.9</wind-factor>
+  </bone>
+  <bone name="AcaWitchSkirtTrainL2">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-4.2"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.9</wind-factor>
+  </bone>
+  <bone name="AcaWitchSkirtTrainR1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-4.2"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.9</wind-factor>
+  </bone>
+  <bone name="AcaWitchSkirtTrainR2">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-4.2"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.9</wind-factor>
+  </bone>
+  <constraint-group>
+    <generic-constraint bodyA="AcaWitchSkirtHip1" bodyB="AcaWitchSkirtHip0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.32" y="-0.256" z="-0.0704"/>
+      <linearUpperLimit x="0.32" y="0.256" z="0.0704"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.14" y="-0.17" z="-0.0924"/>
+      <angularUpperLimit x="0.14" y="0.17" z="0.0924"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaWitchSkirtLeft1" bodyB="AcaWitchSkirtLeft0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.65" y="-0.52" z="-0.143"/>
+      <linearUpperLimit x="0.65" y="0.52" z="0.143"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.225" y="-0.275" z="-0.1485"/>
+      <angularUpperLimit x="0.225" y="0.275" z="0.1485"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+    <generic-constraint bodyA="AcaWitchSkirtLeft2" bodyB="AcaWitchSkirtLeft1">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.65" y="-0.52" z="-0.143"/>
+      <linearUpperLimit x="0.65" y="0.52" z="0.143"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.225" y="-0.275" z="-0.1485"/>
+      <angularUpperLimit x="0.225" y="0.275" z="0.1485"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaWitchSkirtRight1" bodyB="AcaWitchSkirtRight0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.65" y="-0.52" z="-0.143"/>
+      <linearUpperLimit x="0.65" y="0.52" z="0.143"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.225" y="-0.275" z="-0.1485"/>
+      <angularUpperLimit x="0.225" y="0.275" z="0.1485"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+    <generic-constraint bodyA="AcaWitchSkirtRight2" bodyB="AcaWitchSkirtRight1">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.65" y="-0.52" z="-0.143"/>
+      <linearUpperLimit x="0.65" y="0.52" z="0.143"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.225" y="-0.275" z="-0.1485"/>
+      <angularUpperLimit x="0.225" y="0.275" z="0.1485"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaWitchSkirtTrainL1" bodyB="AcaWitchSkirtTrainL0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.65" y="-0.52" z="-0.143"/>
+      <linearUpperLimit x="0.65" y="0.52" z="0.143"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.215" y="-0.255" z="-0.1419"/>
+      <angularUpperLimit x="0.215" y="0.255" z="0.1419"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+    <generic-constraint bodyA="AcaWitchSkirtTrainL2" bodyB="AcaWitchSkirtTrainL1">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.65" y="-0.52" z="-0.143"/>
+      <linearUpperLimit x="0.65" y="0.52" z="0.143"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.215" y="-0.255" z="-0.1419"/>
+      <angularUpperLimit x="0.215" y="0.255" z="0.1419"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaWitchSkirtTrainR1" bodyB="AcaWitchSkirtTrainR0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.65" y="-0.52" z="-0.143"/>
+      <linearUpperLimit x="0.65" y="0.52" z="0.143"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.215" y="-0.255" z="-0.1419"/>
+      <angularUpperLimit x="0.215" y="0.255" z="0.1419"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+    <generic-constraint bodyA="AcaWitchSkirtTrainR2" bodyB="AcaWitchSkirtTrainR1">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.65" y="-0.52" z="-0.143"/>
+      <linearUpperLimit x="0.65" y="0.52" z="0.143"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.215" y="-0.255" z="-0.1419"/>
+      <angularUpperLimit x="0.215" y="0.255" z="0.1419"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <per-vertex-shape name="Skirt_Skirt">
+    <shared>internal</shared>
+    <margin>0.13</margin>
+    <tag>AcalyphaSkirt</tag>
+    <can-collide-with-tag>AcalyphaCloak</can-collide-with-tag>
+  </per-vertex-shape>
+</system>

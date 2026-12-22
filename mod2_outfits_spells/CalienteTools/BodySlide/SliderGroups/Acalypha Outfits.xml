@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SliderGroups>
+    <Group name="Acalypha Outfits">
+        <Member name="Acalypha - Dark Feathers Body (CBBE Physics)"/>
+        <Member name="Acalypha - Witch Top"/>
+        <Member name="Acalypha - Witch Pants"/>
+        <Member name="Acalypha - Witch Lower"/>
+        <Member name="Acalypha - Witch Shoulders"/>
+        <Member name="Acalypha - Witch Skirt"/>
+        <Member name="Acalypha - Witch Torso (Set)"/>
+        <Member name="Acalypha - Fur Robe"/>
+        <Member name="Acalypha - Fur Chest (Set)"/>
+        <Member name="Acalypha - Robe Collar"/>
+        <Member name="Acalypha - Stockings"/>
+        <Member name="Acalypha - Dark Tunic"/>
+        <Member name="Acalypha - Dark Split Skirt"/>
+    </Group>
+    <Group name="CBBE">
+        <Member name="Acalypha - Dark Feathers Body (CBBE Physics)"/>
+        <Member name="Acalypha - Witch Top"/>
+        <Member name="Acalypha - Witch Pants"/>
+        <Member name="Acalypha - Witch Lower"/>
+        <Member name="Acalypha - Witch Shoulders"/>
+        <Member name="Acalypha - Witch Skirt"/>
+        <Member name="Acalypha - Witch Torso (Set)"/>
+        <Member name="Acalypha - Fur Robe"/>
+        <Member name="Acalypha - Fur Chest (Set)"/>
+        <Member name="Acalypha - Robe Collar"/>
+        <Member name="Acalypha - Stockings"/>
+        <Member name="Acalypha - Dark Tunic"/>
+        <Member name="Acalypha - Dark Split Skirt"/>
+    </Group>
+</SliderGroups>

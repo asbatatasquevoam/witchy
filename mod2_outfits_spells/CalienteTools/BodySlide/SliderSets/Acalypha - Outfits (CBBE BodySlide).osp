@@ -1,0 +1,1348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SliderSetInfo version="1">
+    <SliderSet name="Acalypha - Dark Feathers Body (CBBE Physics)">
+        <DataFolder>CBBE</DataFolder>
+        <SourceFile>CBBE Body Physics.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor3</OutputPath>
+        <OutputFile GenWeights="true">DarkFeathersBody</OutputFile>
+        <Shape target="BaseShapeHR">CBBE</Shape>
+        <Slider name="AnkleSize" invert="false" small="100" big="0">
+            <Data name="BaseShapeHRAnkleSize" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRAnkleSize</Data>
+        </Slider>
+        <Slider name="AppleCheeks" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRAppleCheeks" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRAppleCheeks</Data>
+        </Slider>
+        <Slider name="AreolaSize" invert="false" small="0" big="0" uv="true">
+            <Data name="BaseShapeHRAreolaSize" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRAreolaSize</Data>
+        </Slider>
+        <Slider name="Arms" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRarms" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRarms</Data>
+        </Slider>
+        <Slider name="Back" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBack" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBack</Data>
+        </Slider>
+        <Slider name="BackArch" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBackArch" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBackArch</Data>
+        </Slider>
+        <Slider name="Belly" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBelly" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBelly</Data>
+        </Slider>
+        <Slider name="BigBelly" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBigBelly" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBigBelly</Data>
+        </Slider>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBigButt" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBigButt</Data>
+        </Slider>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBigTorso" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBigTorso</Data>
+        </Slider>
+        <Slider name="BreastCenter" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastCenter" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastCenter</Data>
+        </Slider>
+        <Slider name="BreastCenterBig" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastCenterBig" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastCenterBig</Data>
+        </Slider>
+        <Slider name="BreastCleavage" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastCleavage" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastCleavage</Data>
+        </Slider>
+        <Slider name="BreastFlatness2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastFlatness2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastFlatness2</Data>
+        </Slider>
+        <Slider name="BreastFlatness" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastFlattness" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastFlattness</Data>
+        </Slider>
+        <Slider name="BreastGravity2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastGravity2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastGravity2</Data>
+        </Slider>
+        <Slider name="BreastHeight" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastHeight" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastHeight</Data>
+        </Slider>
+        <Slider name="BreastPerkiness" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastPerkiness" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastPerkiness</Data>
+        </Slider>
+        <Slider name="Breasts" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreasts" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreasts</Data>
+        </Slider>
+        <Slider name="BreastsFantasy" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastsFantasy" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastsFantasy</Data>
+        </Slider>
+        <Slider name="BreastsGone" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastsGone" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastsGone</Data>
+        </Slider>
+        <Slider name="BreastsNewSH" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastsNewSH" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastsNewSH</Data>
+        </Slider>
+        <Slider name="BreastsNewSHSymmetry" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastsNewSHSymmetry" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastsNewSHSymmetry</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastsSmall" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastsSmall</Data>
+        </Slider>
+        <Slider name="BreastsSmall2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastsSmall2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastsSmall2</Data>
+        </Slider>
+        <Slider name="BreastsTogether" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastsTogether" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastsTogether</Data>
+        </Slider>
+        <Slider name="BreastTopSlope" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastTopSlope" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastTopSlope</Data>
+        </Slider>
+        <Slider name="BreastWidth" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastWidth" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastWidth</Data>
+        </Slider>
+        <Slider name="BreastSideShape" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastSideShape" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastSideShape</Data>
+        </Slider>
+        <Slider name="BreastUnderDepth" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastUnderDepth" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastUnderDepth</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRButt" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRButt</Data>
+        </Slider>
+        <Slider name="ButtClassic" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRButtClassic" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRButtClassic</Data>
+        </Slider>
+        <Slider name="ButtCrack" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRButtCrack" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRButtCrack</Data>
+        </Slider>
+        <Slider name="ButtShape2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRButtShape2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRButtShape2</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRButtSmall" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRButtSmall</Data>
+        </Slider>
+        <Slider name="ButtDimples" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRButtDimples" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRButtDimples</Data>
+        </Slider>
+        <Slider name="ButtUnderFold" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRButtUnderFold" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRButtUnderFold</Data>
+        </Slider>
+        <Slider name="CalfSize" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRCalfSize" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRCalfSize</Data>
+        </Slider>
+        <Slider name="CalfSmooth" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRCalfSmooth" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRCalfSmooth</Data>
+        </Slider>
+        <Slider name="ChestDepth" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRChestDepth" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRChestDepth</Data>
+        </Slider>
+        <Slider name="ChestWidth" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRChestWidth" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRChestWidth</Data>
+        </Slider>
+        <Slider name="ChubbyArms" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRChubbyArms" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRChubbyArms</Data>
+        </Slider>
+        <Slider name="ChubbyButt" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRChubbyButt" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRChubbyButt</Data>
+        </Slider>
+        <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRChubbyLegs" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRChubbyLegs</Data>
+        </Slider>
+        <Slider name="ChubbyWaist" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRChubbyWaist" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRChubbyWaist</Data>
+        </Slider>
+        <Slider name="CrotchBack" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRCrotchBack" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRCrotchBack</Data>
+        </Slider>
+        <Slider name="DoubleMelon" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRDoubleMelon" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRDoubleMelon</Data>
+        </Slider>
+        <Slider name="ForearmSize" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRForearmSize" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRForearmSize</Data>
+        </Slider>
+        <Slider name="Groin" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRGroin" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRGroin</Data>
+        </Slider>
+        <Slider name="HipBone" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRHipbone" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRHipbone</Data>
+        </Slider>
+        <Slider name="HipForward" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRHipForward" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRHipForward</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRHips" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRHips</Data>
+        </Slider>
+        <Slider name="HipUpperWidth" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRHipUpperWidth" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRHipUpperWidth</Data>
+        </Slider>
+        <Slider name="HipCarved" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRHipCarved" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRHipCarved</Data>
+        </Slider>
+        <Slider name="KneeHeight" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRKneeHeight" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRKneeHeight</Data>
+        </Slider>
+        <Slider name="KneeShape" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRKneeShape" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRKneeShape</Data>
+        </Slider>
+        <Slider name="LegShapeClassic" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRLegShapeClassic" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRLegShapeClassic</Data>
+        </Slider>
+        <Slider name="LegsThin" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRLegsThin" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRLegsThin</Data>
+        </Slider>
+        <Slider name="MuscleAbs" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRMuscleAbs" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRMuscleAbs</Data>
+        </Slider>
+        <Slider name="MuscleArms" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRMuscleArms" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRMuscleArms</Data>
+        </Slider>
+        <Slider name="MuscleButt" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRMuscleButt" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRMuscleButt</Data>
+        </Slider>
+        <Slider name="MuscleLegs" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRMuscleLegs" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRMuscleLegs</Data>
+        </Slider>
+        <Slider name="MusclePecs" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRMusclePecs" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRMusclePecs</Data>
+        </Slider>
+        <Slider name="NavelEven" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNavelEven" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNavelEven</Data>
+        </Slider>
+        <Slider name="NeckSeam" invert="false" small="100" big="0" hidden="true">
+            <Data name="BaseShapeHRNeckSeam" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNeckSeam</Data>
+        </Slider>
+        <Slider name="NipBGone" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNipBGone" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNipBGone</Data>
+        </Slider>
+        <Slider name="NippleDistance" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleDistance" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleDistance</Data>
+        </Slider>
+        <Slider name="NippleDown" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleDown" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleDown</Data>
+        </Slider>
+        <Slider name="NippleLength" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleLength" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleLength</Data>
+        </Slider>
+        <Slider name="NippleManga" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleManga" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleManga</Data>
+        </Slider>
+        <Slider name="NipplePerkiness" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNipplePerkiness" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNipplePerkiness</Data>
+        </Slider>
+        <Slider name="NipplePerkManga" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNipplePerkManga" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNipplePerkManga</Data>
+        </Slider>
+        <Slider name="NippleSize" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleSize" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleSize</Data>
+        </Slider>
+        <Slider name="NippleTip" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleTip" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleTip</Data>
+        </Slider>
+        <Slider name="NippleTipManga" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleTipManga" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleTipManga</Data>
+        </Slider>
+        <Slider name="NippleUp" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleUp" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleUp</Data>
+        </Slider>
+        <Slider name="NippleDip" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleDip" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleDip</Data>
+        </Slider>
+        <Slider name="PregnancyBelly" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRPregnancyBelly" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRPregnancyBelly</Data>
+        </Slider>
+        <Slider name="PushUp" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRPushUp" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRPushUp</Data>
+        </Slider>
+        <Slider name="RibsProminance" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRRibsProminance" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRRibsProminance</Data>
+        </Slider>
+        <Slider name="RoundAss" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRRoundAss" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRRoundAss</Data>
+        </Slider>
+        <Slider name="ShoulderSmooth" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRShoulderSmooth" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRShoulderSmooth</Data>
+        </Slider>
+        <Slider name="ShoulderTweak" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRshouldertweak" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRshouldertweak</Data>
+        </Slider>
+        <Slider name="ShoulderWidth" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRshoulderWidth" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRshoulderWidth</Data>
+        </Slider>
+        <Slider name="SlimThighs" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRSlimThighs" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRSlimThighs</Data>
+        </Slider>
+        <Slider name="SternumDepth" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRSternumDepth" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRSternumDepth</Data>
+        </Slider>
+        <Slider name="SternumHeight" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRSternumHeight" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRSternumHeight</Data>
+        </Slider>
+        <Slider name="Thighs" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRThighs" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRThighs</Data>
+        </Slider>
+        <Slider name="TummyTuck" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRTummyTuck" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRTummyTuck</Data>
+        </Slider>
+        <Slider name="Waist" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRwaist" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRwaist</Data>
+        </Slider>
+        <Slider name="WaistHeight" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRWaistHeight" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRWaistHeight</Data>
+        </Slider>
+        <Slider name="WideWaistLine" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRWideWaistLine" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRWideWaistLine</Data>
+        </Slider>
+        <Slider name="WristSize" invert="false" small="100" big="0">
+            <Data name="BaseShapeHRWristSize" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRWristSize</Data>
+        </Slider>
+        <Slider name="7B Lower" invert="false" small="0" big="0">
+            <Data name="BaseShapeHR7B Lower" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHR7B Lower</Data>
+        </Slider>
+        <Slider name="7B Upper" invert="false" small="0" big="0">
+            <Data name="BaseShapeHR7B Upper" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHR7B Upper</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRVanillaSSEHi" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRVanillaSSELo" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRVanillaSSELo</Data>
+        </Slider>
+        <Slider name="OldBaseShape" invert="false" small="0" big="0">
+            <Data name="BaseShapeHROldBaseShape" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHROldBaseShape</Data>
+        </Slider>
+        <Slider name="7BLeg_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHR7BLeg_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHR7BLeg_v2</Data>
+        </Slider>
+        <Slider name="AreolaPull_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRAreolaPull_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRAreolaPull_v2</Data>
+        </Slider>
+        <Slider name="ArmpitShape_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRArmpitShape_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRArmpitShape_v2</Data>
+        </Slider>
+        <Slider name="BackValley_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBackValley_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBackValley_v2</Data>
+        </Slider>
+        <Slider name="BackWing_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBackWing_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBackWing_v2</Data>
+        </Slider>
+        <Slider name="BellyFrontDownFat_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBellyFrontDownFat_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBellyFrontDownFat_v2</Data>
+        </Slider>
+        <Slider name="BellyFrontUpFat_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBellyFrontUpFat_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBellyFrontUpFat_v2</Data>
+        </Slider>
+        <Slider name="BellySideDownFat_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBellySideDownFat_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBellySideDownFat_v2</Data>
+        </Slider>
+        <Slider name="BellySideUpFat_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBellySideUpFat_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBellySideUpFat_v2</Data>
+        </Slider>
+        <Slider name="BellyUnder_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBellyUnder_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBellyUnder_v2</Data>
+        </Slider>
+        <Slider name="BreastsConverage_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastsConverage_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastsConverage_v2</Data>
+        </Slider>
+        <Slider name="BreastsPressed_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRBreastsPressed_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRBreastsPressed_v2</Data>
+        </Slider>
+        <Slider name="ButtNarrow_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRButtNarrow_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRButtNarrow_v2</Data>
+        </Slider>
+        <Slider name="ButtPressed_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRButtPressed_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRButtPressed_v2</Data>
+        </Slider>
+        <Slider name="ButtSaggy_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRButtSaggy_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRButtSaggy_v2</Data>
+        </Slider>
+        <Slider name="CBPC" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRCBPC" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRCBPC</Data>
+        </Slider>
+        <Slider name="CalfFBThicc_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRCalfFBThicc_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRCalfFBThicc_v2</Data>
+        </Slider>
+        <Slider name="Clavicle_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRClavicle_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRClavicle_v2</Data>
+        </Slider>
+        <Slider name="CrotchGap" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRCrotchGap" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRCrotchGap</Data>
+        </Slider>
+        <Slider name="Cutepuffyness" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRCutepuffyness" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRCutepuffyness</Data>
+        </Slider>
+        <Slider name="HipNarrow_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRHipNarrow_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRHipNarrow_v2</Data>
+        </Slider>
+        <Slider name="KneeTogether_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRKneeTogether_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRKneeTogether_v2</Data>
+        </Slider>
+        <Slider name="LegSpread_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRLegSpread_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRLegSpread_v2</Data>
+        </Slider>
+        <Slider name="MuscleBack_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRMuscleBack_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRMuscleBack_v2</Data>
+        </Slider>
+        <Slider name="MuscleMoreAbs_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRMuscleMoreAbs_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRMuscleMoreAbs_v2</Data>
+        </Slider>
+        <Slider name="MuscleMoreArms_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRMuscleMoreArms_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRMuscleMoreArms_v2</Data>
+        </Slider>
+        <Slider name="MuscleMoreLegs_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRMuscleMoreLegs_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRMuscleMoreLegs_v2</Data>
+        </Slider>
+        <Slider name="NippleInvert_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleInvert_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleInvert_v2</Data>
+        </Slider>
+        <Slider name="NipplePuffy_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNipplePuffy_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNipplePuffy_v2</Data>
+        </Slider>
+        <Slider name="NippleShy_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleShy_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleShy_v2</Data>
+        </Slider>
+        <Slider name="NippleSquash1_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleSquash1_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleSquash1_v2</Data>
+        </Slider>
+        <Slider name="NippleSquash2_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleSquash2_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleSquash2_v2</Data>
+        </Slider>
+        <Slider name="NippleThicc_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleThicc_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleThicc_v2</Data>
+        </Slider>
+        <Slider name="NippleTube_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRNippleTube_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRNippleTube_v2</Data>
+        </Slider>
+        <Slider name="RibsMore_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRRibsMore_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRRibsMore_v2</Data>
+        </Slider>
+        <Slider name="ThighFBThicc_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRThighFBThicc_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRThighFBThicc_v2</Data>
+        </Slider>
+        <Slider name="ThighInsideThicc_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRThighInsideThicc_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRThighInsideThicc_v2</Data>
+        </Slider>
+        <Slider name="ThighOutsideThicc_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRThighOutsideThicc_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRThighOutsideThicc_v2</Data>
+        </Slider>
+        <Slider name="UNPHip_v2" invert="false" small="0" big="0">
+            <Data name="BaseShapeHRUNPHip_v2" target="BaseShapeHR" local="true">CBBE Body.osd\BaseShapeHRUNPHip_v2</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Witch Top">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>WitchTop.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor1</OutputPath>
+        <OutputFile GenWeights="true">WitchTop</OutputFile>
+        <Shape target="Frill">Frill</Shape>
+        <Shape target="BodyFemaleBigCompleteBody">BodyFemaleBigCompleteBody</Shape>
+        <Shape target="top1_Bodice">top1_Bodice</Shape>
+        <Slider name="Belly" invert="false" small="0" big="0">
+            <Data name="top1_BodiceBelly" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceBelly</Data>
+        </Slider>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="top1_BodiceBigButt" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceBigButt</Data>
+        </Slider>
+        <Slider name="BigBelly" invert="false" small="0" big="0">
+            <Data name="top1_BodiceBigBelly" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceBigBelly</Data>
+        </Slider>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="FrillBigTorso" target="Frill" local="true">WitchTop.osd\FrillBigTorso</Data>
+            <Data name="BodyFemaleBigCompleteBodyBigTorso" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyBigTorso</Data>
+            <Data name="top1_BodiceBigTorso" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceBigTorso</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodyButt" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyButt</Data>
+            <Data name="top1_BodiceButt" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceButt</Data>
+        </Slider>
+        <Slider name="BreastGravity2" invert="false" small="0" big="0">
+            <Data name="FrillBreastGravity2" target="Frill" local="true">WitchTop.osd\FrillBreastGravity2</Data>
+            <Data name="BodyFemaleBigCompleteBodyBreastGravity2" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyBreastGravity2</Data>
+            <Data name="top1_BodiceBreastGravity2" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceBreastGravity2</Data>
+        </Slider>
+        <Slider name="BreastCleavage" invert="false" small="0" big="0">
+            <Data name="FrillBreastCleavage" target="Frill" local="true">WitchTop.osd\FrillBreastCleavage</Data>
+            <Data name="BodyFemaleBigCompleteBodyBreastCleavage" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyBreastCleavage</Data>
+            <Data name="top1_BodiceBreastCleavage" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceBreastCleavage</Data>
+        </Slider>
+        <Slider name="ChubbyArms" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodyChubbyArms" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyChubbyArms</Data>
+            <Data name="top1_BodiceChubbyArms" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceChubbyArms</Data>
+        </Slider>
+        <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodyChubbyLegs" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyChubbyLegs</Data>
+            <Data name="top1_BodiceChubbyLegs" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceChubbyLegs</Data>
+        </Slider>
+        <Slider name="Breasts" invert="false" small="0" big="0">
+            <Data name="FrillBreasts" target="Frill" local="true">WitchTop.osd\FrillBreasts</Data>
+            <Data name="BodyFemaleBigCompleteBodyBreasts" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyBreasts</Data>
+            <Data name="top1_BodiceBreasts" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceBreasts</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="FrillBreastsSmall" target="Frill" local="true">WitchTop.osd\FrillBreastsSmall</Data>
+            <Data name="BodyFemaleBigCompleteBodyBreastsSmall" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyBreastsSmall</Data>
+            <Data name="top1_BodiceBreastsSmall" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceBreastsSmall</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodyButtSmall" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyButtSmall</Data>
+            <Data name="top1_BodiceButtSmall" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceButtSmall</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="top1_BodiceHips" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceHips</Data>
+        </Slider>
+        <Slider name="SlimThighs" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodySlimThighs" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodySlimThighs</Data>
+            <Data name="top1_BodiceSlimThighs" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceSlimThighs</Data>
+        </Slider>
+        <Slider name="Thighs" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodyThighs" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyThighs</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="FrillVanillaSSEHi" target="Frill" local="true">WitchTop.osd\FrillVanillaSSEHi</Data>
+            <Data name="BodyFemaleBigCompleteBodyVanillaSSEHi" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyVanillaSSEHi</Data>
+            <Data name="top1_BodiceVanillaSSEHi" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="FrillVanillaSSELo" target="Frill" local="true">WitchTop.osd\FrillVanillaSSELo</Data>
+            <Data name="BodyFemaleBigCompleteBodyVanillaSSELo" target="BodyFemaleBigCompleteBody" local="true">WitchTop.osd\BodyFemaleBigCompleteBodyVanillaSSELo</Data>
+            <Data name="top1_BodiceVanillaSSELo" target="top1_Bodice" local="true">WitchTop.osd\top1_BodiceVanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Witch Pants">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>WitchPants.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor1</OutputPath>
+        <OutputFile GenWeights="true">WitchPants</OutputFile>
+        <Shape target="Pants_Pants">Pants_Pants</Shape>
+        <Slider name="Belly" invert="false" small="0" big="0">
+            <Data name="Pants_PantsBelly" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsBelly</Data>
+        </Slider>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="Pants_PantsBigButt" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsBigButt</Data>
+        </Slider>
+        <Slider name="BigBelly" invert="false" small="0" big="0">
+            <Data name="Pants_PantsBigBelly" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsBigBelly</Data>
+        </Slider>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="Pants_PantsBigTorso" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsBigTorso</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="Pants_PantsButt" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsButt</Data>
+        </Slider>
+        <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+            <Data name="Pants_PantsChubbyLegs" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsChubbyLegs</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="Pants_PantsBreastsSmall" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsBreastsSmall</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="Pants_PantsButtSmall" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsButtSmall</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="Pants_PantsHips" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsHips</Data>
+        </Slider>
+        <Slider name="SlimThighs" invert="false" small="0" big="0">
+            <Data name="Pants_PantsSlimThighs" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsSlimThighs</Data>
+        </Slider>
+        <Slider name="Thighs" invert="false" small="0" big="0">
+            <Data name="Pants_PantsThighs" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsThighs</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="Pants_PantsVanillaSSEHi" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="Pants_PantsVanillaSSELo" target="Pants_Pants" local="true">WitchPants.osd\Pants_PantsVanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Witch Lower">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>WitchLower.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor1</OutputPath>
+        <OutputFile GenWeights="true">WitchLower</OutputFile>
+        <Shape target="Body">Body</Shape>
+        <Slider name="Belly" invert="false" small="0" big="0">
+            <Data name="BodyBelly" target="Body" local="true">WitchLower.osd\BodyBelly</Data>
+        </Slider>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="BodyBigButt" target="Body" local="true">WitchLower.osd\BodyBigButt</Data>
+        </Slider>
+        <Slider name="BigBelly" invert="false" small="0" big="0">
+            <Data name="BodyBigBelly" target="Body" local="true">WitchLower.osd\BodyBigBelly</Data>
+        </Slider>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="BodyBigTorso" target="Body" local="true">WitchLower.osd\BodyBigTorso</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="BodyButt" target="Body" local="true">WitchLower.osd\BodyButt</Data>
+        </Slider>
+        <Slider name="BreastGravity2" invert="false" small="0" big="0">
+            <Data name="BodyBreastGravity2" target="Body" local="true">WitchLower.osd\BodyBreastGravity2</Data>
+        </Slider>
+        <Slider name="BreastCleavage" invert="false" small="0" big="0">
+            <Data name="BodyBreastCleavage" target="Body" local="true">WitchLower.osd\BodyBreastCleavage</Data>
+        </Slider>
+        <Slider name="ChubbyArms" invert="false" small="0" big="0">
+            <Data name="BodyChubbyArms" target="Body" local="true">WitchLower.osd\BodyChubbyArms</Data>
+        </Slider>
+        <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+            <Data name="BodyChubbyLegs" target="Body" local="true">WitchLower.osd\BodyChubbyLegs</Data>
+        </Slider>
+        <Slider name="Breasts" invert="false" small="0" big="0">
+            <Data name="BodyBreasts" target="Body" local="true">WitchLower.osd\BodyBreasts</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="BodyBreastsSmall" target="Body" local="true">WitchLower.osd\BodyBreastsSmall</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="BodyButtSmall" target="Body" local="true">WitchLower.osd\BodyButtSmall</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="BodyHips" target="Body" local="true">WitchLower.osd\BodyHips</Data>
+        </Slider>
+        <Slider name="SlimThighs" invert="false" small="0" big="0">
+            <Data name="BodySlimThighs" target="Body" local="true">WitchLower.osd\BodySlimThighs</Data>
+        </Slider>
+        <Slider name="Thighs" invert="false" small="0" big="0">
+            <Data name="BodyThighs" target="Body" local="true">WitchLower.osd\BodyThighs</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="BodyVanillaSSEHi" target="Body" local="true">WitchLower.osd\BodyVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="BodyVanillaSSELo" target="Body" local="true">WitchLower.osd\BodyVanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Witch Shoulders">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>WitchShoulders.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor1</OutputPath>
+        <OutputFile GenWeights="true">WitchShoulders</OutputFile>
+        <Shape target="Object02">Object02</Shape>
+        <Shape target="Object01">Object01</Shape>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="Object02BigTorso" target="Object02" local="true">WitchShoulders.osd\Object02BigTorso</Data>
+            <Data name="Object01BigTorso" target="Object01" local="true">WitchShoulders.osd\Object01BigTorso</Data>
+        </Slider>
+        <Slider name="BreastGravity2" invert="false" small="0" big="0">
+            <Data name="Object02BreastGravity2" target="Object02" local="true">WitchShoulders.osd\Object02BreastGravity2</Data>
+            <Data name="Object01BreastGravity2" target="Object01" local="true">WitchShoulders.osd\Object01BreastGravity2</Data>
+        </Slider>
+        <Slider name="ChubbyArms" invert="false" small="0" big="0">
+            <Data name="Object02ChubbyArms" target="Object02" local="true">WitchShoulders.osd\Object02ChubbyArms</Data>
+            <Data name="Object01ChubbyArms" target="Object01" local="true">WitchShoulders.osd\Object01ChubbyArms</Data>
+        </Slider>
+        <Slider name="Breasts" invert="false" small="0" big="0">
+            <Data name="Object02Breasts" target="Object02" local="true">WitchShoulders.osd\Object02Breasts</Data>
+            <Data name="Object01Breasts" target="Object01" local="true">WitchShoulders.osd\Object01Breasts</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="Object02BreastsSmall" target="Object02" local="true">WitchShoulders.osd\Object02BreastsSmall</Data>
+            <Data name="Object01BreastsSmall" target="Object01" local="true">WitchShoulders.osd\Object01BreastsSmall</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="Object02VanillaSSEHi" target="Object02" local="true">WitchShoulders.osd\Object02VanillaSSEHi</Data>
+            <Data name="Object01VanillaSSEHi" target="Object01" local="true">WitchShoulders.osd\Object01VanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="Object02VanillaSSELo" target="Object02" local="true">WitchShoulders.osd\Object02VanillaSSELo</Data>
+            <Data name="Object01VanillaSSELo" target="Object01" local="true">WitchShoulders.osd\Object01VanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Witch Skirt">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>WWSkirt.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor1</OutputPath>
+        <OutputFile GenWeights="true">WWSkirt</OutputFile>
+        <Shape target="Skirt_Skirt">Skirt_Skirt</Shape>
+        <Slider name="Belly" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtBelly" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtBelly</Data>
+        </Slider>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtBigButt" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtBigButt</Data>
+        </Slider>
+        <Slider name="BigBelly" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtBigBelly" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtBigBelly</Data>
+        </Slider>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtBigTorso" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtBigTorso</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtButt" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtButt</Data>
+        </Slider>
+        <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtChubbyLegs" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtChubbyLegs</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtBreastsSmall" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtBreastsSmall</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtButtSmall" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtButtSmall</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtHips" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtHips</Data>
+        </Slider>
+        <Slider name="SlimThighs" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtSlimThighs" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtSlimThighs</Data>
+        </Slider>
+        <Slider name="Thighs" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtThighs" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtThighs</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtVanillaSSEHi" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="Skirt_SkirtVanillaSSELo" target="Skirt_Skirt" local="true">WWSkirt.osd\Skirt_SkirtVanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Witch Torso (Set)">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>WWTorso.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor1</OutputPath>
+        <OutputFile GenWeights="true">WWTorso</OutputFile>
+        <Shape target="Frill">Frill</Shape>
+        <Shape target="Object02">Object02</Shape>
+        <Shape target="Object01">Object01</Shape>
+        <Shape target="BodyFemaleBigCompleteBody">BodyFemaleBigCompleteBody</Shape>
+        <Shape target="top1_Bodice">top1_Bodice</Shape>
+        <Shape target="Pants_Pants">Pants_Pants</Shape>
+        <Slider name="Belly" invert="false" small="0" big="0">
+            <Data name="top1_BodiceBelly" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceBelly</Data>
+            <Data name="Pants_PantsBelly" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsBelly</Data>
+        </Slider>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="top1_BodiceBigButt" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceBigButt</Data>
+            <Data name="Pants_PantsBigButt" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsBigButt</Data>
+        </Slider>
+        <Slider name="BigBelly" invert="false" small="0" big="0">
+            <Data name="top1_BodiceBigBelly" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceBigBelly</Data>
+            <Data name="Pants_PantsBigBelly" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsBigBelly</Data>
+        </Slider>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="FrillBigTorso" target="Frill" local="true">WWTorso.osd\FrillBigTorso</Data>
+            <Data name="Object02BigTorso" target="Object02" local="true">WWTorso.osd\Object02BigTorso</Data>
+            <Data name="Object01BigTorso" target="Object01" local="true">WWTorso.osd\Object01BigTorso</Data>
+            <Data name="BodyFemaleBigCompleteBodyBigTorso" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyBigTorso</Data>
+            <Data name="top1_BodiceBigTorso" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceBigTorso</Data>
+            <Data name="Pants_PantsBigTorso" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsBigTorso</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodyButt" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyButt</Data>
+            <Data name="top1_BodiceButt" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceButt</Data>
+            <Data name="Pants_PantsButt" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsButt</Data>
+        </Slider>
+        <Slider name="BreastGravity2" invert="false" small="0" big="0">
+            <Data name="FrillBreastGravity2" target="Frill" local="true">WWTorso.osd\FrillBreastGravity2</Data>
+            <Data name="Object02BreastGravity2" target="Object02" local="true">WWTorso.osd\Object02BreastGravity2</Data>
+            <Data name="Object01BreastGravity2" target="Object01" local="true">WWTorso.osd\Object01BreastGravity2</Data>
+            <Data name="BodyFemaleBigCompleteBodyBreastGravity2" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyBreastGravity2</Data>
+            <Data name="top1_BodiceBreastGravity2" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceBreastGravity2</Data>
+        </Slider>
+        <Slider name="BreastCleavage" invert="false" small="0" big="0">
+            <Data name="FrillBreastCleavage" target="Frill" local="true">WWTorso.osd\FrillBreastCleavage</Data>
+            <Data name="BodyFemaleBigCompleteBodyBreastCleavage" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyBreastCleavage</Data>
+            <Data name="top1_BodiceBreastCleavage" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceBreastCleavage</Data>
+        </Slider>
+        <Slider name="ChubbyArms" invert="false" small="0" big="0">
+            <Data name="Object02ChubbyArms" target="Object02" local="true">WWTorso.osd\Object02ChubbyArms</Data>
+            <Data name="Object01ChubbyArms" target="Object01" local="true">WWTorso.osd\Object01ChubbyArms</Data>
+            <Data name="BodyFemaleBigCompleteBodyChubbyArms" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyChubbyArms</Data>
+            <Data name="top1_BodiceChubbyArms" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceChubbyArms</Data>
+        </Slider>
+        <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodyChubbyLegs" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyChubbyLegs</Data>
+            <Data name="top1_BodiceChubbyLegs" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceChubbyLegs</Data>
+            <Data name="Pants_PantsChubbyLegs" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsChubbyLegs</Data>
+        </Slider>
+        <Slider name="Breasts" invert="false" small="0" big="0">
+            <Data name="FrillBreasts" target="Frill" local="true">WWTorso.osd\FrillBreasts</Data>
+            <Data name="Object02Breasts" target="Object02" local="true">WWTorso.osd\Object02Breasts</Data>
+            <Data name="Object01Breasts" target="Object01" local="true">WWTorso.osd\Object01Breasts</Data>
+            <Data name="BodyFemaleBigCompleteBodyBreasts" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyBreasts</Data>
+            <Data name="top1_BodiceBreasts" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceBreasts</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="FrillBreastsSmall" target="Frill" local="true">WWTorso.osd\FrillBreastsSmall</Data>
+            <Data name="Object02BreastsSmall" target="Object02" local="true">WWTorso.osd\Object02BreastsSmall</Data>
+            <Data name="Object01BreastsSmall" target="Object01" local="true">WWTorso.osd\Object01BreastsSmall</Data>
+            <Data name="BodyFemaleBigCompleteBodyBreastsSmall" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyBreastsSmall</Data>
+            <Data name="top1_BodiceBreastsSmall" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceBreastsSmall</Data>
+            <Data name="Pants_PantsBreastsSmall" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsBreastsSmall</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodyButtSmall" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyButtSmall</Data>
+            <Data name="top1_BodiceButtSmall" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceButtSmall</Data>
+            <Data name="Pants_PantsButtSmall" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsButtSmall</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="top1_BodiceHips" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceHips</Data>
+            <Data name="Pants_PantsHips" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsHips</Data>
+        </Slider>
+        <Slider name="SlimThighs" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodySlimThighs" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodySlimThighs</Data>
+            <Data name="top1_BodiceSlimThighs" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceSlimThighs</Data>
+            <Data name="Pants_PantsSlimThighs" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsSlimThighs</Data>
+        </Slider>
+        <Slider name="Thighs" invert="false" small="0" big="0">
+            <Data name="BodyFemaleBigCompleteBodyThighs" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyThighs</Data>
+            <Data name="Pants_PantsThighs" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsThighs</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="FrillVanillaSSEHi" target="Frill" local="true">WWTorso.osd\FrillVanillaSSEHi</Data>
+            <Data name="Object02VanillaSSEHi" target="Object02" local="true">WWTorso.osd\Object02VanillaSSEHi</Data>
+            <Data name="Object01VanillaSSEHi" target="Object01" local="true">WWTorso.osd\Object01VanillaSSEHi</Data>
+            <Data name="BodyFemaleBigCompleteBodyVanillaSSEHi" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyVanillaSSEHi</Data>
+            <Data name="top1_BodiceVanillaSSEHi" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceVanillaSSEHi</Data>
+            <Data name="Pants_PantsVanillaSSEHi" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="FrillVanillaSSELo" target="Frill" local="true">WWTorso.osd\FrillVanillaSSELo</Data>
+            <Data name="Object02VanillaSSELo" target="Object02" local="true">WWTorso.osd\Object02VanillaSSELo</Data>
+            <Data name="Object01VanillaSSELo" target="Object01" local="true">WWTorso.osd\Object01VanillaSSELo</Data>
+            <Data name="BodyFemaleBigCompleteBodyVanillaSSELo" target="BodyFemaleBigCompleteBody" local="true">WWTorso.osd\BodyFemaleBigCompleteBodyVanillaSSELo</Data>
+            <Data name="top1_BodiceVanillaSSELo" target="top1_Bodice" local="true">WWTorso.osd\top1_BodiceVanillaSSELo</Data>
+            <Data name="Pants_PantsVanillaSSELo" target="Pants_Pants" local="true">WWTorso.osd\Pants_PantsVanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Fur Robe">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>FurRobe.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor2</OutputPath>
+        <OutputFile GenWeights="true">FurRobe</OutputFile>
+        <Shape target="UNP_celtic1">UNP_celtic1</Shape>
+        <Shape target="UNP_celtic2">UNP_celtic2</Shape>
+        <Shape target="UNP_fur">UNP_fur</Shape>
+        <Shape target="UNP_panty">UNP_panty</Shape>
+        <Shape target="UNP_ropes">UNP_ropes</Shape>
+        <Shape target="UNP_chest">UNP_chest</Shape>
+        <Shape target="UNP_chainFront">UNP_chainFront</Shape>
+        <Shape target="UNP_chainBack">UNP_chainBack</Shape>
+        <Shape target="UNP_chainRings">UNP_chainRings</Shape>
+        <Shape target="UNP_furBack">UNP_furBack</Shape>
+        <Slider name="Belly" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1Belly" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1Belly</Data>
+            <Data name="UNP_celtic2Belly" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2Belly</Data>
+            <Data name="UNP_furBelly" target="UNP_fur" local="true">FurRobe.osd\UNP_furBelly</Data>
+            <Data name="UNP_pantyBelly" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyBelly</Data>
+            <Data name="UNP_ropesBelly" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesBelly</Data>
+            <Data name="UNP_chestBelly" target="UNP_chest" local="true">FurRobe.osd\UNP_chestBelly</Data>
+            <Data name="UNP_chainFrontBelly" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontBelly</Data>
+            <Data name="UNP_chainRingsBelly" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsBelly</Data>
+        </Slider>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BigButt" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1BigButt</Data>
+            <Data name="UNP_celtic2BigButt" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2BigButt</Data>
+            <Data name="UNP_furBigButt" target="UNP_fur" local="true">FurRobe.osd\UNP_furBigButt</Data>
+            <Data name="UNP_pantyBigButt" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyBigButt</Data>
+            <Data name="UNP_ropesBigButt" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesBigButt</Data>
+            <Data name="UNP_chestBigButt" target="UNP_chest" local="true">FurRobe.osd\UNP_chestBigButt</Data>
+            <Data name="UNP_chainFrontBigButt" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontBigButt</Data>
+            <Data name="UNP_chainBackBigButt" target="UNP_chainBack" local="true">FurRobe.osd\UNP_chainBackBigButt</Data>
+            <Data name="UNP_chainRingsBigButt" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsBigButt</Data>
+            <Data name="UNP_furBackBigButt" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackBigButt</Data>
+        </Slider>
+        <Slider name="BigBelly" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BigBelly" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1BigBelly</Data>
+            <Data name="UNP_celtic2BigBelly" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2BigBelly</Data>
+            <Data name="UNP_furBigBelly" target="UNP_fur" local="true">FurRobe.osd\UNP_furBigBelly</Data>
+            <Data name="UNP_pantyBigBelly" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyBigBelly</Data>
+            <Data name="UNP_ropesBigBelly" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesBigBelly</Data>
+            <Data name="UNP_chestBigBelly" target="UNP_chest" local="true">FurRobe.osd\UNP_chestBigBelly</Data>
+            <Data name="UNP_chainFrontBigBelly" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontBigBelly</Data>
+            <Data name="UNP_chainRingsBigBelly" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsBigBelly</Data>
+            <Data name="UNP_furBackBigBelly" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackBigBelly</Data>
+        </Slider>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BigTorso" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1BigTorso</Data>
+            <Data name="UNP_celtic2BigTorso" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2BigTorso</Data>
+            <Data name="UNP_furBigTorso" target="UNP_fur" local="true">FurRobe.osd\UNP_furBigTorso</Data>
+            <Data name="UNP_pantyBigTorso" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyBigTorso</Data>
+            <Data name="UNP_ropesBigTorso" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesBigTorso</Data>
+            <Data name="UNP_chestBigTorso" target="UNP_chest" local="true">FurRobe.osd\UNP_chestBigTorso</Data>
+            <Data name="UNP_chainFrontBigTorso" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontBigTorso</Data>
+            <Data name="UNP_chainBackBigTorso" target="UNP_chainBack" local="true">FurRobe.osd\UNP_chainBackBigTorso</Data>
+            <Data name="UNP_chainRingsBigTorso" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsBigTorso</Data>
+            <Data name="UNP_furBackBigTorso" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackBigTorso</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1Butt" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1Butt</Data>
+            <Data name="UNP_celtic2Butt" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2Butt</Data>
+            <Data name="UNP_furButt" target="UNP_fur" local="true">FurRobe.osd\UNP_furButt</Data>
+            <Data name="UNP_pantyButt" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyButt</Data>
+            <Data name="UNP_ropesButt" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesButt</Data>
+            <Data name="UNP_chestButt" target="UNP_chest" local="true">FurRobe.osd\UNP_chestButt</Data>
+            <Data name="UNP_chainFrontButt" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontButt</Data>
+            <Data name="UNP_chainBackButt" target="UNP_chainBack" local="true">FurRobe.osd\UNP_chainBackButt</Data>
+            <Data name="UNP_chainRingsButt" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsButt</Data>
+            <Data name="UNP_furBackButt" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackButt</Data>
+        </Slider>
+        <Slider name="BreastGravity2" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BreastGravity2" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1BreastGravity2</Data>
+            <Data name="UNP_celtic2BreastGravity2" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2BreastGravity2</Data>
+            <Data name="UNP_ropesBreastGravity2" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesBreastGravity2</Data>
+            <Data name="UNP_chestBreastGravity2" target="UNP_chest" local="true">FurRobe.osd\UNP_chestBreastGravity2</Data>
+        </Slider>
+        <Slider name="BreastCleavage" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BreastCleavage" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1BreastCleavage</Data>
+            <Data name="UNP_celtic2BreastCleavage" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2BreastCleavage</Data>
+            <Data name="UNP_ropesBreastCleavage" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesBreastCleavage</Data>
+            <Data name="UNP_chestBreastCleavage" target="UNP_chest" local="true">FurRobe.osd\UNP_chestBreastCleavage</Data>
+        </Slider>
+        <Slider name="ChubbyArms" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1ChubbyArms" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1ChubbyArms</Data>
+            <Data name="UNP_celtic2ChubbyArms" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2ChubbyArms</Data>
+            <Data name="UNP_ropesChubbyArms" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesChubbyArms</Data>
+            <Data name="UNP_chestChubbyArms" target="UNP_chest" local="true">FurRobe.osd\UNP_chestChubbyArms</Data>
+        </Slider>
+        <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1ChubbyLegs" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1ChubbyLegs</Data>
+            <Data name="UNP_celtic2ChubbyLegs" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2ChubbyLegs</Data>
+            <Data name="UNP_furChubbyLegs" target="UNP_fur" local="true">FurRobe.osd\UNP_furChubbyLegs</Data>
+            <Data name="UNP_pantyChubbyLegs" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyChubbyLegs</Data>
+            <Data name="UNP_ropesChubbyLegs" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesChubbyLegs</Data>
+            <Data name="UNP_chestChubbyLegs" target="UNP_chest" local="true">FurRobe.osd\UNP_chestChubbyLegs</Data>
+            <Data name="UNP_chainFrontChubbyLegs" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontChubbyLegs</Data>
+            <Data name="UNP_chainBackChubbyLegs" target="UNP_chainBack" local="true">FurRobe.osd\UNP_chainBackChubbyLegs</Data>
+            <Data name="UNP_chainRingsChubbyLegs" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsChubbyLegs</Data>
+            <Data name="UNP_furBackChubbyLegs" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackChubbyLegs</Data>
+        </Slider>
+        <Slider name="Breasts" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1Breasts" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1Breasts</Data>
+            <Data name="UNP_celtic2Breasts" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2Breasts</Data>
+            <Data name="UNP_ropesBreasts" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesBreasts</Data>
+            <Data name="UNP_chestBreasts" target="UNP_chest" local="true">FurRobe.osd\UNP_chestBreasts</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BreastsSmall" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1BreastsSmall</Data>
+            <Data name="UNP_celtic2BreastsSmall" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2BreastsSmall</Data>
+            <Data name="UNP_furBreastsSmall" target="UNP_fur" local="true">FurRobe.osd\UNP_furBreastsSmall</Data>
+            <Data name="UNP_pantyBreastsSmall" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyBreastsSmall</Data>
+            <Data name="UNP_ropesBreastsSmall" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesBreastsSmall</Data>
+            <Data name="UNP_chestBreastsSmall" target="UNP_chest" local="true">FurRobe.osd\UNP_chestBreastsSmall</Data>
+            <Data name="UNP_chainFrontBreastsSmall" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontBreastsSmall</Data>
+            <Data name="UNP_chainRingsBreastsSmall" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsBreastsSmall</Data>
+            <Data name="UNP_furBackBreastsSmall" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackBreastsSmall</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1ButtSmall" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1ButtSmall</Data>
+            <Data name="UNP_celtic2ButtSmall" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2ButtSmall</Data>
+            <Data name="UNP_furButtSmall" target="UNP_fur" local="true">FurRobe.osd\UNP_furButtSmall</Data>
+            <Data name="UNP_pantyButtSmall" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyButtSmall</Data>
+            <Data name="UNP_ropesButtSmall" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesButtSmall</Data>
+            <Data name="UNP_chestButtSmall" target="UNP_chest" local="true">FurRobe.osd\UNP_chestButtSmall</Data>
+            <Data name="UNP_chainFrontButtSmall" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontButtSmall</Data>
+            <Data name="UNP_chainBackButtSmall" target="UNP_chainBack" local="true">FurRobe.osd\UNP_chainBackButtSmall</Data>
+            <Data name="UNP_chainRingsButtSmall" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsButtSmall</Data>
+            <Data name="UNP_furBackButtSmall" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackButtSmall</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1Hips" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1Hips</Data>
+            <Data name="UNP_celtic2Hips" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2Hips</Data>
+            <Data name="UNP_furHips" target="UNP_fur" local="true">FurRobe.osd\UNP_furHips</Data>
+            <Data name="UNP_pantyHips" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyHips</Data>
+            <Data name="UNP_ropesHips" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesHips</Data>
+            <Data name="UNP_chestHips" target="UNP_chest" local="true">FurRobe.osd\UNP_chestHips</Data>
+            <Data name="UNP_chainFrontHips" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontHips</Data>
+            <Data name="UNP_chainBackHips" target="UNP_chainBack" local="true">FurRobe.osd\UNP_chainBackHips</Data>
+            <Data name="UNP_chainRingsHips" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsHips</Data>
+            <Data name="UNP_furBackHips" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackHips</Data>
+        </Slider>
+        <Slider name="SlimThighs" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1SlimThighs" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1SlimThighs</Data>
+            <Data name="UNP_celtic2SlimThighs" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2SlimThighs</Data>
+            <Data name="UNP_furSlimThighs" target="UNP_fur" local="true">FurRobe.osd\UNP_furSlimThighs</Data>
+            <Data name="UNP_pantySlimThighs" target="UNP_panty" local="true">FurRobe.osd\UNP_pantySlimThighs</Data>
+            <Data name="UNP_ropesSlimThighs" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesSlimThighs</Data>
+            <Data name="UNP_chestSlimThighs" target="UNP_chest" local="true">FurRobe.osd\UNP_chestSlimThighs</Data>
+            <Data name="UNP_chainFrontSlimThighs" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontSlimThighs</Data>
+            <Data name="UNP_chainBackSlimThighs" target="UNP_chainBack" local="true">FurRobe.osd\UNP_chainBackSlimThighs</Data>
+            <Data name="UNP_chainRingsSlimThighs" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsSlimThighs</Data>
+            <Data name="UNP_furBackSlimThighs" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackSlimThighs</Data>
+        </Slider>
+        <Slider name="Thighs" invert="false" small="0" big="0">
+            <Data name="UNP_furThighs" target="UNP_fur" local="true">FurRobe.osd\UNP_furThighs</Data>
+            <Data name="UNP_pantyThighs" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyThighs</Data>
+            <Data name="UNP_chestThighs" target="UNP_chest" local="true">FurRobe.osd\UNP_chestThighs</Data>
+            <Data name="UNP_chainFrontThighs" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontThighs</Data>
+            <Data name="UNP_chainBackThighs" target="UNP_chainBack" local="true">FurRobe.osd\UNP_chainBackThighs</Data>
+            <Data name="UNP_chainRingsThighs" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsThighs</Data>
+            <Data name="UNP_furBackThighs" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackThighs</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1VanillaSSEHi" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1VanillaSSEHi</Data>
+            <Data name="UNP_celtic2VanillaSSEHi" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2VanillaSSEHi</Data>
+            <Data name="UNP_furVanillaSSEHi" target="UNP_fur" local="true">FurRobe.osd\UNP_furVanillaSSEHi</Data>
+            <Data name="UNP_pantyVanillaSSEHi" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyVanillaSSEHi</Data>
+            <Data name="UNP_ropesVanillaSSEHi" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesVanillaSSEHi</Data>
+            <Data name="UNP_chestVanillaSSEHi" target="UNP_chest" local="true">FurRobe.osd\UNP_chestVanillaSSEHi</Data>
+            <Data name="UNP_chainFrontVanillaSSEHi" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontVanillaSSEHi</Data>
+            <Data name="UNP_chainBackVanillaSSEHi" target="UNP_chainBack" local="true">FurRobe.osd\UNP_chainBackVanillaSSEHi</Data>
+            <Data name="UNP_chainRingsVanillaSSEHi" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsVanillaSSEHi</Data>
+            <Data name="UNP_furBackVanillaSSEHi" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1VanillaSSELo" target="UNP_celtic1" local="true">FurRobe.osd\UNP_celtic1VanillaSSELo</Data>
+            <Data name="UNP_celtic2VanillaSSELo" target="UNP_celtic2" local="true">FurRobe.osd\UNP_celtic2VanillaSSELo</Data>
+            <Data name="UNP_furVanillaSSELo" target="UNP_fur" local="true">FurRobe.osd\UNP_furVanillaSSELo</Data>
+            <Data name="UNP_pantyVanillaSSELo" target="UNP_panty" local="true">FurRobe.osd\UNP_pantyVanillaSSELo</Data>
+            <Data name="UNP_ropesVanillaSSELo" target="UNP_ropes" local="true">FurRobe.osd\UNP_ropesVanillaSSELo</Data>
+            <Data name="UNP_chestVanillaSSELo" target="UNP_chest" local="true">FurRobe.osd\UNP_chestVanillaSSELo</Data>
+            <Data name="UNP_chainFrontVanillaSSELo" target="UNP_chainFront" local="true">FurRobe.osd\UNP_chainFrontVanillaSSELo</Data>
+            <Data name="UNP_chainBackVanillaSSELo" target="UNP_chainBack" local="true">FurRobe.osd\UNP_chainBackVanillaSSELo</Data>
+            <Data name="UNP_chainRingsVanillaSSELo" target="UNP_chainRings" local="true">FurRobe.osd\UNP_chainRingsVanillaSSELo</Data>
+            <Data name="UNP_furBackVanillaSSELo" target="UNP_furBack" local="true">FurRobe.osd\UNP_furBackVanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Fur Chest (Set)">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>HHChest.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor2</OutputPath>
+        <OutputFile GenWeights="true">HHChest</OutputFile>
+        <Shape target="Valknut">Valknut</Shape>
+        <Shape target="UNP_celtic1">UNP_celtic1</Shape>
+        <Shape target="UNP_celtic2">UNP_celtic2</Shape>
+        <Shape target="UNP_fur">UNP_fur</Shape>
+        <Shape target="UNP_panty">UNP_panty</Shape>
+        <Shape target="UNP_ropes">UNP_ropes</Shape>
+        <Shape target="Collar">Collar</Shape>
+        <Shape target="UNP_chest">UNP_chest</Shape>
+        <Shape target="UNP_chainFront">UNP_chainFront</Shape>
+        <Shape target="UNP_chainBack">UNP_chainBack</Shape>
+        <Shape target="UNP_chainRings">UNP_chainRings</Shape>
+        <Shape target="UNP_furBack">UNP_furBack</Shape>
+        <Slider name="Belly" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1Belly" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1Belly</Data>
+            <Data name="UNP_celtic2Belly" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2Belly</Data>
+            <Data name="UNP_furBelly" target="UNP_fur" local="true">HHChest.osd\UNP_furBelly</Data>
+            <Data name="UNP_pantyBelly" target="UNP_panty" local="true">HHChest.osd\UNP_pantyBelly</Data>
+            <Data name="UNP_ropesBelly" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesBelly</Data>
+            <Data name="UNP_chestBelly" target="UNP_chest" local="true">HHChest.osd\UNP_chestBelly</Data>
+            <Data name="UNP_chainFrontBelly" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontBelly</Data>
+            <Data name="UNP_chainRingsBelly" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsBelly</Data>
+        </Slider>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BigButt" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1BigButt</Data>
+            <Data name="UNP_celtic2BigButt" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2BigButt</Data>
+            <Data name="UNP_furBigButt" target="UNP_fur" local="true">HHChest.osd\UNP_furBigButt</Data>
+            <Data name="UNP_pantyBigButt" target="UNP_panty" local="true">HHChest.osd\UNP_pantyBigButt</Data>
+            <Data name="UNP_ropesBigButt" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesBigButt</Data>
+            <Data name="UNP_chestBigButt" target="UNP_chest" local="true">HHChest.osd\UNP_chestBigButt</Data>
+            <Data name="UNP_chainFrontBigButt" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontBigButt</Data>
+            <Data name="UNP_chainBackBigButt" target="UNP_chainBack" local="true">HHChest.osd\UNP_chainBackBigButt</Data>
+            <Data name="UNP_chainRingsBigButt" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsBigButt</Data>
+            <Data name="UNP_furBackBigButt" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackBigButt</Data>
+        </Slider>
+        <Slider name="BigBelly" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BigBelly" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1BigBelly</Data>
+            <Data name="UNP_celtic2BigBelly" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2BigBelly</Data>
+            <Data name="UNP_furBigBelly" target="UNP_fur" local="true">HHChest.osd\UNP_furBigBelly</Data>
+            <Data name="UNP_pantyBigBelly" target="UNP_panty" local="true">HHChest.osd\UNP_pantyBigBelly</Data>
+            <Data name="UNP_ropesBigBelly" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesBigBelly</Data>
+            <Data name="UNP_chestBigBelly" target="UNP_chest" local="true">HHChest.osd\UNP_chestBigBelly</Data>
+            <Data name="UNP_chainFrontBigBelly" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontBigBelly</Data>
+            <Data name="UNP_chainRingsBigBelly" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsBigBelly</Data>
+            <Data name="UNP_furBackBigBelly" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackBigBelly</Data>
+        </Slider>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="ValknutBigTorso" target="Valknut" local="true">HHChest.osd\ValknutBigTorso</Data>
+            <Data name="UNP_celtic1BigTorso" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1BigTorso</Data>
+            <Data name="UNP_celtic2BigTorso" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2BigTorso</Data>
+            <Data name="UNP_furBigTorso" target="UNP_fur" local="true">HHChest.osd\UNP_furBigTorso</Data>
+            <Data name="UNP_pantyBigTorso" target="UNP_panty" local="true">HHChest.osd\UNP_pantyBigTorso</Data>
+            <Data name="UNP_ropesBigTorso" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesBigTorso</Data>
+            <Data name="CollarBigTorso" target="Collar" local="true">HHChest.osd\CollarBigTorso</Data>
+            <Data name="UNP_chestBigTorso" target="UNP_chest" local="true">HHChest.osd\UNP_chestBigTorso</Data>
+            <Data name="UNP_chainFrontBigTorso" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontBigTorso</Data>
+            <Data name="UNP_chainBackBigTorso" target="UNP_chainBack" local="true">HHChest.osd\UNP_chainBackBigTorso</Data>
+            <Data name="UNP_chainRingsBigTorso" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsBigTorso</Data>
+            <Data name="UNP_furBackBigTorso" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackBigTorso</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1Butt" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1Butt</Data>
+            <Data name="UNP_celtic2Butt" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2Butt</Data>
+            <Data name="UNP_furButt" target="UNP_fur" local="true">HHChest.osd\UNP_furButt</Data>
+            <Data name="UNP_pantyButt" target="UNP_panty" local="true">HHChest.osd\UNP_pantyButt</Data>
+            <Data name="UNP_ropesButt" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesButt</Data>
+            <Data name="UNP_chestButt" target="UNP_chest" local="true">HHChest.osd\UNP_chestButt</Data>
+            <Data name="UNP_chainFrontButt" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontButt</Data>
+            <Data name="UNP_chainBackButt" target="UNP_chainBack" local="true">HHChest.osd\UNP_chainBackButt</Data>
+            <Data name="UNP_chainRingsButt" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsButt</Data>
+            <Data name="UNP_furBackButt" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackButt</Data>
+        </Slider>
+        <Slider name="BreastGravity2" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BreastGravity2" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1BreastGravity2</Data>
+            <Data name="UNP_celtic2BreastGravity2" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2BreastGravity2</Data>
+            <Data name="UNP_ropesBreastGravity2" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesBreastGravity2</Data>
+            <Data name="UNP_chestBreastGravity2" target="UNP_chest" local="true">HHChest.osd\UNP_chestBreastGravity2</Data>
+        </Slider>
+        <Slider name="BreastCleavage" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BreastCleavage" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1BreastCleavage</Data>
+            <Data name="UNP_celtic2BreastCleavage" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2BreastCleavage</Data>
+            <Data name="UNP_ropesBreastCleavage" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesBreastCleavage</Data>
+            <Data name="UNP_chestBreastCleavage" target="UNP_chest" local="true">HHChest.osd\UNP_chestBreastCleavage</Data>
+        </Slider>
+        <Slider name="ChubbyArms" invert="false" small="0" big="0">
+            <Data name="ValknutChubbyArms" target="Valknut" local="true">HHChest.osd\ValknutChubbyArms</Data>
+            <Data name="UNP_celtic1ChubbyArms" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1ChubbyArms</Data>
+            <Data name="UNP_celtic2ChubbyArms" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2ChubbyArms</Data>
+            <Data name="UNP_ropesChubbyArms" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesChubbyArms</Data>
+            <Data name="UNP_chestChubbyArms" target="UNP_chest" local="true">HHChest.osd\UNP_chestChubbyArms</Data>
+        </Slider>
+        <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1ChubbyLegs" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1ChubbyLegs</Data>
+            <Data name="UNP_celtic2ChubbyLegs" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2ChubbyLegs</Data>
+            <Data name="UNP_furChubbyLegs" target="UNP_fur" local="true">HHChest.osd\UNP_furChubbyLegs</Data>
+            <Data name="UNP_pantyChubbyLegs" target="UNP_panty" local="true">HHChest.osd\UNP_pantyChubbyLegs</Data>
+            <Data name="UNP_ropesChubbyLegs" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesChubbyLegs</Data>
+            <Data name="UNP_chestChubbyLegs" target="UNP_chest" local="true">HHChest.osd\UNP_chestChubbyLegs</Data>
+            <Data name="UNP_chainFrontChubbyLegs" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontChubbyLegs</Data>
+            <Data name="UNP_chainBackChubbyLegs" target="UNP_chainBack" local="true">HHChest.osd\UNP_chainBackChubbyLegs</Data>
+            <Data name="UNP_chainRingsChubbyLegs" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsChubbyLegs</Data>
+            <Data name="UNP_furBackChubbyLegs" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackChubbyLegs</Data>
+        </Slider>
+        <Slider name="Breasts" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1Breasts" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1Breasts</Data>
+            <Data name="UNP_celtic2Breasts" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2Breasts</Data>
+            <Data name="UNP_ropesBreasts" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesBreasts</Data>
+            <Data name="UNP_chestBreasts" target="UNP_chest" local="true">HHChest.osd\UNP_chestBreasts</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1BreastsSmall" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1BreastsSmall</Data>
+            <Data name="UNP_celtic2BreastsSmall" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2BreastsSmall</Data>
+            <Data name="UNP_furBreastsSmall" target="UNP_fur" local="true">HHChest.osd\UNP_furBreastsSmall</Data>
+            <Data name="UNP_pantyBreastsSmall" target="UNP_panty" local="true">HHChest.osd\UNP_pantyBreastsSmall</Data>
+            <Data name="UNP_ropesBreastsSmall" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesBreastsSmall</Data>
+            <Data name="UNP_chestBreastsSmall" target="UNP_chest" local="true">HHChest.osd\UNP_chestBreastsSmall</Data>
+            <Data name="UNP_chainFrontBreastsSmall" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontBreastsSmall</Data>
+            <Data name="UNP_chainRingsBreastsSmall" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsBreastsSmall</Data>
+            <Data name="UNP_furBackBreastsSmall" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackBreastsSmall</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1ButtSmall" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1ButtSmall</Data>
+            <Data name="UNP_celtic2ButtSmall" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2ButtSmall</Data>
+            <Data name="UNP_furButtSmall" target="UNP_fur" local="true">HHChest.osd\UNP_furButtSmall</Data>
+            <Data name="UNP_pantyButtSmall" target="UNP_panty" local="true">HHChest.osd\UNP_pantyButtSmall</Data>
+            <Data name="UNP_ropesButtSmall" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesButtSmall</Data>
+            <Data name="UNP_chestButtSmall" target="UNP_chest" local="true">HHChest.osd\UNP_chestButtSmall</Data>
+            <Data name="UNP_chainFrontButtSmall" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontButtSmall</Data>
+            <Data name="UNP_chainBackButtSmall" target="UNP_chainBack" local="true">HHChest.osd\UNP_chainBackButtSmall</Data>
+            <Data name="UNP_chainRingsButtSmall" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsButtSmall</Data>
+            <Data name="UNP_furBackButtSmall" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackButtSmall</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1Hips" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1Hips</Data>
+            <Data name="UNP_celtic2Hips" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2Hips</Data>
+            <Data name="UNP_furHips" target="UNP_fur" local="true">HHChest.osd\UNP_furHips</Data>
+            <Data name="UNP_pantyHips" target="UNP_panty" local="true">HHChest.osd\UNP_pantyHips</Data>
+            <Data name="UNP_ropesHips" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesHips</Data>
+            <Data name="UNP_chestHips" target="UNP_chest" local="true">HHChest.osd\UNP_chestHips</Data>
+            <Data name="UNP_chainFrontHips" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontHips</Data>
+            <Data name="UNP_chainBackHips" target="UNP_chainBack" local="true">HHChest.osd\UNP_chainBackHips</Data>
+            <Data name="UNP_chainRingsHips" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsHips</Data>
+            <Data name="UNP_furBackHips" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackHips</Data>
+        </Slider>
+        <Slider name="SlimThighs" invert="false" small="0" big="0">
+            <Data name="UNP_celtic1SlimThighs" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1SlimThighs</Data>
+            <Data name="UNP_celtic2SlimThighs" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2SlimThighs</Data>
+            <Data name="UNP_furSlimThighs" target="UNP_fur" local="true">HHChest.osd\UNP_furSlimThighs</Data>
+            <Data name="UNP_pantySlimThighs" target="UNP_panty" local="true">HHChest.osd\UNP_pantySlimThighs</Data>
+            <Data name="UNP_ropesSlimThighs" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesSlimThighs</Data>
+            <Data name="UNP_chestSlimThighs" target="UNP_chest" local="true">HHChest.osd\UNP_chestSlimThighs</Data>
+            <Data name="UNP_chainFrontSlimThighs" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontSlimThighs</Data>
+            <Data name="UNP_chainBackSlimThighs" target="UNP_chainBack" local="true">HHChest.osd\UNP_chainBackSlimThighs</Data>
+            <Data name="UNP_chainRingsSlimThighs" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsSlimThighs</Data>
+            <Data name="UNP_furBackSlimThighs" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackSlimThighs</Data>
+        </Slider>
+        <Slider name="Thighs" invert="false" small="0" big="0">
+            <Data name="UNP_furThighs" target="UNP_fur" local="true">HHChest.osd\UNP_furThighs</Data>
+            <Data name="UNP_pantyThighs" target="UNP_panty" local="true">HHChest.osd\UNP_pantyThighs</Data>
+            <Data name="UNP_chestThighs" target="UNP_chest" local="true">HHChest.osd\UNP_chestThighs</Data>
+            <Data name="UNP_chainFrontThighs" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontThighs</Data>
+            <Data name="UNP_chainBackThighs" target="UNP_chainBack" local="true">HHChest.osd\UNP_chainBackThighs</Data>
+            <Data name="UNP_chainRingsThighs" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsThighs</Data>
+            <Data name="UNP_furBackThighs" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackThighs</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="ValknutVanillaSSEHi" target="Valknut" local="true">HHChest.osd\ValknutVanillaSSEHi</Data>
+            <Data name="UNP_celtic1VanillaSSEHi" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1VanillaSSEHi</Data>
+            <Data name="UNP_celtic2VanillaSSEHi" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2VanillaSSEHi</Data>
+            <Data name="UNP_furVanillaSSEHi" target="UNP_fur" local="true">HHChest.osd\UNP_furVanillaSSEHi</Data>
+            <Data name="UNP_pantyVanillaSSEHi" target="UNP_panty" local="true">HHChest.osd\UNP_pantyVanillaSSEHi</Data>
+            <Data name="UNP_ropesVanillaSSEHi" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesVanillaSSEHi</Data>
+            <Data name="CollarVanillaSSEHi" target="Collar" local="true">HHChest.osd\CollarVanillaSSEHi</Data>
+            <Data name="UNP_chestVanillaSSEHi" target="UNP_chest" local="true">HHChest.osd\UNP_chestVanillaSSEHi</Data>
+            <Data name="UNP_chainFrontVanillaSSEHi" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontVanillaSSEHi</Data>
+            <Data name="UNP_chainBackVanillaSSEHi" target="UNP_chainBack" local="true">HHChest.osd\UNP_chainBackVanillaSSEHi</Data>
+            <Data name="UNP_chainRingsVanillaSSEHi" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsVanillaSSEHi</Data>
+            <Data name="UNP_furBackVanillaSSEHi" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="ValknutVanillaSSELo" target="Valknut" local="true">HHChest.osd\ValknutVanillaSSELo</Data>
+            <Data name="UNP_celtic1VanillaSSELo" target="UNP_celtic1" local="true">HHChest.osd\UNP_celtic1VanillaSSELo</Data>
+            <Data name="UNP_celtic2VanillaSSELo" target="UNP_celtic2" local="true">HHChest.osd\UNP_celtic2VanillaSSELo</Data>
+            <Data name="UNP_furVanillaSSELo" target="UNP_fur" local="true">HHChest.osd\UNP_furVanillaSSELo</Data>
+            <Data name="UNP_pantyVanillaSSELo" target="UNP_panty" local="true">HHChest.osd\UNP_pantyVanillaSSELo</Data>
+            <Data name="UNP_ropesVanillaSSELo" target="UNP_ropes" local="true">HHChest.osd\UNP_ropesVanillaSSELo</Data>
+            <Data name="CollarVanillaSSELo" target="Collar" local="true">HHChest.osd\CollarVanillaSSELo</Data>
+            <Data name="UNP_chestVanillaSSELo" target="UNP_chest" local="true">HHChest.osd\UNP_chestVanillaSSELo</Data>
+            <Data name="UNP_chainFrontVanillaSSELo" target="UNP_chainFront" local="true">HHChest.osd\UNP_chainFrontVanillaSSELo</Data>
+            <Data name="UNP_chainBackVanillaSSELo" target="UNP_chainBack" local="true">HHChest.osd\UNP_chainBackVanillaSSELo</Data>
+            <Data name="UNP_chainRingsVanillaSSELo" target="UNP_chainRings" local="true">HHChest.osd\UNP_chainRingsVanillaSSELo</Data>
+            <Data name="UNP_furBackVanillaSSELo" target="UNP_furBack" local="true">HHChest.osd\UNP_furBackVanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Robe Collar">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>RobeCollar.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor2</OutputPath>
+        <OutputFile GenWeights="true">RobeCollar</OutputFile>
+        <Shape target="Valknut">Valknut</Shape>
+        <Shape target="Collar">Collar</Shape>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="ValknutBigTorso" target="Valknut" local="true">RobeCollar.osd\ValknutBigTorso</Data>
+            <Data name="CollarBigTorso" target="Collar" local="true">RobeCollar.osd\CollarBigTorso</Data>
+        </Slider>
+        <Slider name="ChubbyArms" invert="false" small="0" big="0">
+            <Data name="ValknutChubbyArms" target="Valknut" local="true">RobeCollar.osd\ValknutChubbyArms</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="ValknutVanillaSSEHi" target="Valknut" local="true">RobeCollar.osd\ValknutVanillaSSEHi</Data>
+            <Data name="CollarVanillaSSEHi" target="Collar" local="true">RobeCollar.osd\CollarVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="ValknutVanillaSSELo" target="Valknut" local="true">RobeCollar.osd\ValknutVanillaSSELo</Data>
+            <Data name="CollarVanillaSSELo" target="Collar" local="true">RobeCollar.osd\CollarVanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Stockings">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>BrownStockings.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor2</OutputPath>
+        <OutputFile GenWeights="true">BrownStockings</OutputFile>
+        <Shape target="Stockings">Stockings</Shape>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="StockingsBigButt" target="Stockings" local="true">BrownStockings.osd\StockingsBigButt</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="StockingsButt" target="Stockings" local="true">BrownStockings.osd\StockingsButt</Data>
+        </Slider>
+        <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+            <Data name="StockingsChubbyLegs" target="Stockings" local="true">BrownStockings.osd\StockingsChubbyLegs</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="StockingsButtSmall" target="Stockings" local="true">BrownStockings.osd\StockingsButtSmall</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="StockingsHips" target="Stockings" local="true">BrownStockings.osd\StockingsHips</Data>
+        </Slider>
+        <Slider name="SlimThighs" invert="false" small="0" big="0">
+            <Data name="StockingsSlimThighs" target="Stockings" local="true">BrownStockings.osd\StockingsSlimThighs</Data>
+        </Slider>
+        <Slider name="Thighs" invert="false" small="0" big="0">
+            <Data name="StockingsThighs" target="Stockings" local="true">BrownStockings.osd\StockingsThighs</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="StockingsVanillaSSEHi" target="Stockings" local="true">BrownStockings.osd\StockingsVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="StockingsVanillaSSELo" target="Stockings" local="true">BrownStockings.osd\StockingsVanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Dark Tunic">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>Sis.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor3</OutputPath>
+        <OutputFile GenWeights="true">Sis</OutputFile>
+        <Shape target="Upper">Upper</Shape>
+        <Slider name="Belly" invert="false" small="0" big="0">
+            <Data name="UpperBelly" target="Upper" local="true">Sis.osd\UpperBelly</Data>
+        </Slider>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="UpperBigButt" target="Upper" local="true">Sis.osd\UpperBigButt</Data>
+        </Slider>
+        <Slider name="BigBelly" invert="false" small="0" big="0">
+            <Data name="UpperBigBelly" target="Upper" local="true">Sis.osd\UpperBigBelly</Data>
+        </Slider>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="UpperBigTorso" target="Upper" local="true">Sis.osd\UpperBigTorso</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="UpperButt" target="Upper" local="true">Sis.osd\UpperButt</Data>
+        </Slider>
+        <Slider name="BreastGravity2" invert="false" small="0" big="0">
+            <Data name="UpperBreastGravity2" target="Upper" local="true">Sis.osd\UpperBreastGravity2</Data>
+        </Slider>
+        <Slider name="BreastCleavage" invert="false" small="0" big="0">
+            <Data name="UpperBreastCleavage" target="Upper" local="true">Sis.osd\UpperBreastCleavage</Data>
+        </Slider>
+        <Slider name="ChubbyArms" invert="false" small="0" big="0">
+            <Data name="UpperChubbyArms" target="Upper" local="true">Sis.osd\UpperChubbyArms</Data>
+        </Slider>
+        <Slider name="Breasts" invert="false" small="0" big="0">
+            <Data name="UpperBreasts" target="Upper" local="true">Sis.osd\UpperBreasts</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="UpperBreastsSmall" target="Upper" local="true">Sis.osd\UpperBreastsSmall</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="UpperButtSmall" target="Upper" local="true">Sis.osd\UpperButtSmall</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="UpperHips" target="Upper" local="true">Sis.osd\UpperHips</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="UpperVanillaSSEHi" target="Upper" local="true">Sis.osd\UpperVanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="UpperVanillaSSELo" target="Upper" local="true">Sis.osd\UpperVanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+    <SliderSet name="Acalypha - Dark Split Skirt">
+        <DataFolder>AcalyphaOutfits</DataFolder>
+        <SourceFile>LIGHT_T1_TORSO.nif</SourceFile>
+        <OutputPath>meshes\acalypha_player\armor3</OutputPath>
+        <OutputFile GenWeights="true">LIGHT_T1_TORSO</OutputFile>
+        <Shape target="Panty03">Panty03</Shape>
+        <Shape target="Low_Skirt02">Low_Skirt02</Shape>
+        <Slider name="Belly" invert="false" small="0" big="0">
+            <Data name="Panty03Belly" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03Belly</Data>
+            <Data name="Low_Skirt02Belly" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02Belly</Data>
+        </Slider>
+        <Slider name="BigButt" invert="false" small="0" big="0">
+            <Data name="Panty03BigButt" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03BigButt</Data>
+            <Data name="Low_Skirt02BigButt" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02BigButt</Data>
+        </Slider>
+        <Slider name="BigBelly" invert="false" small="0" big="0">
+            <Data name="Panty03BigBelly" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03BigBelly</Data>
+            <Data name="Low_Skirt02BigBelly" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02BigBelly</Data>
+        </Slider>
+        <Slider name="BigTorso" invert="false" small="0" big="0">
+            <Data name="Panty03BigTorso" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03BigTorso</Data>
+            <Data name="Low_Skirt02BigTorso" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02BigTorso</Data>
+        </Slider>
+        <Slider name="Butt" invert="false" small="0" big="0">
+            <Data name="Panty03Butt" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03Butt</Data>
+            <Data name="Low_Skirt02Butt" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02Butt</Data>
+        </Slider>
+        <Slider name="ChubbyLegs" invert="false" small="0" big="0">
+            <Data name="Panty03ChubbyLegs" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03ChubbyLegs</Data>
+            <Data name="Low_Skirt02ChubbyLegs" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02ChubbyLegs</Data>
+        </Slider>
+        <Slider name="BreastsSmall" invert="false" small="0" big="0">
+            <Data name="Panty03BreastsSmall" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03BreastsSmall</Data>
+            <Data name="Low_Skirt02BreastsSmall" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02BreastsSmall</Data>
+        </Slider>
+        <Slider name="ButtSmall" invert="false" small="0" big="0">
+            <Data name="Panty03ButtSmall" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03ButtSmall</Data>
+            <Data name="Low_Skirt02ButtSmall" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02ButtSmall</Data>
+        </Slider>
+        <Slider name="Hips" invert="false" small="0" big="0">
+            <Data name="Panty03Hips" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03Hips</Data>
+            <Data name="Low_Skirt02Hips" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02Hips</Data>
+        </Slider>
+        <Slider name="SlimThighs" invert="false" small="0" big="0">
+            <Data name="Panty03SlimThighs" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03SlimThighs</Data>
+            <Data name="Low_Skirt02SlimThighs" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02SlimThighs</Data>
+        </Slider>
+        <Slider name="Thighs" invert="false" small="0" big="0">
+            <Data name="Panty03Thighs" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03Thighs</Data>
+            <Data name="Low_Skirt02Thighs" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02Thighs</Data>
+        </Slider>
+        <Slider name="VanillaSSEHi" invert="false" small="0" big="0">
+            <Data name="Panty03VanillaSSEHi" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03VanillaSSEHi</Data>
+            <Data name="Low_Skirt02VanillaSSEHi" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02VanillaSSEHi</Data>
+        </Slider>
+        <Slider name="VanillaSSELo" invert="false" small="0" big="0">
+            <Data name="Panty03VanillaSSELo" target="Panty03" local="true">LIGHT_T1_TORSO.osd\Panty03VanillaSSELo</Data>
+            <Data name="Low_Skirt02VanillaSSELo" target="Low_Skirt02" local="true">LIGHT_T1_TORSO.osd\Low_Skirt02VanillaSSELo</Data>
+        </Slider>
+    </SliderSet>
+</SliderSetInfo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system>
+  <bone name="NPC Spine2 [Spn2]"/>
+  <per-triangle-shape name="Object01">
+    <shared>internal</shared>
+    <margin>0.23</margin>
+    <tag>AcalyphaShoulders</tag>
+    <can-collide-with-tag>AcalyphaHair</can-collide-with-tag>
+  </per-triangle-shape>
+  <per-triangle-shape name="Object02">
+    <shared>internal</shared>
+    <margin>0.23</margin>
+    <tag>AcalyphaShoulders</tag>
+    <can-collide-with-tag>AcalyphaHair</can-collide-with-tag>
+  </per-triangle-shape>
+</system>

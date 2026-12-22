@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system>
+  <!-- Acalypha Hair2. Each branch follows a separate animated parent. -->
+  <bone name="AcaHair2Nape0"/>
+  <bone name="AcaHair2Back0"/>
+  <bone name="AcaHair2Left0"/>
+  <bone name="AcaHair2Right0"/>
+  <bone name="AcaHair2Nape1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-2.1"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.52</wind-factor>
+  </bone>
+  <bone name="AcaHair2Back1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-3.5"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.95</wind-factor>
+  </bone>
+  <bone name="AcaHair2Back2">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-3.5"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.95</wind-factor>
+  </bone>
+  <bone name="AcaHair2Left1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-3.5"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.95</wind-factor>
+  </bone>
+  <bone name="AcaHair2Left2">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-3.5"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.95</wind-factor>
+  </bone>
+  <bone name="AcaHair2Right1">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-3.5"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.95</wind-factor>
+  </bone>
+  <bone name="AcaHair2Right2">
+    <mass>0.18</mass>
+    <inertia x="3.6" y="3.6" z="2.6"/>
+    <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-3.5"/></centerOfMassTransform>
+    <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
+    <gravity-factor>0.22</gravity-factor><wind-factor>0.95</wind-factor>
+  </bone>
+  <constraint-group>
+    <generic-constraint bodyA="AcaHair2Nape1" bodyB="AcaHair2Nape0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.32" y="-0.256" z="-0.0704"/>
+      <linearUpperLimit x="0.32" y="0.256" z="0.0704"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.14" y="-0.17" z="-0.0924"/>
+      <angularUpperLimit x="0.14" y="0.17" z="0.0924"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaHair2Back1" bodyB="AcaHair2Back0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.66" y="-0.528" z="-0.1452"/>
+      <linearUpperLimit x="0.66" y="0.528" z="0.1452"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.235" y="-0.34" z="-0.1551"/>
+      <angularUpperLimit x="0.235" y="0.34" z="0.1551"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+    <generic-constraint bodyA="AcaHair2Back2" bodyB="AcaHair2Back1">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.66" y="-0.528" z="-0.1452"/>
+      <linearUpperLimit x="0.66" y="0.528" z="0.1452"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.235" y="-0.34" z="-0.1551"/>
+      <angularUpperLimit x="0.235" y="0.34" z="0.1551"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaHair2Left1" bodyB="AcaHair2Left0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.66" y="-0.528" z="-0.1452"/>
+      <linearUpperLimit x="0.66" y="0.528" z="0.1452"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.235" y="-0.34" z="-0.1551"/>
+      <angularUpperLimit x="0.235" y="0.34" z="0.1551"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+    <generic-constraint bodyA="AcaHair2Left2" bodyB="AcaHair2Left1">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.66" y="-0.528" z="-0.1452"/>
+      <linearUpperLimit x="0.66" y="0.528" z="0.1452"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.235" y="-0.34" z="-0.1551"/>
+      <angularUpperLimit x="0.235" y="0.34" z="0.1551"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <constraint-group>
+    <generic-constraint bodyA="AcaHair2Right1" bodyB="AcaHair2Right0">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.66" y="-0.528" z="-0.1452"/>
+      <linearUpperLimit x="0.66" y="0.528" z="0.1452"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.235" y="-0.34" z="-0.1551"/>
+      <angularUpperLimit x="0.235" y="0.34" z="0.1551"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+    <generic-constraint bodyA="AcaHair2Right2" bodyB="AcaHair2Right1">
+      <frameInA><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInA>
+      <useLinearReferenceFrameA>false</useLinearReferenceFrameA>
+      <linearLowerLimit x="-0.66" y="-0.528" z="-0.1452"/>
+      <linearUpperLimit x="0.66" y="0.528" z="0.1452"/>
+      <linearStiffness x="16" y="16" z="26"/>
+      <linearDamping x="1.9" y="1.9" z="2.5"/>
+      <linearEquilibrium x="0" y="0" z="0"/>
+      <angularLowerLimit x="-0.235" y="-0.34" z="-0.1551"/>
+      <angularUpperLimit x="0.235" y="0.34" z="0.1551"/>
+      <angularStiffness x="42" y="40" z="36"/>
+      <angularDamping x="9" y="9" z="8"/>
+      <angularEquilibrium x="0" y="0" z="0"/>
+    </generic-constraint>
+  </constraint-group>
+  <per-vertex-shape name="AcalyphaHair2">
+    <shared>internal</shared>
+    <margin>0.23</margin>
+    <tag>AcalyphaHair</tag>
+    <can-collide-with-tag>AcalyphaShoulders</can-collide-with-tag>
+    <can-collide-with-tag>AcalyphaCloak</can-collide-with-tag>
+  </per-vertex-shape>
+  <per-vertex-shape name="AcalyphaHair2HL">
+    <shared>internal</shared>
+    <margin>0.23</margin>
+    <tag>AcalyphaHair</tag>
+    <can-collide-with-tag>AcalyphaShoulders</can-collide-with-tag>
+    <can-collide-with-tag>AcalyphaCloak</can-collide-with-tag>
+  </per-vertex-shape>
+</system>

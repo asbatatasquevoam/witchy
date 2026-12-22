@@ -1,0 +1,15 @@
+AcalyphaPeer168 for Steam Skyrim 1.7.104 and SKSE 2.3.1 only
+
+The DLL is already built. These files are for inspection or rebuilding.
+Use the official SKSE 2.3.1 source at https://github.com/ianpatt/skse64
+with the skse64 and skse64_common header folders under sdk.
+This build uses Zig 0.14.1 on Windows for the Microsoft x64 ABI.
+Run each command in the folder containing this file.
+
+zig dlltool -m i386:x86-64 -d kernel32.def -l kernel32.lib
+zig clang -target x86_64-pc-windows-msvc -std=c++20 -ffreestanding -fno-exceptions -fno-rtti -fno-strict-aliasing -Wall -Wextra -O2 -Isdk -c AcalyphaPeer168.cpp -o AcalyphaPeer168.obj
+zig lld-link /dll /noentry /machine:x64 /dynamicbase /nxcompat /nodefaultlib /Brepro /out:AcalyphaPeer168.dll AcalyphaPeer168.obj kernel32.lib
+
+This helper is specific to the private co-op setup. Use only with its
+matching Papyrus script and exact game build. Rebuild and revalidate
+the SDK interfaces and game layouts before changing the target version.
