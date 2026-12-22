@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.4-husband (Re-rig Completo da Coxa Direita no `HHChest_0/1.nif` — Shearling Outfit)
+- **Pesos e ossos refeitos em todos os 6 shapes da saia de `HHChest_0/1.nif`** (`UNP_chest`, `UNP_fur`, `UNP_furBack`, `UNP_chainFront`, `UNP_chainBack`, `UNP_chainRings`):
+  - Removidos 100% dos pesos de `NPC R Calf` / `AcaRobeEnd0/1` (que puxavam a saia para trás através da coxa ao agachar) e pesos cruzados de `NPC L Thigh` / `AcaRobeLeft0/1`.
+  - Parte superior/média da coxa direita (`46 <= Z < 61`) travada 1:1 em `NPC R Thigh [RThg]` e barra inferior (`Z < 46`) mesclada suavemente em `AcaRobePanel1/2` (mantendo a física na ponta da saia).
+  - Folga radial unificada aplicada em vestido + pele + correntes douradas sobre corpo e meia rendada.
+- **`Robe.xml` + `BodyCollision.xml` + `StockingsCollision.xml`:**
+  - Adicionada colisão `AcalyphaRobe` ↔ `AcalyphaBodyCol` e reduzido `gravity-factor` (`0.22 → 0.08`) para a inclinação ao agachar não empurrar o tecido para dentro da coxa.
+
 ## v0.3.3-husband (Re-pesagem Real da Coxa Direita + Cabelo Traseiro Recolhido no Capuz)
 - **Coxa direita no `Witch's outfit` (`LIGHT_T1_TORSO_0/1.nif`):**
   - Removidos pesos cruzados (`NPC L Thigh`, `AcaSplitSkirtL1/L2`, `NPC Spine`) e arrasto de pelve nos vértices frontais sobre a coxa direita (`Low_Skirt02`), transferindo diretamente para `NPC R Thigh [RThg]` para a saia subir 1:1 com a perna ao andar, correr e agachar.

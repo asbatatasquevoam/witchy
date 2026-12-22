@@ -15,6 +15,7 @@
     <tag>AcalyphaBodyCol</tag>
     <can-collide-with-tag>AcalyphaSkirtPanel</can-collide-with-tag>
     <can-collide-with-tag>AcalyphaSkirt</can-collide-with-tag>
+    <can-collide-with-tag>AcalyphaRobe</can-collide-with-tag>
     <can-collide-with-tag>AcalyphaHair</can-collide-with-tag>
   </per-triangle-shape>
 </system>

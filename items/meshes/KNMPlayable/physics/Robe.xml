@@ -10,35 +10,35 @@
     <inertia x="3.6" y="3.6" z="2.6"/>
     <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-2.1"/></centerOfMassTransform>
     <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
-    <gravity-factor>0.22</gravity-factor><wind-factor>0.52</wind-factor>
+    <gravity-factor>0.08</gravity-factor><wind-factor>0.52</wind-factor>
   </bone>
   <bone name="AcaRobeLeft1">
     <mass>0.18</mass>
     <inertia x="3.6" y="3.6" z="2.6"/>
     <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-2.1"/></centerOfMassTransform>
     <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
-    <gravity-factor>0.22</gravity-factor><wind-factor>0.52</wind-factor>
+    <gravity-factor>0.08</gravity-factor><wind-factor>0.52</wind-factor>
   </bone>
   <bone name="AcaRobePanel1">
     <mass>0.18</mass>
     <inertia x="3.6" y="3.6" z="2.6"/>
     <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-3.1"/></centerOfMassTransform>
     <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
-    <gravity-factor>0.22</gravity-factor><wind-factor>0.58</wind-factor>
+    <gravity-factor>0.08</gravity-factor><wind-factor>0.58</wind-factor>
   </bone>
   <bone name="AcaRobePanel2">
     <mass>0.18</mass>
     <inertia x="3.6" y="3.6" z="2.6"/>
     <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-3.1"/></centerOfMassTransform>
     <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
-    <gravity-factor>0.22</gravity-factor><wind-factor>0.58</wind-factor>
+    <gravity-factor>0.08</gravity-factor><wind-factor>0.58</wind-factor>
   </bone>
   <bone name="AcaRobeEnd1">
     <mass>0.18</mass>
     <inertia x="3.6" y="3.6" z="2.6"/>
     <centerOfMassTransform><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="-3.1"/></centerOfMassTransform>
     <linearDamping>0.48</linearDamping><angularDamping>0.50</angularDamping>
-    <gravity-factor>0.22</gravity-factor><wind-factor>0.58</wind-factor>
+    <gravity-factor>0.08</gravity-factor><wind-factor>0.58</wind-factor>
   </bone>
   <constraint-group>
     <generic-constraint bodyA="AcaRobeWaist1" bodyB="AcaRobeWaist0">
@@ -51,7 +51,7 @@
       <linearEquilibrium x="0" y="0" z="0"/>
       <angularLowerLimit x="-0.14" y="-0.17" z="-0.0924"/>
       <angularUpperLimit x="0.14" y="0.17" z="0.0924"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularStiffness x="22" y="22" z="24"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -67,7 +67,7 @@
       <linearEquilibrium x="0" y="0" z="0"/>
       <angularLowerLimit x="-0.14" y="-0.17" z="-0.0924"/>
       <angularUpperLimit x="0.14" y="0.17" z="0.0924"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularStiffness x="22" y="22" z="24"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -81,9 +81,9 @@
       <linearStiffness x="16" y="16" z="26"/>
       <linearDamping x="1.9" y="1.9" z="2.5"/>
       <linearEquilibrium x="0" y="0" z="0"/>
-      <angularLowerLimit x="-0.145" y="-0.18" z="-0.0957"/>
-      <angularUpperLimit x="0.145" y="0.18" z="0.0957"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularLowerLimit x="-0.65" y="-0.55" z="-0.22"/>
+      <angularUpperLimit x="0.65" y="0.55" z="0.22"/>
+      <angularStiffness x="22" y="22" z="24"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -95,9 +95,9 @@
       <linearStiffness x="16" y="16" z="26"/>
       <linearDamping x="1.9" y="1.9" z="2.5"/>
       <linearEquilibrium x="0" y="0" z="0"/>
-      <angularLowerLimit x="-0.145" y="-0.18" z="-0.0957"/>
-      <angularUpperLimit x="0.145" y="0.18" z="0.0957"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularLowerLimit x="-0.65" y="-0.55" z="-0.22"/>
+      <angularUpperLimit x="0.65" y="0.55" z="0.22"/>
+      <angularStiffness x="22" y="22" z="24"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -111,9 +111,9 @@
       <linearStiffness x="16" y="16" z="26"/>
       <linearDamping x="1.9" y="1.9" z="2.5"/>
       <linearEquilibrium x="0" y="0" z="0"/>
-      <angularLowerLimit x="-0.145" y="-0.18" z="-0.0957"/>
-      <angularUpperLimit x="0.145" y="0.18" z="0.0957"/>
-      <angularStiffness x="42" y="40" z="36"/>
+      <angularLowerLimit x="-0.65" y="-0.55" z="-0.22"/>
+      <angularUpperLimit x="0.65" y="0.55" z="0.22"/>
+      <angularStiffness x="22" y="22" z="24"/>
       <angularDamping x="9" y="9" z="8"/>
       <angularEquilibrium x="0" y="0" z="0"/>
     </generic-constraint>
@@ -124,4 +124,10 @@
     <tag>AcalyphaShoulders</tag>
     <can-collide-with-tag>AcalyphaHair</can-collide-with-tag>
   </per-triangle-shape>
+  <per-vertex-shape name="UNP_chest">
+    <shared>internal</shared>
+    <margin>0.30</margin>
+    <tag>AcalyphaRobe</tag>
+    <can-collide-with-tag>AcalyphaBodyCol</can-collide-with-tag>
+  </per-vertex-shape>
 </system>
