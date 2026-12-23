@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.4-husband (Upgrade Visual do Orbe de Umbral Mass — Singularidade 3D Animada)
+- **`miscitem_ilmaasi_umbralorb.nif`:**
+  - Ativado bit `Animated` em `BSXFlags` (`0xCA → 0xCB`) e corrigidos os 3 controladores de UV (`flags = 0x0008` sem `ManagerControlled`, corrigido `cvar` duplicado em `Whirls` para puxada radial `V`).
+  - Adicionada rotação contínua + pulsação gravitacional (`NiTransformController`) em `ShockRing`, `RingGlow`, `Whirls`, esfera central `Hole` (com UV *caustic* animado) e disco de acreção 3D inclinado em `Rotator` (`28°`).
+  - Mantido `bhkRigidBody` fixo sem gravidade (`mass = 0`, `gravityFactor = 0`, `MO_SYS_FIXED`).
+- **`AcalyphaSpells.esp` (`MGEF 0x0300F08C` + `EFSH 0x0300F097`):**
+  - `EFSH 0x0300F097` configurado com partículas sendo **sugadas para dentro** (`persistBirthCount = 95`, `life = 0.55s`, `speedNormal = -55`, `accelNormal = -90`, escala `42 → 6`).
+  - `MGEF 0x0300F08C` agora aplica luz roxa/escura (`0x0300F092`) e efeito de energia escura no NPC puxado (`hit_art = 0x03011838`, `art_ilmaasi_buff.nif`).
+
 ## v0.4.3-husband (Opção A — Mod 2 100% Estático UNP, Zero Física, Pele Oculta Mascarada)
 - **Removidos 100% da física de roupas (`meshes/KNMPlayable/physics/`) e BodySlide (`CalienteTools/`)** do Mod 2 (`AcalyphaItems.esp`) — não precisa mais rodar BodySlide.
 - **Restaurados os 26 NIFs UNP estáticos limpos** (`armor1..3/`) com índices globais de ossos SSE corrigidos e zero `HDT Skinned Mesh Physics Object`.
