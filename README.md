@@ -40,7 +40,7 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 
 ### 2. `items/` — Mod 2: Roupas e Gear UNP Estático (`AcalyphaItems.esp`)
 - **100% limpo — apenas roupas e gear estáticos** *(zero magias, buffs, debuffs, encantamentos, scripts mágicos, cajado, física nas roupas ou necessidade de BodySlide)*.
-- **Corpo interno UNP estático (23 ossos) com pele oculta mascarada** (tórax/seios/barriga/costas escondidos sob *Shearling* e *Witch's*, igual às roupas vanilla).
+- **Corpo interno UNP estático (23 ossos)** completo (mesmo esqueleto das roupas, zero física 3BBB nos seios/barriga e sem buracos nas costas abertas do *Witch's outfit*).
 - **7 receitas na Mesa de Curtimento (*Tanning Rack*)** — cada outfit custa **1 Leather Strip**:
   - `Royal outfit`, `Royal outfit capeless`, `Royal outfit peltless`
   - `Shearling outfit` *(capuz com slots `31 Hair + 41 LongHair` para Hood Mode; vestido `HHChest_0/1.nif` estático com coxa direita corrigida)*, `Shearling outfit hoodless`
