@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.4.5-husband (Animação de Fade-Out e Dissipação do Orbe de Umbral Mass)
+- **`scripts/_knm_aca_magic_um_script.pex` (`OnEffectFinish()`):**
+  - Alterado `TheOrb.Disable(False)` → **`TheOrb.Disable(True)`** (latente no Papyrus), fazendo a singularidade 3D desaparecer suavemente com *fade-out* em vez de sumir em 1 frame antes do `SetPosition` / `Delete`.
+  - Adicionada auto-property `form Property _knm_aca_magic_explodiss` e chamada `TheOrb.PlaceAtMe(_knm_aca_magic_explodiss, 1, False, False)` logo após `Stop(TheOrb)` para disparar o efeito de colapso sombrio na posição exata do orbe.
+- **`AcalyphaSpells.esp` (`EXPL 0x0300F09A` + `MGEF 0x0300F08C` + `EFSH 0x0300F097`):**
+  - Criado `EXPL 0x0300F09A` (`KNMPlayable_magic_explodiss`) puramente visual usando `explosion_ilmaasi_negasphere.nif` e áudio sombrio `0x0300C8BF`, com **`force = 0.0`, `damage = 0.0`, `isRadius = 0.0`**, sem `MNAM` e sem decal no chão.
+  - Vinculado `_knm_aca_magic_explodiss = 0x0300F09A` no `VMAD` de `MGEF 0x0300F08C`.
+  - Aumentado `partBirthRampDown` de `EFSH 0x0300F097` (`0.50s → 1.40s`) para alinhar a dissipação das partículas sugadas com o `fadeOut` de `1.50s`.
+- **Metadados:** `AcalyphaSpells.esp` (`SNAM`) e `fomod/info.xml` atualizados para `v0.4.5-husband`.
+
 ## v0.4.4-husband (Upgrade Visual do Orbe de Umbral Mass — Singularidade 3D Animada)
 - **`miscitem_ilmaasi_umbralorb.nif`:**
   - Ativado bit `Animated` em `BSXFlags` (`0xCA → 0xCB`) e corrigidos os 3 controladores de UV (`flags = 0x0008` sem `ManagerControlled`, corrigido `cvar` duplicado em `Whirls` para puxada radial `V`).

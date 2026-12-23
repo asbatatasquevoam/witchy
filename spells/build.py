@@ -68,7 +68,7 @@ def compile_standalone():
     )
     header = field("HEDR", struct.pack("<fII", 1.7, total, next_id))
     header += field("CNAM", b"Witchy\0")
-    header += field("SNAM", b"Acalypha Spells & Staff v0.4.4-husband | Standalone Prismatic Beam, Stranglehold, Umbral Mass (AcalyphaGravityEffect) & Skull of the Ominous King.\0")
+    header += field("SNAM", b"Acalypha Spells & Staff v0.4.5-husband | Standalone Prismatic Beam, Stranglehold, Umbral Mass (animated singularity + fade-out dissipation) & Skull of the Ominous King.\0")
     header += masters
     return record(b"TES4", 0, header) + bytes(groups)
 
