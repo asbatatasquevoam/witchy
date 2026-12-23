@@ -2,10 +2,10 @@
 
 Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / Anniversary Edition**, dividida em **três mods 100% independentes** com corpo **UNP 4K nativo** (compatível com **BHUNP / UUNP** e **Faster HDT-SMP**), sem dependência de CBBE.
 
-> **Pre-release da branch `husband` (pronta para MO2):** [**v0.4.0-husband**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.4.0-husband)
-> - **Mod 1 (Aparência + Corpo UNP 4K):** [Acalypha.-.1.Appearance.UNP-BHUNP.v0.4.0-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.4.0-husband/Acalypha.-.1.Appearance.UNP-BHUNP.v0.4.0-husband.zip)
-> - **Mod 2 (Roupas e Gear UNP — sem magias):** [Acalypha.-.2.Gear.Outfits.UNP-BHUNP.v0.4.0-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.4.0-husband/Acalypha.-.2.Gear.Outfits.UNP-BHUNP.v0.4.0-husband.zip)
-> - **Mod 3 (Magias Corrigidas + Cajado — Standalone):** [Acalypha.-.3.Spells.Staff.v0.4.0-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.4.0-husband/Acalypha.-.3.Spells.Staff.v0.4.0-husband.zip)
+> **Pre-release da branch `husband` (checkpoint estável pronto para MO2):** [**v0.4.3-husband**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.4.3-husband)
+> - **Mod 1 (Aparência + Corpo UNP 4K):** [Acalypha.-.1.Appearance.UNP-BHUNP.v0.4.3-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.4.3-husband/Acalypha.-.1.Appearance.UNP-BHUNP.v0.4.3-husband.zip)
+> - **Mod 2 (Roupas e Gear UNP Estático — zero física/BodySlide):** [Acalypha.-.2.Gear.Outfits.UNP.Static.Clean.v0.4.3-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.4.3-husband/Acalypha.-.2.Gear.Outfits.UNP.Static.Clean.v0.4.3-husband.zip)
+> - **Mod 3 (Magias Corrigidas + Cajado — Standalone):** [Acalypha.-.3.Spells.Staff.v0.4.3-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.4.3-husband/Acalypha.-.3.Spells.Staff.v0.4.3-husband.zip)
 
 ---
 
@@ -61,7 +61,7 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 
 1. **Desative todos os mods CBBE** (`CBBE`, `HDT-SMP Vanilla Armors CBBE fix`, presets/outputs CBBE e versões antigas da Acalypha).
 2. **Instale o ecossistema UNP / BHUNP** ([**BHUNP #31126**](https://www.nexusmods.com/skyrimspecialedition/mods/31126) + [**CBPC #21224**](https://www.nexusmods.com/skyrimspecialedition/mods/21224) opcional).
-3. **Instale os 3 ZIPs da pré-release [`v0.4.0-husband`](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.4.0-husband):**
+3. **Instale os 3 ZIPs da pré-release [`v0.4.3-husband`](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.4.3-husband):**
    - **Mod 1 (`Appearance`):** no FOMOD, escolha **Eu jogo como Acalypha (Solo e Co-op)** no PC da jogadora e **Co-op Viewer** no PC dos amigos.
    - **Mod 2 (`Gear & Outfits`):** instalação direta.
    - **Mod 3 (`Spells & Staff`):** instalação direta.
