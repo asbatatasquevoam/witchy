@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SliderPresets>
+    <Preset name="Acalypha - BHUNP UNP" set="Acalypha Gear - Body (BHUNP 3BBB)">
+        <Group name="Acalypha Gear (BHUNP)" />
+        <Group name="BHUNP 3BBB" />
+        <Group name="Unified UNP" />
+        <SetSlider name="UNP High" size="big" value="100" />
+        <SetSlider name="UNP Low" size="small" value="100" />
+    </Preset>
+</SliderPresets>

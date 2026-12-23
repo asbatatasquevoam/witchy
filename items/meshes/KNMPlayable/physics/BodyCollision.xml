@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <system>
-  <!-- Real UNP body triangle collider for skirt, cloak, and hair clearance -->
+  <!-- Real BHUNP 3BBB / UNP body triangle collider for skirt, cloak, robe, and hair clearance -->
   <bone name="NPC Pelvis [Pelv]"/>
   <bone name="NPC Spine [Spn0]"/>
   <bone name="NPC Spine1 [Spn1]"/>
@@ -9,7 +9,7 @@
   <bone name="NPC R Thigh [RThg]"/>
   <bone name="NPC L Calf [LClf]"/>
   <bone name="NPC R Calf [RClf]"/>
-  <per-triangle-shape name="Body">
+  <per-triangle-shape name="BaseShape">
     <shared>internal</shared>
     <margin>0.28</margin>
     <tag>AcalyphaBodyCol</tag>

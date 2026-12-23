@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.2-husband (Conversão Completa do Mod 2 para BHUNP 3BBB + BodySlide)
+- **Todos os 14 outfits + corpo interno BHUNP 3BBB Ver 4 (`AcalyphaItems.esp`) com suporte completo a BodySlide:**
+  - Adicionados `CalienteTools/BodySlide/SliderSets/Acalypha - Gear (BHUNP 3BBB).osp`, `ShapeData/AcalyphaGearBHUNP/*.nif` & `*.osd`, `SliderGroups/Acalypha Gear (BHUNP).xml` e `SliderPresets/Acalypha - BHUNP UNP.xml`.
+  - Todos os **183 sliders oficiais do BHUNP 3BBB** projetados nas 14 peças de roupa (+ slider extra **`Acalypha - Anti-Clipping Inflate`** para dar folga extra de até `+1.5` caso qualquer preset customizado clipe).
+  - Base NIFs deslocadas para o espaço zerado do BHUNP (reconstruindo o shape UNP original com `BHUNP - UNP` / `UNP High = 100`).
+  - Corpo interno `meshes/KNMPlayable/Body/femalebody_0/1.nif` pré-construído em **BHUNP 3BBB** (`UNP Low` / `UNP High`) mantendo as texturas 4K UNP da Acalypha e colisão `BodyCollision.xml` atualizada para `BaseShape`.
+
 ## v0.4.1-husband (Correção de Levitação em Stranglehold e Orbe Sombrio em Umbral Mass)
 - **`miscitem_ilmaasi_umbralorb.nif` (`UmbralOrb`):** `bhkRigidBody` corrigido para `mass = 0.0`, `gravityFactor = 0.0`, `motionSystem = MO_SYS_FIXED (7)` e `qualityType = MO_QUAL_FIXED (1)`, fazendo o orbe flutuar parado no ar em vez de cair no chão.
 - **`Stranglehold` (`MGEF 0x03011835` / `SPEL 0x03011836`):**

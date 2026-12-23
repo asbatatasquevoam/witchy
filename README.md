@@ -38,20 +38,22 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 - **6 presets RaceMenu (`.jslot`)** limpos (cabelo preto carvão `0x202424`, sem warpaints vanilla).
 - **Suporte nativo a Skyrim Together Reborn:** `AcalyphaPeer168.dll` + `AcalyphaPeerAppearance.pex` inclusos no núcleo (`00_Core`) sem Dark Face Bug e sem crash no RaceMenu.
 
-### 2. `items/` — Mod 2: Roupas e Gear UNP (`AcalyphaItems.esp`)
+### 2. `items/` — Mod 2: Roupas e Gear BHUNP 3BBB + BodySlide (`AcalyphaItems.esp`)
 - **100% limpo — apenas roupas e gear** *(zero magias, buffs, debuffs, encantamentos, scripts mágicos ou cajado)*.
+- **Suporte completo a BHUNP 3BBB + BodySlide:** todos os **14 outfits + corpo interno BHUNP 3BBB Ver 4** (15 SliderSets no grupo **`Acalypha Gear (BHUNP)`**) com os **183 sliders oficiais do BHUNP** + slider extra **`Acalypha - Anti-Clipping Inflate`**.
+  - Preset incluído: **`Acalypha - BHUNP UNP`** (ou use **`BHUNP - UNP`** / qualquer preset BHUNP no Batch Build).
 - **7 receitas na Mesa de Curtimento (*Tanning Rack*)** — cada outfit custa **1 Leather Strip**:
   - `Royal outfit`, `Royal outfit capeless`, `Royal outfit peltless`
   - `Shearling outfit` *(capuz com slots `31 Hair + 41 LongHair` para Hood Mode; vestido `HHChest_0/1.nif` sem física para zero clipping na coxa direita)*, `Shearling outfit hoodless`
   - `Witch's outfit`, `Witch's outfit unshod`
-- Física **Faster HDT-SMP** + colisão corporal (`BodyCollision.xml` / `StockingsCollision.xml`) nos outfits compatíveis e 21+ NIFs SSE com índices globais de ossos corrigidos.
+- Física **Faster HDT-SMP** + colisão corporal (`BodyCollision.xml` em `BaseShape` / `StockingsCollision.xml`) nos outfits compatíveis e 21+ NIFs SSE com índices globais de ossos corrigidos.
 
 ### 3. `spells/` — Mod 3: Magias Corrigidas e Cajado (`AcalyphaSpells.esp`)
-- **100% standalone** *(não depende do Mod 1 nem do Mod 2)* — incorpora o sistema de gravidade corrigido da branch `princess` (`AcalyphaGravityEffect.pex` / `.psc` + ferramentas `spells/build.py` e `spells/records.json`).
+- **100% standalone** *(não depende do Mod 1 nem do Mod 2)* — inclui `spells/build.py` e `spells/records.json`.
 - **4 receitas na Mesa de Curtimento (*Tanning Rack*)** — cada item custa **1 Leather Strip**:
-  - `Spell tome: Umbral` → ensina **Prismatic Beam**
-  - `Spell tome: Ominousness` → ensina **Stranglehold** *(gravidade corrigida via `AcalyphaGravityEffect.pex` — ergue e mantém o alvo à frente do conjurador)*
-  - `Spell tome: Ragnarök` → ensina **Umbral Mass** *(gravidade corrigida via `AcalyphaGravityEffect.pex` — puxa o alvo para uma esfera fixa mesmo parado)*
+  - `Spell tome: Umbral` → ensina **Prismatic Beam** *(dano escalável 10 → 200)*
+  - `Spell tome: Ominousness` → ensina **Stranglehold** *(`_knm_aca_magic_darkforce_script`, `SV3_Push = -6.5`, carga `1.0s` — ergue e levita o alvo à frente do conjurador)*
+  - `Spell tome: Ragnarök` → ensina **Umbral Mass** *(`_knm_aca_magic_um_script` + orbe flutuante fixo sem gravidade, `SV3_Height = 190.0`, `SV3_MinDist = 0.0`, carga `1.0s` — puxa alvos imediatamente para cima)*
   - `Skull of the Ominous King` → cajado encantado com **Prismatic Beam**
 
 ---

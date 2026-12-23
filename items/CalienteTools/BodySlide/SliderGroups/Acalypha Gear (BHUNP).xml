@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SliderGroups>
+    <Group name="Acalypha Gear (BHUNP)">
+        <Member name="Acalypha Gear - Body (BHUNP 3BBB)" />
+        <Member name="Acalypha Gear - Wild Witch Torso" />
+        <Member name="Acalypha Gear - Wild Witch Skirt" />
+        <Member name="Acalypha Gear - Wild Witch Gauntlets" />
+        <Member name="Acalypha Gear - Wild Witch Boots" />
+        <Member name="Acalypha Gear - Scarlet Dawn Boots" />
+        <Member name="Acalypha Gear - Fur Hood" />
+        <Member name="Acalypha Gear - Wild Witch Cloak" />
+        <Member name="Acalypha Gear - Shoulder Cape" />
+        <Member name="Acalypha Gear - Shearling Dress (Static)" />
+        <Member name="Acalypha Gear - Fur Mantle" />
+        <Member name="Acalypha Gear - Brown Stockings" />
+        <Member name="Acalypha Gear - Witch Top" />
+        <Member name="Acalypha Gear - Witch Split Skirt" />
+        <Member name="Acalypha Gear - Witch Feathers Mantle" />
+    </Group>
+    <Group name="BHUNP 3BBB">
+        <Member name="Acalypha Gear - Body (BHUNP 3BBB)" />
+        <Member name="Acalypha Gear - Wild Witch Torso" />
+        <Member name="Acalypha Gear - Wild Witch Skirt" />
+        <Member name="Acalypha Gear - Wild Witch Gauntlets" />
+        <Member name="Acalypha Gear - Wild Witch Boots" />
+        <Member name="Acalypha Gear - Scarlet Dawn Boots" />
+        <Member name="Acalypha Gear - Fur Hood" />
+        <Member name="Acalypha Gear - Wild Witch Cloak" />
+        <Member name="Acalypha Gear - Shoulder Cape" />
+        <Member name="Acalypha Gear - Shearling Dress (Static)" />
+        <Member name="Acalypha Gear - Fur Mantle" />
+        <Member name="Acalypha Gear - Brown Stockings" />
+        <Member name="Acalypha Gear - Witch Top" />
+        <Member name="Acalypha Gear - Witch Split Skirt" />
+        <Member name="Acalypha Gear - Witch Feathers Mantle" />
+    </Group>
+    <Group name="Unified UNP">
+        <Member name="Acalypha Gear - Body (BHUNP 3BBB)" />
+        <Member name="Acalypha Gear - Wild Witch Torso" />
+        <Member name="Acalypha Gear - Wild Witch Skirt" />
+        <Member name="Acalypha Gear - Wild Witch Gauntlets" />
+        <Member name="Acalypha Gear - Wild Witch Boots" />
+        <Member name="Acalypha Gear - Scarlet Dawn Boots" />
+        <Member name="Acalypha Gear - Fur Hood" />
+        <Member name="Acalypha Gear - Wild Witch Cloak" />
+        <Member name="Acalypha Gear - Shoulder Cape" />
+        <Member name="Acalypha Gear - Shearling Dress (Static)" />
+        <Member name="Acalypha Gear - Fur Mantle" />
+        <Member name="Acalypha Gear - Brown Stockings" />
+        <Member name="Acalypha Gear - Witch Top" />
+        <Member name="Acalypha Gear - Witch Split Skirt" />
+        <Member name="Acalypha Gear - Witch Feathers Mantle" />
+    </Group>
+</SliderGroups>
