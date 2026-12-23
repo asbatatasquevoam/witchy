@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.0-husband (Arquitetura em 3 Mods Independentes: Corpo + Gear + Spells da Branch `princess`)
+- **Mod 1 (`appearance/` — `AcalyphaAppearance.esp`):** mantido 100% UNP 4K nativo com cabelos `SBP_131_HAIR` corrigidos e visibilidade co-op (FOMOD atualizado para `v0.4.0-husband`).
+- **Mod 2 (`items/` — `AcalyphaItems.esp`) limpo para 100% Gear & Outfits:**
+  - Removidos todos os registros de magias, efeitos mágicos, buffs/debuffs, encantamentos, tomos, cajado, scripts Papyrus (`scripts/_knm_aca_magic_*.pex`), meshes (`magic/`, `StaffScull.nif`) e texturas mágicas/arma.
+  - Mantidos exclusivamente os 7 outfits UNP (34 registros: `TXST`, `ARMA`, `ARMO`, 7 `COBJ` na Tanning Rack) com os mesmos FormIDs originais.
+- **Mod 3 (`spells/` — `AcalyphaSpells.esp`) criado como módulo 100% standalone a partir da branch `princess`:**
+  - Incorporados `AcalyphaGravityEffect.pex` / `.psc` (correção de **Stranglehold** e **Umbral Mass**), scripts mágicos, meshes, texturas, `spells/records.json` e `spells/build.py` (atualizado para gerar o ESP standalone completo).
+  - Contém 73 registros (64 registros mágicos + 3 Spell Tomes + cajado encantado `Skull of the Ominous King` + 4 receitas na Tanning Rack), sem dependência do Mod 1 ou Mod 2.
+
 ## v0.3.6-husband (Correção definitiva dos Cabelos da Acalypha `SBP_131_HAIR` + `HHChest` Estático)
 - **Cabelos da Acalypha (`hair1/2/3`, normais e `drape/`):**
   - Corrigido o `BSDismemberSkinInstance` de `31 (0x001F — slot de armadura/peruca)` para **`131 (0x0083 — SBP_131_HAIR)`** em `hair1`, `hair2` e variantes `hairHL`/`drape`. Agora todos os cabelos da Acalypha são ocultados/recortados corretamente por qualquer capuz/capacete (inclusive no **Hood Mode** do Dynamic Helmet Hair), igual aos cabelos vanilla e KS Hairdos.
