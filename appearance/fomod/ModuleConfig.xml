@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>Acalypha - 1. Appearance and Body (UNP/BHUNP SSE) v0.4.0-husband</moduleName>
+  <moduleName>Acalypha - 1. Appearance and Body (UNP/BHUNP SSE) v0.4.3-husband</moduleName>
   <moduleImage path="fomod\images\main.png" />
   <requiredInstallFiles>
     <folder source="00_Core" destination="" priority="0" />
