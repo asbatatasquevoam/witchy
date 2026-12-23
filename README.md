@@ -38,15 +38,14 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 - **6 presets RaceMenu (`.jslot`)** limpos (cabelo preto carvão `0x202424`, sem warpaints vanilla).
 - **Suporte nativo a Skyrim Together Reborn:** `AcalyphaPeer168.dll` + `AcalyphaPeerAppearance.pex` inclusos no núcleo (`00_Core`) sem Dark Face Bug e sem crash no RaceMenu.
 
-### 2. `items/` — Mod 2: Roupas e Gear BHUNP 3BBB + BodySlide (`AcalyphaItems.esp`)
-- **100% limpo — apenas roupas e gear** *(zero magias, buffs, debuffs, encantamentos, scripts mágicos ou cajado)*.
-- **Suporte completo a BHUNP 3BBB + BodySlide:** todos os **14 outfits + corpo interno BHUNP 3BBB Ver 4** (15 SliderSets no grupo **`Acalypha Gear (BHUNP)`**) com os **183 sliders oficiais do BHUNP** + slider extra **`Acalypha - Anti-Clipping Inflate`**.
-  - Preset incluído: **`Acalypha - BHUNP UNP`** (ou use **`BHUNP - UNP`** / qualquer preset BHUNP no Batch Build).
+### 2. `items/` — Mod 2: Roupas e Gear UNP Estático (`AcalyphaItems.esp`)
+- **100% limpo — apenas roupas e gear estáticos** *(zero magias, buffs, debuffs, encantamentos, scripts mágicos, cajado, física nas roupas ou necessidade de BodySlide)*.
+- **Corpo interno UNP estático (23 ossos) com pele oculta mascarada** (tórax/seios/barriga/costas escondidos sob *Shearling* e *Witch's*, igual às roupas vanilla).
 - **7 receitas na Mesa de Curtimento (*Tanning Rack*)** — cada outfit custa **1 Leather Strip**:
   - `Royal outfit`, `Royal outfit capeless`, `Royal outfit peltless`
-  - `Shearling outfit` *(capuz com slots `31 Hair + 41 LongHair` para Hood Mode; vestido `HHChest_0/1.nif` sem física para zero clipping na coxa direita)*, `Shearling outfit hoodless`
+  - `Shearling outfit` *(capuz com slots `31 Hair + 41 LongHair` para Hood Mode; vestido `HHChest_0/1.nif` estático com coxa direita corrigida)*, `Shearling outfit hoodless`
   - `Witch's outfit`, `Witch's outfit unshod`
-- Física **Faster HDT-SMP** + colisão corporal (`BodyCollision.xml` em `BaseShape` / `StockingsCollision.xml`) nos outfits compatíveis e 21+ NIFs SSE com índices globais de ossos corrigidos.
+- Todos os NIFs SSE com índices globais de ossos corrigidos.
 
 ### 3. `spells/` — Mod 3: Magias Corrigidas e Cajado (`AcalyphaSpells.esp`)
 - **100% standalone** *(não depende do Mod 1 nem do Mod 2)* — inclui `spells/build.py` e `spells/records.json`.

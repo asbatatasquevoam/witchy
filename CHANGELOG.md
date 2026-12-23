@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.3-husband (Opção A — Mod 2 100% Estático UNP, Zero Física, Pele Oculta Mascarada)
+- **Removidos 100% da física de roupas (`meshes/KNMPlayable/physics/`) e BodySlide (`CalienteTools/`)** do Mod 2 (`AcalyphaItems.esp`) — não precisa mais rodar BodySlide.
+- **Restaurados os 26 NIFs UNP estáticos limpos** (`armor1..3/`) com índices globais de ossos SSE corrigidos e zero `HDT Skinned Mesh Physics Object`.
+- **Corpo interno estático UNP (23 ossos, sem física 3BBB):** `Body/femalebody_0/1.nif` restaurado com texturas 4K UNP da Acalypha e **triângulos de pele escondida (tórax/seios/barriga/costas) mascarados**, igual às roupas vanilla, impedindo pele de atravessar os vestidos.
+- **Coxa direita corrigida em modo estático:** pesos limpos e folga radial suave reaplicados em `HHChest_0/1.nif` e `LIGHT_T1_TORSO_0/1.nif`.
+
 ## v0.4.2-husband (Conversão Completa do Mod 2 para BHUNP 3BBB + BodySlide)
 - **Todos os 14 outfits + corpo interno BHUNP 3BBB Ver 4 (`AcalyphaItems.esp`) com suporte completo a BodySlide:**
   - Adicionados `CalienteTools/BodySlide/SliderSets/Acalypha - Gear (BHUNP 3BBB).osp`, `ShapeData/AcalyphaGearBHUNP/*.nif` & `*.osd`, `SliderGroups/Acalypha Gear (BHUNP).xml` e `SliderPresets/Acalypha - BHUNP UNP.xml`.
