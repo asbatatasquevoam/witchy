@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.4.1-husband (Correção de Levitação em Stranglehold e Orbe Sombrio em Umbral Mass)
+- **`miscitem_ilmaasi_umbralorb.nif` (`UmbralOrb`):** `bhkRigidBody` corrigido para `mass = 0.0`, `gravityFactor = 0.0`, `motionSystem = MO_SYS_FIXED (7)` e `qualityType = MO_QUAL_FIXED (1)`, fazendo o orbe flutuar parado no ar em vez de cair no chão.
+- **`Stranglehold` (`MGEF 0x03011835` / `SPEL 0x03011836`):**
+  - Substituído `AcalyphaGravityEffect` (que falhava usando `SetPosition` em um `FXEmptyActivator` sem 3D e interrompia a puxada contínua) por `_knm_aca_magic_darkforce_script` (baseado em `MoveTo` + `PushActorAway` contínuo).
+  - Propriedades ajustadas para levitação real no SSE: `SV3_Push = -6.5`, `SV3_DangleZ = 256.0`, `SV3_DistanceInFront = 200.0`, `SV3_UpdateRate = 0.1`.
+  - Tempo de carga reduzido: `SPEL charge 5.0s → 1.0s` e `MGEF cast_time 2.5s → 0.8s`.
+- **`Umbral Mass` (`MGEF 0x0300F08C` / `SPEL 0x0300F099`):**
+  - Substituído `AcalyphaGravityEffect` por `_knm_aca_magic_um_script` (`MoveTo` + shader do orbe + `PushActorAway` contínuo).
+  - Propriedades ajustadas para ativação imediata mesmo em alvos parados: `SV3_Height = 190.0`, `SV3_MinDist = 0.0`, `SV3_UpdateRatePing = 0.05`, `SV3_UpdateRate = 0.1`, `SV3_PushForce = -7.0`.
+  - Tempo de carga reduzido (`charge 5.0s → 1.0s`, `cast_time 2.5s → 0.8s`), removida flag `NoArea`, adicionadas `FXPersist | NoDeathDispel` e `area = 8` (sem `EXPL 0x0300C8BE`, que empurraria os alvos para longe).
+- **`Prismatic Beam` (`0x0300C8C5`) e `Skull of the Ominous King` (`0x03006E9D`):** auditados e confirmados íntegros.
+
 ## v0.4.0-husband (Arquitetura em 3 Mods Independentes: Corpo + Gear + Spells da Branch `princess`)
 - **Mod 1 (`appearance/` — `AcalyphaAppearance.esp`):** mantido 100% UNP 4K nativo com cabelos `SBP_131_HAIR` corrigidos e visibilidade co-op (FOMOD atualizado para `v0.4.0-husband`).
 - **Mod 2 (`items/` — `AcalyphaItems.esp`) limpo para 100% Gear & Outfits:**

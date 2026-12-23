@@ -39,12 +39,12 @@ def compile_standalone():
     for entry in records:
         by_type.setdefault(entry["type"], []).append(entry)
 
-    # Sanity check: verify AcalyphaGravityEffect is present on Umbral Mass and Stranglehold
-    for fid, name in (("0300F08C", "Umbral Mass"), ("03011835", "Stranglehold")):
+    # Sanity check: verify working MoveTo-based gravity scripts on Umbral Mass and Stranglehold
+    for fid, expected in (("0300F08C", b"_knm_aca_magic_um_script"), ("03011835", b"_knm_aca_magic_darkforce_script")):
         eff, = [r for r in records if r["id"] == fid]
         vmad, = [bytes.fromhex(f["hex"]) for f in eff["fields"] if f["tag"] == "VMAD"]
-        if b"AcalyphaGravityEffect" not in vmad:
-            raise ValueError(f"Missing AcalyphaGravityEffect script on {name} ({fid})")
+        if expected not in vmad:
+            raise ValueError(f"Missing {expected!r} on {fid}")
 
     groups = bytearray()
     total = 0
@@ -68,7 +68,7 @@ def compile_standalone():
     )
     header = field("HEDR", struct.pack("<fII", 1.7, total, next_id))
     header += field("CNAM", b"Witchy\0")
-    header += field("SNAM", b"Acalypha Spells & Staff v0.4.0-husband | Standalone Prismatic Beam, Stranglehold, Umbral Mass (AcalyphaGravityEffect) & Skull of the Ominous King.\0")
+    header += field("SNAM", b"Acalypha Spells & Staff v0.4.1-husband | Standalone Prismatic Beam, Stranglehold, Umbral Mass (AcalyphaGravityEffect) & Skull of the Ominous King.\0")
     header += masters
     return record(b"TES4", 0, header) + bytes(groups)
 
