@@ -72,6 +72,7 @@ FID_REFR_ACT3_LIGHT = 0x06000858  # Temp in DoomstoneTundraMarsh01
 
 # Master FormIDs (remapped to master index 03/04/05)
 M1_SKIN_ARMO        = 0x03000823
+M1_HUMAN_SKIN_ARMO  = 0x030008B6  # AcaPl_HumanSkin_ARMO (clean 4K human body, clawless hands, keeps vanilla male/beast bodies)
 M1_HEAD_TEX         = 0x03000803  # AcaPl_HeadTex
 M1_HEAD_HP          = 0x03000810  # AcaPl_Head_HP (matches Acalypha 4.jslot)
 M1_MOUTH_HP         = 0x03000811
@@ -79,9 +80,9 @@ M1_EYES_BLUE_HP     = 0x03000812
 M1_BROWS_HP         = 0x03000814
 M1_HAIR1_HP         = 0x03000815
 M1_HAIR3_HP         = 0x0300081B
+# Only hide supernatural glowing witch eyes in RaceMenu before the quest so Witch - Human & Witch Human Fixed work immediately
 M1_HIDE_HDPTS       = (
-    0x03000810, 0x03000811, 0x03000812, 0x03000813,
-    0x03000814, 0x03000815, 0x03000818, 0x0300081B,
+    0x03000812, 0x03000813,
 )
 
 M2_ARMORS           = (
@@ -389,9 +390,25 @@ def build_esp() -> bytes:
             out += sub(t, v)
         hdpt_body += rec("HDPT", fid, bytes(out), flags=flg)
 
-    # NPC_ override: clean vanilla Player (no WNAM)
+    # NPC_ override: Player starts with AcaPl_HumanSkin_ARMO (clean 4K human body, clawless hands; vanilla male/beast bodies intact)
     _, pflg, psubs = sky_recs[SKY_PLAYER_NPC]
-    npc_body = rec("NPC_", SKY_PLAYER_NPC, b"".join(sub(t, v) for t, v in psubs), flags=pflg)
+    out_psubs = []
+    has_wnam = False
+    has_rnam = False
+    for t, v in psubs:
+        if t == "WNAM":
+            out_psubs.append((t, struct.pack("<I", M1_HUMAN_SKIN_ARMO)))
+            has_wnam = True
+        else:
+            out_psubs.append((t, v))
+            if t == "RNAM":
+                has_rnam = True
+                if not has_wnam and not any(k == "WNAM" for k, _ in psubs):
+                    out_psubs.append(("WNAM", struct.pack("<I", M1_HUMAN_SKIN_ARMO)))
+                    has_wnam = True
+    assert has_rnam, "NPC_ 0x00000007 missing RNAM for WNAM insertion"
+    assert has_wnam, "Failed to set WNAM on NPC_ 0x00000007"
+    npc_body = rec("NPC_", SKY_PLAYER_NPC, b"".join(sub(t, v) for t, v in out_psubs), flags=pflg)
 
     # MGEF + SPEL for Aspect of the Witch (Lesser Power)
     _, _, mg_tmpl = sky_recs[SKY_MGEF_TEMPLATE]
@@ -805,7 +822,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000860))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.8-husband | Witch questline gating Mod 1 (Witch preset default: Hair 3 + jet-black #000000 + updated face, dynamic form lookup, ReplaceHeadPart beast-mouth fix, PO3_SKINTINT cleanup), Mod 2, and Mod 3."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.9-husband | Human presets (Witch - Human & Witch Human Fixed) unlocked pre-quest; Witch Form, glowing eyes, Mod 2 outfits & Mod 3 spells quest-gated."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes

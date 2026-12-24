@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.9-husband (Mod 4: Presets Humanos Liberados Sem Quest)
+- **`witch_quest/build.py`:**
+  - `M1_HIDE_HDPTS` agora oculta **apenas os 2 olhos brilhantes sobrenaturais da bruxa** (`0x03000812` e `0x03000813`) antes da quest, liberando `AcaPl_Head_HP`, `AcaPl_HeadHuman_HP`, `AcaPl_EyesHuman_HP`, `AcaPl_Mouth_HP`, `AcaPl_Brows_HP` e `Hair 1/2/3` para os presets **`Witch - Human`** e **`Witch Human Fixed`** funcionarem imediatamente no RaceMenu sem precisar fazer a quest.
+  - `NPC_ 0x00000007 (Player)` passa a iniciar com **`WNAM = AcaPl_HumanSkin_ARMO` (`0x030008B6`)** (corpo 4K humano limpo sem braços pretos, marca nas costas ou garras, preservando corpos masculinos e raças bestiais).
+  - Forma de Bruxa, olhos brilhantes, outfits do Mod 2 e magias/cajado do Mod 3 continuam travados pela quest.
+- **`AcaQ_QuestScript`:** em `EnforceNormalFormLoadCheck()`, ao sair de `WitchSkin` em Forma Normal, restaura `AcaPl_HumanSkin_ARMO` (`0x030008B6`) com fallback para `None`.
+- FOMOD do Mod 4 (`info.xml` e `ModuleConfig.xml`) e `SNAM` atualizados para **`0.5.9-husband`**.
+
 ## v0.5.8-husband (Unificação dos 4 Mods + Preset `Witch` Padrão + Fix FOMOD)
 - **Preset humano standalone no Mod 1 (`Witch - Human.jslot`, baseado no `Witch Human Fixed`) + variante `03_HumanBody`:**
   - `femalehead_human.dds` (4K DXT1, 13 mips): removidas a mancha escura do olho esquerdo e todas as veias/rachaduras escuras ao redor dos olhos, têmporas e bochechas, preservando poros, sardas leves, cílios, lábios e a pinta natural. Conectada a `femalehead_human.nif`, `TXST 0x030008B7` (`AcaPl_HumanHeadTex`), `HDPT 0x030008B0` (`AcaPl_HeadHuman_HP`) e `Witch - Human.jslot`.

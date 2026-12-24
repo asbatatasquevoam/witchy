@@ -560,7 +560,8 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
     if AcaQ_IsWitchForm.GetValue() < 1.0
         ActorBase kBase = akPlayer.GetActorBase()
         if kBase != None && WitchSkin != None && kBase.GetSkin() == WitchSkin
-            kBase.SetSkin(None)
+            Armor humanSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
+            kBase.SetSkin(humanSkin)
             akPlayer.QueueNiNodeUpdate()
         endif
         PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")

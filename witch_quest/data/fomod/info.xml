@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fomod>
-  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.5.8-husband</Name>
+  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.5.9-husband</Name>
   <Author>asbatatasquevoam</Author>
-  <Version>0.5.8-husband</Version>
+  <Version>0.5.9-husband</Version>
   <Website>https://github.com/asbatatasquevoam/witchy/tree/husband</Website>
-  <Description>Mod 4 (Requires Mods 1, 2 &amp; 3): Short environmental Witch transformation questline with zero custom NPCs (English). Uses the Witch preset appearance as default (Hair 3, jet-black #000000, blue runic eyes, porcelain #94BAD1 skin, updated facial meshes). Start beneath Anise's Cabin (Act I), continue to Glenmoril Coven (Act II), and finish near The Apprentice Stone (Act III). Blocks Witch gear, spells, and staff in normal form and cleans PO3_SKINTINT safely for RaceSexMenu.</Description>
+  <Description>Mod 4 (Requires Mods 1, 2 &amp; 3): Short environmental Witch transformation questline with zero custom NPCs (English). Human presets (Witch - Human &amp; Witch Human Fixed, Hair 1/2/3, clean 4K human body without black arms/claws) are unlocked immediately in RaceMenu without needing the quest. Supernatural Witch Form (glowing eyes, black-arm/clawed witch body), Mod 2 outfits, and Mod 3 spells/staff remain gated behind the quest. Cleans PO3_SKINTINT safely for RaceSexMenu.</Description>
 </fomod>

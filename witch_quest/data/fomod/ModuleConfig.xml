@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.5.8-husband</moduleName>
+  <moduleName>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.5.9-husband</moduleName>
   <requiredInstallFiles>
     <file source="AcalyphaWitchQuest.esp" destination="AcalyphaWitchQuest.esp" priority="0" />
     <folder source="scripts" destination="scripts" priority="0" />
   </requiredInstallFiles>
   <installSteps order="Explicit">
-    <installStep name="Acalypha - 4. The Incomplete Ritual (v0.5.8-husband)">
+    <installStep name="Acalypha - 4. The Incomplete Ritual (v0.5.9-husband)">
       <optionalFileGroups order="Explicit">
         <group name="Conteúdo do Mod 4 (Requer Mods 1, 2 e 3)" type="SelectExactlyOne">
           <plugins order="Explicit">
-            <plugin name="The Incomplete Ritual - Witch Quest (v0.5.8-husband)">
-              <description>Questline ambiental de transformação em Witch (0 NPCs customizados, inglês): usa o preset Witch como visual padrão (Cabelo 3 preto #000000, olhos azuis rúnicos, pele porcelana #94BAD1 e rosto atualizado). Bloqueia itens/magias da Witch em Forma Normal e limpa PO3_SKINTINT com segurança para showracemenu.</description>
+            <plugin name="The Incomplete Ritual - Witch Quest (v0.5.9-husband)">
+              <description>Questline ambiental de transformação em Witch (0 NPCs customizados, inglês). Presets humanos (Witch - Human e Witch Human Fixed, Cabelos 1/2/3 e corpo 4K humano limpo sem braços pretos nem garras) ficam liberados no RaceMenu sem precisar da quest. Forma de Bruxa (olhos brilhantes, corpo/garras), itens do Mod 2 e magias/cajado do Mod 3 continuam travados pela quest. Limpa PO3_SKINTINT com segurança para showracemenu.</description>
               <files>
                 <file source="AcalyphaWitchQuest.esp" destination="AcalyphaWitchQuest.esp" priority="1" />
               </files>
