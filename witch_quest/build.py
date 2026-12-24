@@ -115,6 +115,7 @@ M3_COBJ_TIERS       = {
 SKY_PLAYER_NPC      = 0x00000007
 SKY_PLAYER_REF      = 0x00000014
 SKY_HAIR_BLONDE     = 0x000A042F  # HairColor03BrightBlond
+SKY_RACE_NORD       = 0x00013746  # NordRace
 SKY_VOICE_EQUP      = 0x00025BEE
 SKY_MGEF_TEMPLATE   = 0x00092C45  # WerewolfChangeEffect (clean Script MGEF)
 SKY_SPEL_LP_TMPL    = 0x000AA01D  # PowerKhajiitNightEye (Lesser Power)
@@ -569,6 +570,7 @@ def build_esp() -> bytes:
         vmad_prop_obj("AcaQ_UnlockTier", FID_GLOB_TIER),
         vmad_prop_obj("AcaQ_IsWitchForm", FID_GLOB_ISWITCH),
         vmad_prop_obj("WitchSkin", M1_SKIN_ARMO),
+        vmad_prop_obj("WitchRace", SKY_RACE_NORD),
         vmad_prop_obj("WitchFace", M1_HEAD_HP),
         vmad_prop_obj("WitchMouth", M1_MOUTH_HP),
         vmad_prop_obj("WitchEyes", M1_EYES_BLUE_HP),
@@ -762,7 +764,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000860))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.2-husband | Witch questline gating Mod 1 (Appearance + Aspect toggle), Mod 2 (Outfits), and Mod 3 (Spells & Staff)."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.3-husband | Witch questline gating Mod 1 (Appearance + Nord/Female Aspect toggle), Mod 2 (Outfits), and Mod 3 (Spells & Staff)."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes

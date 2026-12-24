@@ -4,6 +4,7 @@ GlobalVariable Property AcaQ_UnlockTier Auto
 GlobalVariable Property AcaQ_IsWitchForm Auto
 
 Armor Property WitchSkin Auto
+Race Property WitchRace Auto
 HeadPart Property WitchFace Auto
 HeadPart Property WitchMouth Auto
 HeadPart Property WitchEyes Auto
@@ -33,8 +34,12 @@ Book Property Book2Ledger Auto
 Book Property Book3Chronicle Auto
 
 bool bSavedOriginal = false
+bool bSavedRaceSex = false
 bool bBusy = false
 
+Race OrigRace
+int OrigSex = 1
+float OrigWeight = 0.0
 Armor OrigSkin
 ColorForm OrigHairColor
 HeadPart OrigFace
@@ -44,12 +49,23 @@ HeadPart OrigBrows
 HeadPart OrigHair
 
 Function SaveOriginalAppearance(Actor akPlayer)
-    if bSavedOriginal || akPlayer == None
+    if akPlayer == None
         return
     endif
 
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase == None
+        return
+    endif
+
+    if !bSavedRaceSex && AcaQ_IsWitchForm.GetValue() < 1.0
+        OrigRace = akPlayer.GetRace()
+        OrigSex = kBase.GetSex()
+        OrigWeight = kBase.GetWeight()
+        bSavedRaceSex = true
+    endif
+
+    if bSavedOriginal
         return
     endif
 
@@ -153,8 +169,20 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         Utility.Wait(0.5)
     endif
 
+    if WitchRace != None && akPlayer.GetRace() != WitchRace
+        akPlayer.SetRace(WitchRace)
+        Utility.Wait(0.15)
+    endif
+
+    ActorBase kSexBase = akPlayer.GetActorBase()
+    if kSexBase != None && kSexBase.GetSex() == 0 && ConsoleUtil.GetVersion() > 0
+        ConsoleUtil.ExecuteCommand("player.sexchange")
+        Utility.Wait(0.15)
+    endif
+
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase != None
+        kBase.SetWeight(0.0)
         if WitchSkin != None
             kBase.SetSkin(WitchSkin)
         endif
@@ -196,8 +224,22 @@ Function ApplyNormalForm(Actor akPlayer)
         akPlayer.PlaceAtMe(BurstExplosion, 1, false, false)
     endif
 
+    if OrigRace != None && akPlayer.GetRace() != OrigRace
+        akPlayer.SetRace(OrigRace)
+        Utility.Wait(0.15)
+    endif
+
+    ActorBase kSexBase = akPlayer.GetActorBase()
+    if bSavedRaceSex && kSexBase != None && kSexBase.GetSex() != OrigSex && ConsoleUtil.GetVersion() > 0
+        ConsoleUtil.ExecuteCommand("player.sexchange")
+        Utility.Wait(0.15)
+    endif
+
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase != None
+        if bSavedRaceSex
+            kBase.SetWeight(OrigWeight)
+        endif
         kBase.SetSkin(OrigSkin)
         if OrigFace != None
             akPlayer.ChangeHeadPart(OrigFace)

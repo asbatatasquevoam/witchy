@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.3-husband (Troca Automática para Nord + Feminino + Weight 0.0 na Forma de Bruxa)
+- **`AcaQ_QuestScript.psc` / `.pex` + `AcalyphaWitchQuest.esp`:**
+  - Adicionada propriedade `Race Property WitchRace` vinculada a **`NordRace (0x00013746)`**.
+  - Ao entrar em **Forma de Bruxa** (no ritual do Ato I **ou** ao usar o poder `Aspect of the Witch`), salva raça, sexo e peso originais (se ainda não salvos em forma mortal) e aplica automaticamente **`SetRace(NordRace)`**, **`player.sexchange`** para Feminino (via **`ConsoleUtilSSE NG`** se o player for masculino) e **`SetWeight(0.0)`** antes de aplicar pele, rosto, olhos rúnicos, sobrancelhas e cabelo.
+  - Ao voltar para a **Forma Normal**, restaura automaticamente raça, sexo, peso, pele, `HeadPart`s e cor do cabelo originais.
+- Adicionado stub `witch_quest/compiler_stubs/ConsoleUtil.psc` para compilação limpa com `Caprica v0.3.0`.
+
 ## v0.5.2-husband (Polimento Final das Posições e Remoção de Sobreposição — Mod 4)
 - **Ato I (`AnisesCabin01`):** compensado o deslocamento local (`Y = -62.5`) de `MiddenSummonCircle01`, movendo o círculo para `(1915, -630, 3982)` (`scale = 0.25`) para centralizar a runa no chão do porão.
 - **Ato II (`GlenmorilCoven01`):** *Coven Reliquary* movido para fora da tenda Hagraven na clareira plana `(-7515, 7640, -1852)`; círculo compensado em `(-7515, 7654, -1850.5)` (`scale = 0.22`) para ficar perfeitamente centralizado sob o pedestal; luz em `Z = -1775`.
