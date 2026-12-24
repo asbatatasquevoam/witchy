@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.5-husband (Correção de CTD em `SKSETaskUpdateTintMasks` ao Ativar o Ritual)
+- **Causa do crash (`crash-2026-12-23-22-00-33.log`):** o `femalehead.nif` do Mod 1 usa `BSLightingShaderMaterialFacegenTint` (`stype=4`, `kFaceGenRGBTint`), onde o *offset* de ponteiro de textura guarda o `float3` da cor RGB (`0x3F149495 = 148/255`, `0x3F3ABABB = 186/255` — confirmando que o `PO3_SKSEFunctions.SetSkinColor` já funcionou). Chamar `Game.UpdateTintMaskColors()` fazia o `SKSETaskUpdateTintMasks` interpretar esses floats como `NiSourceTexture*`, causando `EXCEPTION_ACCESS_VIOLATION`.
+- **Correção:** removidas todas as chamadas de `TintMask` (`ApplyWitchTintMasks`, `Game.GetNumTintMasks`, `Game.GetNthTintMaskColor`, `Game.SetNthTintMaskColor`, `Game.UpdateTintMaskColors`) de `AcaQ_QuestScript.psc`, mantendo 100% da cor porcelana (`#94BAD1` via `PO3_SKSEFunctions.SetSkinColor`), `SetFaceTextureSet`, `18` morphs zerados, `4` presets, `MarksFemaleHumanoid00NoGash`, `HairColor04HoneyBlond` e `QueueNiNodeUpdate()`.
+
 ## v0.5.4-husband (Cor de Pele Porcelana Exata, Reset de Morphs e TintMasks da Acalypha)
 - **Corrigida pele amarela/esverdeada e rosto deformado ao transformar de qualquer raça/sexo (ex.: High Elf/Orc) para Witch:**
   - Adicionados `CLFM 0x06000806 AcaQ_WitchSkinColor` (**`RGB(148, 186, 209)` / `#94BAD1`**, tom porcelana exato do `KNM_AcalyphaFollower.esp`) e `CLFM 0x06000807 AcaQ_SavedOrigSkinColor` (restaura a cor de pele original na forma normal via `PO3_SKSEFunctions.SetSkinColor`).

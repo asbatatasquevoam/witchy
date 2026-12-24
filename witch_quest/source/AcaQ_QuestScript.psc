@@ -57,8 +57,6 @@ HeadPart OrigHair
 HeadPart OrigScar
 float[] OrigMorphs
 int[] OrigPresets
-int[] OrigTints
-int OrigTintCount = 0
 
 Function SaveOriginalAppearance(Actor akPlayer)
     if akPlayer == None
@@ -91,18 +89,6 @@ Function SaveOriginalAppearance(Actor akPlayer)
         while pr < 4
             OrigPresets[pr] = kBase.GetFacePreset(pr)
             pr += 1
-        endwhile
-
-        int nt = Game.GetNumTintMasks()
-        if nt > 128
-            nt = 128
-        endif
-        OrigTintCount = nt
-        OrigTints = new int[128]
-        int ti = 0
-        while ti < nt
-            OrigTints[ti] = Game.GetNthTintMaskColor(ti)
-            ti += 1
         endwhile
 
         int[] rgb = PO3_SKSEFunctions.GetSkinRGB(akPlayer)
@@ -149,32 +135,6 @@ Function SaveOriginalAppearance(Actor akPlayer)
     endwhile
 
     bSavedOriginal = true
-EndFunction
-
-Function ApplyWitchTintMasks()
-    int nt = Game.GetNumTintMasks()
-    int i = 0
-    while i < nt
-        if i == 0
-            Game.SetNthTintMaskColor(i, -7030063)    ; 0xFF94BAD1 SkinTone (exact Acalypha porcelain)
-        elseif i == 1
-            Game.SetNthTintMaskColor(i, -11842741)   ; 0xFF4B4B4B UpperEyeSocket
-        elseif i == 2
-            Game.SetNthTintMaskColor(i, -16777216)   ; 0xFF000000 LowerEyeSocket
-        elseif i == 3
-            Game.SetNthTintMaskColor(i, -534430917)  ; 0xE0253B3B Cheeks
-        elseif i == 4
-            Game.SetNthTintMaskColor(i, 1765999617)  ; 0x69430401 Cheeks2
-        elseif i == 6
-            Game.SetNthTintMaskColor(i, -8176999)    ; 0xFF833A99 Lips
-        elseif i == 11
-            Game.SetNthTintMaskColor(i, -16777216)   ; 0xFF000000 EyeLiner
-        else
-            Game.SetNthTintMaskColor(i, 16777215)    ; 0x00FFFFFF transparent (clear warpaint/dirt)
-        endif
-        i += 1
-    endwhile
-    Game.UpdateTintMaskColors()
 EndFunction
 
 Function UnequipAllWitchGear(Actor akPlayer)
@@ -300,7 +260,6 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         if WitchSkinColor != None
             PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)
         endif
-        ApplyWitchTintMasks()
         Game.UpdateHairColor()
         akPlayer.QueueNiNodeUpdate()
 
@@ -309,7 +268,6 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         if WitchSkinColor != None
             PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)
         endif
-        ApplyWitchTintMasks()
         akPlayer.QueueNiNodeUpdate()
     endif
 
@@ -384,18 +342,6 @@ Function ApplyNormalForm(Actor akPlayer)
         if OrigSkinRGBInt >= 0 && SavedOrigSkinColor != None
             SavedOrigSkinColor.SetColor(OrigSkinRGBInt)
             PO3_SKSEFunctions.SetSkinColor(akPlayer, SavedOrigSkinColor)
-        endif
-        if bSavedFaceDetails && OrigTintCount > 0
-            int nt = Game.GetNumTintMasks()
-            if nt > OrigTintCount
-                nt = OrigTintCount
-            endif
-            int ti = 0
-            while ti < nt
-                Game.SetNthTintMaskColor(ti, OrigTints[ti])
-                ti += 1
-            endwhile
-            Game.UpdateTintMaskColors()
         endif
         Game.UpdateHairColor()
         akPlayer.QueueNiNodeUpdate()
