@@ -63,10 +63,92 @@ int OrigHeadPartCount = 0
 float[] OrigMorphs
 int[] OrigPresets
 
+Function EnsureForms()
+    if WitchRace == None
+        WitchRace = Game.GetFormFromFile(0x00013746, "Skyrim.esm") as Race
+    endif
+    if WitchSkin == None
+        WitchSkin = Game.GetFormFromFile(0x000823, "AcalyphaAppearance.esp") as Armor
+    endif
+    if WitchFace == None
+        WitchFace = Game.GetFormFromFile(0x000810, "AcalyphaAppearance.esp") as HeadPart
+    endif
+    if WitchMouth == None
+        WitchMouth = Game.GetFormFromFile(0x000811, "AcalyphaAppearance.esp") as HeadPart
+    endif
+    if WitchEyes == None
+        WitchEyes = Game.GetFormFromFile(0x000812, "AcalyphaAppearance.esp") as HeadPart
+    endif
+    if WitchBrows == None
+        WitchBrows = Game.GetFormFromFile(0x000814, "AcalyphaAppearance.esp") as HeadPart
+    endif
+    if WitchHair == None
+        WitchHair = Game.GetFormFromFile(0x000815, "AcalyphaAppearance.esp") as HeadPart
+    endif
+    if WitchHeadTex == None
+        WitchHeadTex = Game.GetFormFromFile(0x000803, "AcalyphaAppearance.esp") as TextureSet
+    endif
+    if WitchHairColor == None
+        WitchHairColor = Game.GetFormFromFile(0x000A042E, "Skyrim.esm") as ColorForm
+    endif
+    if WitchNoBeard == None
+        WitchNoBeard = Game.GetFormFromFile(0x000F5009, "Skyrim.esm") as HeadPart
+    endif
+    if WitchNoScar == None
+        WitchNoScar = Game.GetFormFromFile(0x000EC1B2, "Skyrim.esm") as HeadPart
+    endif
+    if WitchSkinColor == None
+        WitchSkinColor = Game.GetFormFromFile(0x000806, "AcalyphaWitchQuest.esp") as ColorForm
+    endif
+    if SavedOrigSkinColor == None
+        SavedOrigSkinColor = Game.GetFormFromFile(0x000807, "AcalyphaWitchQuest.esp") as ColorForm
+    endif
+EndFunction
+
+Function ReplaceBeastAndDefaultMouths(Actor akPlayer, HeadPart akNewMouth)
+    if akPlayer == None || akNewMouth == None
+        return
+    endif
+
+    HeadPart oldHp = Game.GetFormFromFile(0x0005150C, "Skyrim.esm") as HeadPart ; MaleMouthArgonian
+    if oldHp != None && oldHp != akNewMouth
+        akPlayer.ReplaceHeadPart(oldHp, akNewMouth)
+    endif
+    oldHp = Game.GetFormFromFile(0x0009250D, "Skyrim.esm") as HeadPart ; FemaleMouthArgonian
+    if oldHp != None && oldHp != akNewMouth
+        akPlayer.ReplaceHeadPart(oldHp, akNewMouth)
+    endif
+    oldHp = Game.GetFormFromFile(0x0005150D, "Skyrim.esm") as HeadPart ; MaleMouthKhajiit
+    if oldHp != None && oldHp != akNewMouth
+        akPlayer.ReplaceHeadPart(oldHp, akNewMouth)
+    endif
+    oldHp = Game.GetFormFromFile(0x000511A8, "Skyrim.esm") as HeadPart ; FemaleMouthKhajiit
+    if oldHp != None && oldHp != akNewMouth
+        akPlayer.ReplaceHeadPart(oldHp, akNewMouth)
+    endif
+    oldHp = Game.GetFormFromFile(0x0007A600, "Skyrim.esm") as HeadPart ; MaleMouthOrc1
+    if oldHp != None && oldHp != akNewMouth
+        akPlayer.ReplaceHeadPart(oldHp, akNewMouth)
+    endif
+    oldHp = Game.GetFormFromFile(0x00095495, "Skyrim.esm") as HeadPart ; FemaleMouthOrc
+    if oldHp != None && oldHp != akNewMouth
+        akPlayer.ReplaceHeadPart(oldHp, akNewMouth)
+    endif
+    oldHp = Game.GetFormFromFile(0x00051631, "Skyrim.esm") as HeadPart ; MaleMouthHumanoidDefault
+    if oldHp != None && oldHp != akNewMouth
+        akPlayer.ReplaceHeadPart(oldHp, akNewMouth)
+    endif
+    oldHp = Game.GetFormFromFile(0x0005150F, "Skyrim.esm") as HeadPart ; FemaleMouthHumanoidDefault
+    if oldHp != None && oldHp != akNewMouth
+        akPlayer.ReplaceHeadPart(oldHp, akNewMouth)
+    endif
+EndFunction
+
 Function SaveOriginalAppearance(Actor akPlayer)
     if akPlayer == None
         return
     endif
+    EnsureForms()
 
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase == None
@@ -203,6 +285,7 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         return
     endif
     bBusy = true
+    EnsureForms()
 
     SaveOriginalAppearance(akPlayer)
 
@@ -263,6 +346,9 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
                 int ht = curHp.GetType()
                 if ht == 0 && WitchMouth != None
                     kBase.SetNthHeadPart(WitchMouth, hi)
+                    if curHp != WitchMouth
+                        akPlayer.ReplaceHeadPart(curHp, WitchMouth)
+                    endif
                 elseif ht == 1 && WitchFace != None
                     kBase.SetNthHeadPart(WitchFace, hi)
                 elseif ht == 2 && WitchEyes != None
@@ -280,11 +366,18 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
             hi += 1
         endwhile
 
+        int ovCount = kBase.GetNumOverlayHeadParts()
+        int oi = 0
+        while oi < ovCount
+            HeadPart ovHp = kBase.GetNthOverlayHeadPart(oi)
+            if ovHp != None && ovHp.GetType() == 0 && WitchMouth != None && ovHp != WitchMouth
+                akPlayer.ReplaceHeadPart(ovHp, WitchMouth)
+            endif
+            oi += 1
+        endwhile
+
         if WitchFace != None
             akPlayer.ChangeHeadPart(WitchFace)
-        endif
-        if WitchMouth != None
-            akPlayer.ChangeHeadPart(WitchMouth)
         endif
         if WitchEyes != None
             akPlayer.ChangeHeadPart(WitchEyes)
@@ -301,6 +394,7 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         if WitchNoScar != None
             akPlayer.ChangeHeadPart(WitchNoScar)
         endif
+        ReplaceBeastAndDefaultMouths(akPlayer, WitchMouth)
         if WitchHairColor != None
             kBase.SetHairColor(WitchHairColor)
         endif
@@ -309,10 +403,14 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
             Game.SetNthTintMaskColor(0, -7030063)    ; 0xFF94BAD1 exact Acalypha porcelain SkinTone
         endif
         Game.UpdateHairColor()
+        ; Apply PO3 skin color both BEFORE QueueNiNodeUpdate (so bodyTintColor is #94BAD1 during rebuild) and AFTER
+        if WitchSkinColor != None
+            PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)
+        endif
         akPlayer.QueueNiNodeUpdate()
 
-        ; Apply PO3 skin color AFTER QueueNiNodeUpdate rebuild so the engine does not revert it
         Utility.Wait(0.35)
+        ReplaceBeastAndDefaultMouths(akPlayer, WitchMouth)
         if WitchSkinColor != None
             PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)
         endif
@@ -327,6 +425,7 @@ Function ApplyNormalForm(Actor akPlayer)
         return
     endif
     bBusy = true
+    EnsureForms()
 
     UnequipAllWitchGear(akPlayer)
     Utility.Wait(0.15)
@@ -371,7 +470,13 @@ Function ApplyNormalForm(Actor akPlayer)
             while hi < OrigHeadPartCount && hi < curCount
                 if OrigHeadParts[hi] != None
                     kBase.SetNthHeadPart(OrigHeadParts[hi], hi)
-                    akPlayer.ChangeHeadPart(OrigHeadParts[hi])
+                    if OrigHeadParts[hi].GetType() == 0
+                        if WitchMouth != None && OrigHeadParts[hi] != WitchMouth
+                            akPlayer.ReplaceHeadPart(WitchMouth, OrigHeadParts[hi])
+                        endif
+                    else
+                        akPlayer.ChangeHeadPart(OrigHeadParts[hi])
+                    endif
                 endif
                 hi += 1
             endwhile
@@ -379,8 +484,8 @@ Function ApplyNormalForm(Actor akPlayer)
         if OrigFace != None
             akPlayer.ChangeHeadPart(OrigFace)
         endif
-        if OrigMouth != None
-            akPlayer.ChangeHeadPart(OrigMouth)
+        if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
+            akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
         endif
         if OrigEyes != None
             akPlayer.ChangeHeadPart(OrigEyes)
@@ -402,9 +507,16 @@ Function ApplyNormalForm(Actor akPlayer)
             Game.SetNthTintMaskColor(0, OrigSkinTint0)
         endif
         Game.UpdateHairColor()
+        if OrigSkinRGBInt >= 0 && SavedOrigSkinColor != None
+            SavedOrigSkinColor.SetColor(OrigSkinRGBInt)
+            PO3_SKSEFunctions.SetSkinColor(akPlayer, SavedOrigSkinColor)
+        endif
         akPlayer.QueueNiNodeUpdate()
 
         Utility.Wait(0.35)
+        if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
+            akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
+        endif
         if OrigSkinRGBInt >= 0 && SavedOrigSkinColor != None
             SavedOrigSkinColor.SetColor(OrigSkinRGBInt)
             PO3_SKSEFunctions.SetSkinColor(akPlayer, SavedOrigSkinColor)
@@ -435,6 +547,7 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
     if akPlayer == None
         return
     endif
+    EnsureForms()
     if AcaQ_IsWitchForm.GetValue() < 1.0
         ActorBase kBase = akPlayer.GetActorBase()
         if kBase != None && WitchSkin != None && kBase.GetSkin() == WitchSkin
