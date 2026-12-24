@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.1-husband (Ajuste de Altura e Escala dos Altares do Mod 4)
+- Corrigida a elevação (`Z` baseado no `NAVM` caminhável real do `Skyrim.esm`) e a escala (`XSCL`) dos 3 locais rituais em `witch_quest/build.py` para evitar atravessar chão, paredes ou bancadas:
+  - **Ato I (`AnisesCabin01`):** círculo (`MiddenSummonCircle01`, tamanho nativo `520×645`) reduzido para `scale=0.25` em `(1915, -645, 3982)`; *Torn Covenant Page* em `(1965, -595, 3982.5)`; luz em `Z=4050`.
+  - **Ato II (`GlenmorilCoven01`):** *Coven Reliquary* em `(-7535, 7525, -1844)`; círculo em `(-7535, 7525, -1842)` com `scale=0.22`; luz em `Z=-1765`.
+  - **Ato III (`DoomstoneTundraMarsh01`):** *Altar of the Ominous King* (`MS06NecromanticAltarStatic`) em `(-56045, 79615, -13885)` com `scale=0.45`; círculo em `(-56045, 79615, -13892)` com `scale=0.28`; luz em `Z=-13810`.
+
 ## v0.5.0-husband (Mod 4: *The Incomplete Ritual* — Questline de Transformação em Witch)
 - **Novo módulo `witch_quest/` (`AcalyphaWitchQuest.esp` — requer Mods 1, 2 e 3):**
   - **Mods 1, 2 e 3 permanecem 100% independentes e inalterados.** Todas as travas e progressões são aplicadas via *overrides* limpos do Mod 4.

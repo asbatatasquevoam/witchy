@@ -664,15 +664,15 @@ def build_esp() -> bytes:
 
     anise_block = wrap_interior_cell(
         SKY_CELL_ANISE,
-        make_refr(FID_REFR_ACT1, FID_ACTI_ACT1, (1910.0, -635.0, 3968.5), persistent=True),
-        make_refr(FID_REFR_TORNPAGE, FID_BOOK_TORN, (1955.0, -560.0, 3970.0), (0.0, 0.0, 0.6))
-        + make_refr(FID_REFR_ACT1_LIGHT, M3_LIGH_PURPLE, (1910.0, -635.0, 4035.0)),
+        make_refr(FID_REFR_ACT1, FID_ACTI_ACT1, (1915.0, -645.0, 3982.0), scale=0.25, persistent=True),
+        make_refr(FID_REFR_TORNPAGE, FID_BOOK_TORN, (1965.0, -595.0, 3982.5), (0.0, 0.0, 0.6))
+        + make_refr(FID_REFR_ACT1_LIGHT, M3_LIGH_PURPLE, (1915.0, -645.0, 4050.0)),
     )
     glenmoril_block = wrap_interior_cell(
         SKY_CELL_GLENMORIL,
-        make_refr(FID_REFR_ACT2, FID_ACTI_ACT2, (-7545.0, 7545.0, -1865.0), (0.0, 0.0, 2.35), persistent=True),
-        make_refr(FID_REFR_ACT2_CIRC, SKY_STAT_CIRCLE, (-7545.0, 7545.0, -1864.5), scale=0.85)
-        + make_refr(FID_REFR_ACT2_LIGHT, M3_LIGH_PURPLE, (-7545.0, 7545.0, -1795.0)),
+        make_refr(FID_REFR_ACT2, FID_ACTI_ACT2, (-7535.0, 7525.0, -1844.0), (0.0, 0.0, 2.35), persistent=True),
+        make_refr(FID_REFR_ACT2_CIRC, SKY_STAT_CIRCLE, (-7535.0, 7525.0, -1842.0), scale=0.22)
+        + make_refr(FID_REFR_ACT2_LIGHT, M3_LIGH_PURPLE, (-7535.0, 7525.0, -1765.0)),
     )
     # Interior Block/SubBlock grouping (use cell_fid % 10 for Block/SubBlock)
     cell_groups = (
@@ -693,7 +693,7 @@ def build_esp() -> bytes:
             struct.pack("<I", SKY_CELL_TAM_PERS),
             grup(
                 struct.pack("<I", SKY_CELL_TAM_PERS),
-                make_refr(FID_REFR_ACT3, FID_ACTI_ACT3, (-55985.0, 79680.0, -13893.0), (0.0, 0.0, 0.8), persistent=True),
+                make_refr(FID_REFR_ACT3, FID_ACTI_ACT3, (-56045.0, 79615.0, -13885.0), (0.0, 0.0, 0.8), scale=0.45, persistent=True),
                 gtype=8,
             ),
             gtype=6,
@@ -705,8 +705,8 @@ def build_esp() -> bytes:
             struct.pack("<I", SKY_CELL_APPR_MARSH),
             grup(
                 struct.pack("<I", SKY_CELL_APPR_MARSH),
-                make_refr(FID_REFR_ACT3_CIRC, SKY_STAT_CIRCLE, (-55985.0, 79680.0, -13892.5), scale=1.0)
-                + make_refr(FID_REFR_ACT3_LIGHT, M3_LIGH_PURPLE, (-55985.0, 79680.0, -13810.0)),
+                make_refr(FID_REFR_ACT3_CIRC, SKY_STAT_CIRCLE, (-56045.0, 79615.0, -13892.0), scale=0.28)
+                + make_refr(FID_REFR_ACT3_LIGHT, M3_LIGH_PURPLE, (-56045.0, 79615.0, -13810.0)),
                 gtype=9,
             ),
             gtype=6,
@@ -763,7 +763,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000860))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.0-husband | Witch questline gating Mod 1 (Appearance + Aspect toggle), Mod 2 (Outfits), and Mod 3 (Spells & Staff)."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.1-husband | Witch questline gating Mod 1 (Appearance + Aspect toggle), Mod 2 (Outfits), and Mod 3 (Spells & Staff)."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes
