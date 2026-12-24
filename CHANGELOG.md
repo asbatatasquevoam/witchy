@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.2-husband (Polimento Final das Posições e Remoção de Sobreposição — Mod 4)
+- **Ato I (`AnisesCabin01`):** compensado o deslocamento local (`Y = -62.5`) de `MiddenSummonCircle01`, movendo o círculo para `(1915, -630, 3982)` (`scale = 0.25`) para centralizar a runa no chão do porão.
+- **Ato II (`GlenmorilCoven01`):** *Coven Reliquary* movido para fora da tenda Hagraven na clareira plana `(-7515, 7640, -1852)`; círculo compensado em `(-7515, 7654, -1850.5)` (`scale = 0.22`) para ficar perfeitamente centralizado sob o pedestal; luz em `Z = -1775`.
+- **Ato III (`DoomstoneTundraMarsh01`):** removido o disco extra sobreposto `MiddenSummonCircle01` (`FID_REFR_ACT3_CIRC`) e movido o *Altar of the Ominous King* (`MS06NecromanticAltarStatic`) para fora do tronco da árvore na clareira aberta `(-56080, 79545, -13888)` com `scale = 0.65`; luz em `Z = -13805`.
+
 ## v0.5.1-husband (Ajuste de Altura e Escala dos Altares do Mod 4)
 - Corrigida a elevação (`Z` baseado no `NAVM` caminhável real do `Skyrim.esm`) e a escala (`XSCL`) dos 3 locais rituais em `witch_quest/build.py` para evitar atravessar chão, paredes ou bancadas:
   - **Ato I (`AnisesCabin01`):** círculo (`MiddenSummonCircle01`, tamanho nativo `520×645`) reduzido para `scale=0.25` em `(1915, -645, 3982)`; *Torn Covenant Page* em `(1965, -595, 3982.5)`; luz em `Z=4050`.
