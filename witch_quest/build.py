@@ -44,6 +44,7 @@ FID_FLST_SPELLS     = 0x06000804
 FID_FLST_WEAPONS    = 0x06000805
 FID_CLFM_WITCHSKIN  = 0x06000806
 FID_CLFM_ORIGSKIN   = 0x06000807
+FID_CLFM_WITCHHAIR  = 0x06000808
 
 FID_MGEF_TOGGLE     = 0x06000810
 FID_SPEL_TOGGLE     = 0x06000811
@@ -77,6 +78,7 @@ M1_MOUTH_HP         = 0x03000811
 M1_EYES_BLUE_HP     = 0x03000812
 M1_BROWS_HP         = 0x03000814
 M1_HAIR1_HP         = 0x03000815
+M1_HAIR3_HP         = 0x0300081B
 M1_HIDE_HDPTS       = (
     0x03000810, 0x03000811, 0x03000812, 0x03000813,
     0x03000814, 0x03000815, 0x03000818, 0x0300081B,
@@ -339,7 +341,7 @@ def build_esp() -> bytes:
         + rec("GLOB", FID_GLOB_ISWITCH, sub("EDID", cstr("AcaQ_IsWitchForm")) + sub("FNAM", b"f") + sub("FLTV", struct.pack("<f", 0.0)))
     )
 
-    # CLFM records (exact Acalypha porcelain RGB(148, 186, 209) + saved original skin slot)
+    # CLFM records (exact Acalypha porcelain RGB(148, 186, 209) + saved original skin slot + Witch jet-black hair RGB(0, 0, 0))
     clfm_body = (
         rec(
             "CLFM",
@@ -355,6 +357,14 @@ def build_esp() -> bytes:
             sub("EDID", cstr("AcaQ_SavedOrigSkinColor"))
             + sub("FULL", cstr("Saved Original Skin"))
             + sub("CNAM", bytes([200, 180, 165, 0]))
+            + sub("FNAM", struct.pack("<I", 0)),
+        )
+        + rec(
+            "CLFM",
+            FID_CLFM_WITCHHAIR,
+            sub("EDID", cstr("AcaQ_WitchHairColor"))
+            + sub("FULL", cstr("Witch Jet Black"))
+            + sub("CNAM", bytes([0, 0, 0, 0]))
             + sub("FNAM", struct.pack("<I", 0)),
         )
     )
@@ -600,11 +610,11 @@ def build_esp() -> bytes:
         vmad_prop_obj("WitchMouth", M1_MOUTH_HP),
         vmad_prop_obj("WitchEyes", M1_EYES_BLUE_HP),
         vmad_prop_obj("WitchBrows", M1_BROWS_HP),
-        vmad_prop_obj("WitchHair", M1_HAIR1_HP),
+        vmad_prop_obj("WitchHair", M1_HAIR3_HP),
         vmad_prop_obj("WitchNoBeard", SKY_NOBEARD_HP),
         vmad_prop_obj("WitchNoScar", SKY_NOSCAR_HP),
         vmad_prop_obj("WitchHeadTex", M1_HEAD_TEX),
-        vmad_prop_obj("WitchHairColor", SKY_HAIR_BLONDE),
+        vmad_prop_obj("WitchHairColor", FID_CLFM_WITCHHAIR),
         vmad_prop_obj("WitchSkinColor", FID_CLFM_WITCHSKIN),
         vmad_prop_obj("SavedOrigSkinColor", FID_CLFM_ORIGSKIN),
         vmad_prop_obj("AspectToggleSpell", FID_SPEL_TOGGLE),
@@ -795,7 +805,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000860))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.8-husband | Witch questline gating Mod 1 (dynamic form lookup + ReplaceHeadPart beast-mouth fix + PO3_SKINTINT cleanup for RaceSexMenu), Mod 2, and Mod 3."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.8-husband | Witch questline gating Mod 1 (Witch preset default: Hair 3 + jet-black #000000 + updated face, dynamic form lookup, ReplaceHeadPart beast-mouth fix, PO3_SKINTINT cleanup), Mod 2, and Mod 3."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes

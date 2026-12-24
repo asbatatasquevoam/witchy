@@ -1,6 +1,17 @@
 # Changelog
 
-## v0.5.8-husband (Correção de CTD no `showracemenu` — Limpeza de `PO3_SKINTINT`)
+## v0.5.8-husband (Unificação dos 4 Mods + Preset `Witch` Padrão + Fix FOMOD)
+- **Preset `Witch` e malhas faciais portados da branch `princess` (`088e727`):**
+  - Removidos os 6 presets antigos (`Acalypha 1..6*.jslot`) e adicionado o preset único **`Witch.jslot`** (`Hair 3`, cabelo preto `#000000`, olhos rúnicos azuis, pele porcelana `#94BAD1`, peso `0.0`).
+  - Atualizadas as 5 malhas faciais SSE no Mod 1 (`femalehead.nif`, `femalemouth.nif`, `femalebrows.nif`, `marieye_blue.nif`, `marieye_white.nif`).
+- **Mod 4 (`AcalyphaWitchQuest.esp`) agora aplica o visual `Witch` por padrão:**
+  - `WitchHair` alterado para **`AcaPl_Hair3_HP` (`0x0300081B`)**.
+  - Adicionado `CLFM 0x06000808` (`AcaQ_WitchHairColor`, **`RGB 0, 0, 0`**) vinculado a `WitchHairColor` (fallback `HairColor12BlackTrue` `0x000F7565`).
+  - `EnsureForms()` em `AcaQ_QuestScript` sempre aplica o Cabelo 3 + cor preta `#000000`, inclusive em saves antigos.
+- **Unificação de versão (`v0.5.8-husband`) e correção de FOMOD em todos os 4 mods:**
+  - Todos os 4 mods (`AcalyphaAppearance.esp` Player/Co-op, `AcalyphaItems.esp`, `AcalyphaSpells.esp`, `AcalyphaWitchQuest.esp`) e seus `fomod/info.xml` / `SNAM` foram unificados para **`0.5.8-husband`**.
+  - Adicionados **`fomod/ModuleConfig.xml`** (`ModConfig5.0.xsd`) nos Mods 2, 3 e 4 (e atualizado no Mod 1) para o MO2 exibir o nome completo e a descrição de cada mod no instalador, em vez de truncar tudo para `Acalypha`.
+- **Correção de CTD no `showracemenu` — Limpeza de `PO3_SKINTINT` (incluído na `v0.5.8-husband`):**
 - **Causa do crash (`crash-2026-12-23-23-08-39.log`):** `ApplyNormalForm()` ainda chamava `PO3_SKSEFunctions.SetSkinColor(akPlayer, SavedOrigSkinColor)` ao voltar para a Forma Normal, deixando `ExtraData "PO3_SKINTINT"` (`kFaceGenRGBTint`) ativo no rosto vanilla e causando `EXCEPTION_ACCESS_VIOLATION` ao abrir `RaceSexMenu` (`showracemenu`).
 - **Correção:**
   - `witch_quest/compiler_stubs/PO3_SKSEFunctions.psc`: adicionado `ResetActor3D(Actor akActor, string asFolderName)`.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>Acalypha - 3. Spells &amp; Staff (Standalone) v0.5.8-husband</moduleName>
+  <requiredInstallFiles>
+    <file source="AcalyphaSpells.esp" destination="AcalyphaSpells.esp" priority="0" />
+    <folder source="meshes" destination="meshes" priority="0" />
+    <folder source="scripts" destination="scripts" priority="0" />
+    <folder source="textures" destination="textures" priority="0" />
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="Acalypha - 3. Spells &amp; Staff (v0.5.8-husband)">
+      <optionalFileGroups order="Explicit">
+        <group name="Conteúdo do Mod 3 (Standalone)" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="Spells &amp; Staff Standalone (v0.5.8-husband)">
+              <description>3 Tomos de Magia (Prismatic Beam, Stranglehold com levitação SSE corrigida e Umbral Mass com orbe singularidade 3D animado e fade-out/dissipação suave) + cajado encantado Skull of the Ominous King, craftáveis na Mesa de Curtimento (1 Leather Strip cada).</description>
+              <files>
+                <file source="AcalyphaSpells.esp" destination="AcalyphaSpells.esp" priority="1" />
+              </files>
+              <typeDescriptor><type name="Required" /></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>

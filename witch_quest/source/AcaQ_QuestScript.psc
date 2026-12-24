@@ -82,14 +82,25 @@ Function EnsureForms()
     if WitchBrows == None
         WitchBrows = Game.GetFormFromFile(0x000814, "AcalyphaAppearance.esp") as HeadPart
     endif
-    if WitchHair == None
+    HeadPart targetHair = Game.GetFormFromFile(0x00081B, "AcalyphaAppearance.esp") as HeadPart ; AcaPl_Hair3_HP (Witch.jslot default)
+    if targetHair != None
+        WitchHair = targetHair
+    elseif WitchHair == None
         WitchHair = Game.GetFormFromFile(0x000815, "AcalyphaAppearance.esp") as HeadPart
     endif
     if WitchHeadTex == None
         WitchHeadTex = Game.GetFormFromFile(0x000803, "AcalyphaAppearance.esp") as TextureSet
     endif
-    if WitchHairColor == None
-        WitchHairColor = Game.GetFormFromFile(0x000A042E, "Skyrim.esm") as ColorForm
+    ColorForm targetHairCol = Game.GetFormFromFile(0x000808, "AcalyphaWitchQuest.esp") as ColorForm ; AcaQ_WitchHairColor (#000000 jet black)
+    if targetHairCol != None
+        WitchHairColor = targetHairCol
+    else
+        ColorForm blackFallback = Game.GetFormFromFile(0x000F7565, "Skyrim.esm") as ColorForm ; HairColor12BlackTrue
+        if blackFallback != None
+            WitchHairColor = blackFallback
+        elseif WitchHairColor == None
+            WitchHairColor = Game.GetFormFromFile(0x000A042E, "Skyrim.esm") as ColorForm
+        endif
     endif
     if WitchNoBeard == None
         WitchNoBeard = Game.GetFormFromFile(0x000F5009, "Skyrim.esm") as HeadPart

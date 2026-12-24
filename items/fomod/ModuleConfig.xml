@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>Acalypha - 2. Gear &amp; Outfits (UNP Static Clean) v0.5.8-husband</moduleName>
+  <requiredInstallFiles>
+    <file source="AcalyphaItems.esp" destination="AcalyphaItems.esp" priority="0" />
+    <folder source="meshes" destination="meshes" priority="0" />
+    <folder source="textures" destination="textures" priority="0" />
+    <folder source="Docs" destination="Docs" priority="0" />
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="Acalypha - 2. Gear &amp; Outfits (v0.5.8-husband)">
+      <optionalFileGroups order="Explicit">
+        <group name="Conteúdo do Mod 2 (Standalone)" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="Gear &amp; Outfits UNP Static Clean (v0.5.8-husband)">
+              <description>7 outfits da Acalypha craftáveis na Mesa de Curtimento (Royal*, Shearling* com slots 31+41 no capuz e coxa direita corrigida, Witch's*), corpo interno estático UNP de 23 ossos, zero física nas roupas, zero magias e sem necessidade de BodySlide.</description>
+              <files>
+                <file source="AcalyphaItems.esp" destination="AcalyphaItems.esp" priority="1" />
+              </files>
+              <typeDescriptor><type name="Required" /></typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>

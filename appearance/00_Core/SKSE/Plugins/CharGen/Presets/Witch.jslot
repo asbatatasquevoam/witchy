@@ -1,6 +1,6 @@
 {
    "actor": {
-      "hairColor": 2106404,
+      "hairColor": 0,
       "headTexture": "AcalyphaAppearance.esp|000803",
       "weight": 0.0
    },
@@ -44,8 +44,8 @@
          "type": 2
       },
       {
-         "formId": 50333717,
-         "formIdentifier": "AcalyphaAppearance.esp|000815",
+         "formId": 50333723,
+         "formIdentifier": "AcalyphaAppearance.esp|00081B",
          "type": 3
       },
       {
@@ -140,7 +140,7 @@
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHead_FrownLines.dds"
       },
       {
-         "color": 4286790297,
+         "color": 2822898177,
          "index": 6,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNord_Lips.dds"
       },
@@ -165,114 +165,114 @@
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadHuman_Neck.dds"
       },
       {
-         "color": 4278190080,
+         "color": 2017864280,
          "index": 11,
-         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleNordEyeLinerStyle_01.dds"
-      },
-      {
-         "color": 16777215,
-         "index": 12,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_01.dds"
       },
       {
-         "color": 16777215,
-         "index": 13,
+         "color": 8605347,
+         "index": 12,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_02.dds"
       },
       {
-         "color": 16777215,
-         "index": 14,
+         "color": 693376791,
+         "index": 13,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_03.dds"
       },
       {
-         "color": 16777215,
-         "index": 15,
+         "color": 3342336,
+         "index": 14,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_04.dds"
       },
       {
-         "color": 16777215,
-         "index": 16,
+         "color": 3342336,
+         "index": 15,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_05.dds"
       },
       {
-         "color": 16777215,
-         "index": 17,
+         "color": 3342336,
+         "index": 16,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_06.dds"
       },
       {
-         "color": 16777215,
-         "index": 18,
+         "color": 3342336,
+         "index": 17,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_07.dds"
       },
       {
-         "color": 16777215,
-         "index": 19,
+         "color": 3342336,
+         "index": 18,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_08.dds"
       },
       {
-         "color": 16777215,
-         "index": 20,
+         "color": 3342336,
+         "index": 19,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_09.dds"
       },
       {
-         "color": 16777215,
-         "index": 21,
+         "color": 3342336,
+         "index": 20,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadWarPaint_10.dds"
       },
       {
-         "color": 16777215,
-         "index": 22,
-         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadDirt_01.dds"
-      },
-      {
-         "color": 16777215,
-         "index": 23,
+         "color": 3342336,
+         "index": 21,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNordWarPaint_01.dds"
       },
       {
-         "color": 16777215,
-         "index": 24,
+         "color": 3342336,
+         "index": 22,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNordWarPaint_02.dds"
       },
       {
          "color": 16777215,
-         "index": 25,
+         "index": 23,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNordWarPaint_03.dds"
       },
       {
          "color": 16777215,
-         "index": 26,
+         "index": 24,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNordWarPaint_04.dds"
       },
       {
          "color": 16777215,
-         "index": 27,
+         "index": 25,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNordWarPaint_05.dds"
       },
       {
-         "color": 16777215,
-         "index": 28,
-         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadDirt_02.dds"
+         "color": 3209693441,
+         "index": 26,
+         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadBothiahTattoo_01.dds"
       },
       {
-         "color": 16777215,
+         "color": 3088403,
+         "index": 27,
+         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadBlackBloodTattoo_01.dds"
+      },
+      {
+         "color": 3088403,
+         "index": 28,
+         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadBlackBloodTattoo_02.dds"
+      },
+      {
+         "color": 4278190080,
          "index": 29,
-         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadDirt_03.dds"
+         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleNordEyeLinerStyle_01.dds"
       },
       {
          "color": 16777215,
          "index": 30,
-         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadBothiahTattoo_01.dds"
+         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadDirt_01.dds"
       },
       {
          "color": 16777215,
          "index": 31,
-         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadBlackBloodTattoo_01.dds"
+         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadDirt_02.dds"
       },
       {
          "color": 16777215,
          "index": 32,
-         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadBlackBloodTattoo_02.dds"
+         "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadDirt_03.dds"
       }
    ],
    "version": {
