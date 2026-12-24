@@ -1,10 +1,10 @@
 # Changelog
 
 ## v0.5.8-husband (Unificação dos 4 Mods + Preset `Witch` Padrão + Fix FOMOD)
-- **Novo preset humano standalone no Mod 1 (`Witch - Human.jslot`):**
-  - Mantém o rosto esculpido da `Witch`, sobrancelhas, boca e `Hair 3` preto com física Faster HDT-SMP, porém usando pele, mãos e olhos humanos normais (sem mãos pretas, sem corpo azulado, sem queimadura no olho, sem brilho sobrenatural e sem maquiagens/warpaints).
-  - Adicionados `femalehead_human.nif` (`stype=4`, texturas humanas padrão `FemaleHead*.dds`), `eyes_human.nif` (`stype=1`, `SF2=0x02008081`, `emissiveMult=0.0`, `EyeBlue.dds`), e `HDPT 0x030008B0` (`AcaPl_HeadHuman_HP`) + `0x030008B1` (`AcaPl_EyesHuman_HP`) nos dois ESPs do Mod 1 (`01_PlayerBody` e `02_CoopMode`).
-  - Nova opção no FOMOD do Mod 1: **Humano (Apenas Aparência — sem mãos pretas nem corpo azulado)** (`02_CoopMode`).
+- **Preset humano standalone no Mod 1 (`Witch - Human.jslot`, baseado no `Witch Human Fixed`) + variante `03_HumanBody`:**
+  - `Witch - Human.jslot` atualizado com a configuração exata do `Witch Human Fixed` (`AcaPl_Head_HP`, `AcaPl_EyesHuman_HP`, `AcaPl_Hair3_HP`, `SkinTone 0xFFD3CDBD`, `Lips 0x60A95452`, demais tint masks limpos).
+  - Geradas texturas DXT1 4K/2K limpas (`femalebody_human_1.dds` sem braços pretos e sem marca preta nas costas; `femalehands_human_1.dds` no tom exato dos pulsos) e malhas sem garras (`femalebody_human_0/1.nif` e `femalehands_human_0/1.nif` sem `Block 7`).
+  - Adicionados `TXST 0x030008B2`–`0x030008B3`, `ARMA 0x030008B4`–`0x030008B5` e `ARMO 0x030008B6` (`AcaPl_HumanSkin_ARMO`) nos ESPs do Mod 1 + nova opção `03_HumanBody` no FOMOD (**Humano — Corpo 4K sem braços pretos nem unhas longas**).
 - **Preset `Witch` e malhas faciais portados da branch `princess` (`088e727`):**
   - Removidos os 6 presets antigos (`Acalypha 1..6*.jslot`) e adicionado o preset único **`Witch.jslot`** (`Hair 3`, cabelo preto `#000000`, olhos rúnicos azuis, pele porcelana `#94BAD1`, peso `0.0`).
   - Atualizadas as 5 malhas faciais SSE no Mod 1 (`femalehead.nif`, `femalemouth.nif`, `femalebrows.nif`, `marieye_blue.nif`, `marieye_white.nif`).

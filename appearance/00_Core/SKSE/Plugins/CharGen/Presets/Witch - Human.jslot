@@ -1,22 +1,22 @@
 {
    "actor": {
       "hairColor": 0,
-      "headTexture": "Skyrim.esm|03B522",
+      "headTexture": "AcalyphaAppearance.esp|000803",
       "weight": 0.0
    },
    "bodyMorphs": [],
    "faceTextures": [
       {
          "index": 0,
-         "texture": "Actors\\Character\\Female\\FemaleHead.dds"
+         "texture": "acalypha_player\\body\\femalehead.dds"
       },
       {
          "index": 1,
-         "texture": "Actors\\Character\\Female\\FemaleHead_msn.dds"
+         "texture": "acalypha_player\\body\\femalehead_msn.dds"
       },
       {
          "index": 2,
-         "texture": "Actors\\Character\\Female\\FemaleHead_sk.dds"
+         "texture": "acalypha_player\\body\\femalehead_sk.dds"
       },
       {
          "index": 3,
@@ -24,7 +24,7 @@
       },
       {
          "index": 7,
-         "texture": "Actors\\Character\\Female\\FemaleHead_S.dds"
+         "texture": "acalypha_player\\body\\femalehead_s.dds"
       }
    ],
    "headParts": [
@@ -34,13 +34,13 @@
          "type": 0
       },
       {
-         "formId": 50333872,
-         "formIdentifier": "AcalyphaAppearance.esp|0008B0",
+         "formId": 50333712,
+         "formIdentifier": "AcalyphaAppearance.esp|000810",
          "type": 1
       },
       {
-         "formId": 50333873,
-         "formIdentifier": "AcalyphaAppearance.esp|0008B1",
+         "formId": 967090,
+         "formIdentifier": "Skyrim.esm|0EC1B2",
          "type": 2
       },
       {
@@ -49,14 +49,14 @@
          "type": 3
       },
       {
-         "formId": 967090,
-         "formIdentifier": "Skyrim.esm|0EC1B2",
-         "type": 5
+         "formId": 50333873,
+         "formIdentifier": "AcalyphaAppearance.esp|0008B1",
+         "type": 6
       },
       {
          "formId": 50333716,
          "formIdentifier": "AcalyphaAppearance.esp|000814",
-         "type": 6
+         "type": 7
       }
    ],
    "modNames": [
@@ -110,7 +110,7 @@
    "overrides": [],
    "tintInfo": [
       {
-         "color": 4291211432,
+         "color": 4292070845,
          "index": 0,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\SkinTone.dds"
       },
@@ -140,7 +140,7 @@
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHead_FrownLines.dds"
       },
       {
-         "color": 16777215,
+         "color": 1621709906,
          "index": 6,
          "texture": "Actors\\Character\\Character Assets\\TintMasks\\FemaleHeadNord_Lips.dds"
       },

@@ -16,10 +16,10 @@
               <files><folder source="01_PlayerBody" destination="" priority="1" /></files>
               <typeDescriptor><type name="Recommended" /></typeDescriptor>
             </plugin>
-            <plugin name="Humano (Apenas Aparência — sem mãos pretas nem corpo azulado)">
-              <description>Mantém o corpo, mãos e pele humanos normais (vanilla ou seu mod de pele UNP/BHUNP) e libera os presets Witch e Witch - Human no RaceMenu — ideal para usar apenas o rosto esculpido e o cabelo preto 3 com física, sem aparência de bruxa. Inclui suporte ao Skyrim Together Reborn.</description>
+            <plugin name="Humano — Corpo 4K sem braços pretos nem unhas longas">
+              <description>Aplica o corpo 4K UNP limpo (sem braços pretos, sem marca preta nas costas e sem unhas longas de bruxa) ao seu personagem feminino, ideal para o preset Witch - Human (baseado no Witch Human Fixed). Inclui ambos os presets e suporte completo ao Skyrim Together Reborn.</description>
               <image path="fomod\images\eyes1.png" />
-              <files><folder source="02_CoopMode" destination="" priority="1" /></files>
+              <files><folder source="03_HumanBody" destination="" priority="1" /></files>
               <typeDescriptor><type name="Optional" /></typeDescriptor>
             </plugin>
             <plugin name="Eu jogo com outro personagem (Co-op Viewer)">
