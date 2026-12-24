@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.6-husband (Limpeza Total de HeadParts de Raças Bestiais + Ordem Correta de `SetSkinColor`)
+- **Chifres/focinho de Argonian/Khajiit atravessando o rosto:**
+  - Adicionada propriedade `WitchNoBeard` (`HumanBeard00NoBeard`, `0x000F5009`, `PNAM=4` vazio) ao `QUST VMAD` (`31` props).
+  - `AcaQ_QuestScript` agora itera **todos** os slots de `kBase.GetNthHeadPart(hi)` e substitui cada tipo via `SetNthHeadPart` (além de `ChangeHeadPart`), eliminando slots extras de chifre/focinho/crista. Na forma normal, restaura o array completo `OrigHeadParts[]`.
+- **Cor verde/amarela voltando após o ritual:**
+  - Atualiza `Game.SetNthTintMaskColor(0, -7030063)` (`0xFF94BAD1` apenas em RAM — **sem** chamar `Game.UpdateTintMaskColors()`, mantendo 0 risco de CTD em `kFaceGenRGBTint`), executa `QueueNiNodeUpdate()`, aguarda `0.35s` e **só então** chama `PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)` (sem `QueueNiNodeUpdate()` depois). Mesmo fluxo seguro na restauração da forma mortal.
+
 ## v0.5.5-husband (Correção de CTD em `SKSETaskUpdateTintMasks` ao Ativar o Ritual)
 - **Causa do crash (`crash-2026-12-23-22-00-33.log`):** o `femalehead.nif` do Mod 1 usa `BSLightingShaderMaterialFacegenTint` (`stype=4`, `kFaceGenRGBTint`), onde o *offset* de ponteiro de textura guarda o `float3` da cor RGB (`0x3F149495 = 148/255`, `0x3F3ABABB = 186/255` — confirmando que o `PO3_SKSEFunctions.SetSkinColor` já funcionou). Chamar `Game.UpdateTintMaskColors()` fazia o `SKSETaskUpdateTintMasks` interpretar esses floats como `NiSourceTexture*`, causando `EXCEPTION_ACCESS_VIOLATION`.
 - **Correção:** removidas todas as chamadas de `TintMask` (`ApplyWitchTintMasks`, `Game.GetNumTintMasks`, `Game.GetNthTintMaskColor`, `Game.SetNthTintMaskColor`, `Game.UpdateTintMaskColors`) de `AcaQ_QuestScript.psc`, mantendo 100% da cor porcelana (`#94BAD1` via `PO3_SKSEFunctions.SetSkinColor`), `SetFaceTextureSet`, `18` morphs zerados, `4` presets, `MarksFemaleHumanoid00NoGash`, `HairColor04HoneyBlond` e `QueueNiNodeUpdate()`.

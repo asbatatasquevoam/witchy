@@ -10,6 +10,7 @@ HeadPart Property WitchMouth Auto
 HeadPart Property WitchEyes Auto
 HeadPart Property WitchBrows Auto
 HeadPart Property WitchHair Auto
+HeadPart Property WitchNoBeard Auto
 HeadPart Property WitchNoScar Auto
 TextureSet Property WitchHeadTex Auto
 ColorForm Property WitchHairColor Auto
@@ -40,6 +41,7 @@ Book Property Book3Chronicle Auto
 bool bSavedOriginal = false
 bool bSavedRaceSex = false
 bool bSavedFaceDetails = false
+bool bSavedSkinTint0 = false
 bool bBusy = false
 
 Race OrigRace
@@ -49,12 +51,15 @@ Armor OrigSkin
 TextureSet OrigHeadTex
 ColorForm OrigHairColor
 int OrigSkinRGBInt = -1
+int OrigSkinTint0 = 0
 HeadPart OrigFace
 HeadPart OrigMouth
 HeadPart OrigEyes
 HeadPart OrigBrows
 HeadPart OrigHair
 HeadPart OrigScar
+HeadPart[] OrigHeadParts
+int OrigHeadPartCount = 0
 float[] OrigMorphs
 int[] OrigPresets
 
@@ -95,6 +100,10 @@ Function SaveOriginalAppearance(Actor akPlayer)
         if rgb.Length >= 3
             OrigSkinRGBInt = (rgb[0] * 65536) + (rgb[1] * 256) + rgb[2]
         endif
+        if !bSavedSkinTint0 && Game.GetNumTintMasks() > 0
+            OrigSkinTint0 = Game.GetNthTintMaskColor(0)
+            bSavedSkinTint0 = true
+        endif
         bSavedFaceDetails = true
     endif
 
@@ -112,9 +121,18 @@ Function SaveOriginalAppearance(Actor akPlayer)
     OrigHairColor = kBase.GetHairColor()
 
     int count = kBase.GetNumHeadParts()
+    int saveCount = count
+    if saveCount > 16
+        saveCount = 16
+    endif
+    OrigHeadPartCount = saveCount
+    OrigHeadParts = new HeadPart[16]
     int i = 0
     while i < count
         HeadPart hp = kBase.GetNthHeadPart(i)
+        if i < saveCount
+            OrigHeadParts[i] = hp
+        endif
         if hp != None
             int hpType = hp.GetType()
             if hpType == 0
@@ -206,13 +224,13 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
 
     if WitchRace != None && akPlayer.GetRace() != WitchRace
         akPlayer.SetRace(WitchRace)
-        Utility.Wait(0.25)
+        Utility.Wait(0.35)
     endif
 
     ActorBase kSexBase = akPlayer.GetActorBase()
     if kSexBase != None && kSexBase.GetSex() == 0 && ConsoleUtil.GetVersion() > 0
         ConsoleUtil.ExecuteCommand("player.sexchange")
-        Utility.Wait(0.25)
+        Utility.Wait(0.35)
     endif
 
     ActorBase kBase = akPlayer.GetActorBase()
@@ -236,6 +254,32 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         kBase.SetFacePreset(0, 2)
         kBase.SetFacePreset(0, 3)
 
+        ; Replace EVERY existing HeadPart slot directly to wipe leftover Argonian/Khajiit horns, snouts, and crests
+        int hpCount = kBase.GetNumHeadParts()
+        int hi = 0
+        while hi < hpCount
+            HeadPart curHp = kBase.GetNthHeadPart(hi)
+            if curHp != None
+                int ht = curHp.GetType()
+                if ht == 0 && WitchMouth != None
+                    kBase.SetNthHeadPart(WitchMouth, hi)
+                elseif ht == 1 && WitchFace != None
+                    kBase.SetNthHeadPart(WitchFace, hi)
+                elseif ht == 2 && WitchEyes != None
+                    kBase.SetNthHeadPart(WitchEyes, hi)
+                elseif ht == 3 && WitchHair != None
+                    kBase.SetNthHeadPart(WitchHair, hi)
+                elseif ht == 4 && WitchNoBeard != None
+                    kBase.SetNthHeadPart(WitchNoBeard, hi)
+                elseif ht == 5 && WitchNoScar != None
+                    kBase.SetNthHeadPart(WitchNoScar, hi)
+                elseif ht == 6 && WitchBrows != None
+                    kBase.SetNthHeadPart(WitchBrows, hi)
+                endif
+            endif
+            hi += 1
+        endwhile
+
         if WitchFace != None
             akPlayer.ChangeHeadPart(WitchFace)
         endif
@@ -251,24 +295,27 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         if WitchHair != None
             akPlayer.ChangeHeadPart(WitchHair)
         endif
+        if WitchNoBeard != None
+            akPlayer.ChangeHeadPart(WitchNoBeard)
+        endif
         if WitchNoScar != None
             akPlayer.ChangeHeadPart(WitchNoScar)
         endif
         if WitchHairColor != None
             kBase.SetHairColor(WitchHairColor)
         endif
-        if WitchSkinColor != None
-            PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)
+        ; Update tint slot 0 in RAM only (do NOT call Game.UpdateTintMaskColors, which CTDs on kFaceGenRGBTint)
+        if Game.GetNumTintMasks() > 0
+            Game.SetNthTintMaskColor(0, -7030063)    ; 0xFF94BAD1 exact Acalypha porcelain SkinTone
         endif
         Game.UpdateHairColor()
         akPlayer.QueueNiNodeUpdate()
 
-        ; Second pass after engine finishes SetRace/sexchange facegen rebuild
-        Utility.Wait(0.2)
+        ; Apply PO3 skin color AFTER QueueNiNodeUpdate rebuild so the engine does not revert it
+        Utility.Wait(0.35)
         if WitchSkinColor != None
             PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)
         endif
-        akPlayer.QueueNiNodeUpdate()
     endif
 
     AcaQ_IsWitchForm.SetValue(1.0)
@@ -290,13 +337,13 @@ Function ApplyNormalForm(Actor akPlayer)
 
     if OrigRace != None && akPlayer.GetRace() != OrigRace
         akPlayer.SetRace(OrigRace)
-        Utility.Wait(0.25)
+        Utility.Wait(0.35)
     endif
 
     ActorBase kSexBase = akPlayer.GetActorBase()
     if bSavedRaceSex && kSexBase != None && kSexBase.GetSex() != OrigSex && ConsoleUtil.GetVersion() > 0
         ConsoleUtil.ExecuteCommand("player.sexchange")
-        Utility.Wait(0.25)
+        Utility.Wait(0.35)
     endif
 
     ActorBase kBase = akPlayer.GetActorBase()
@@ -316,6 +363,17 @@ Function ApplyNormalForm(Actor akPlayer)
             while pr < 4
                 kBase.SetFacePreset(OrigPresets[pr], pr)
                 pr += 1
+            endwhile
+        endif
+        if OrigHeadPartCount > 0
+            int curCount = kBase.GetNumHeadParts()
+            int hi = 0
+            while hi < OrigHeadPartCount && hi < curCount
+                if OrigHeadParts[hi] != None
+                    kBase.SetNthHeadPart(OrigHeadParts[hi], hi)
+                    akPlayer.ChangeHeadPart(OrigHeadParts[hi])
+                endif
+                hi += 1
             endwhile
         endif
         if OrigFace != None
@@ -339,12 +397,18 @@ Function ApplyNormalForm(Actor akPlayer)
         if OrigHairColor != None
             kBase.SetHairColor(OrigHairColor)
         endif
+        ; Restore tint slot 0 in RAM only (do NOT call Game.UpdateTintMaskColors)
+        if bSavedSkinTint0 && Game.GetNumTintMasks() > 0
+            Game.SetNthTintMaskColor(0, OrigSkinTint0)
+        endif
+        Game.UpdateHairColor()
+        akPlayer.QueueNiNodeUpdate()
+
+        Utility.Wait(0.35)
         if OrigSkinRGBInt >= 0 && SavedOrigSkinColor != None
             SavedOrigSkinColor.SetColor(OrigSkinRGBInt)
             PO3_SKSEFunctions.SetSkinColor(akPlayer, SavedOrigSkinColor)
         endif
-        Game.UpdateHairColor()
-        akPlayer.QueueNiNodeUpdate()
     endif
 
     AcaQ_IsWitchForm.SetValue(0.0)

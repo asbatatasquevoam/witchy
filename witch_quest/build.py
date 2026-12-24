@@ -120,6 +120,7 @@ SKY_PLAYER_REF      = 0x00000014
 SKY_HAIR_BLONDE     = 0x000A042E  # HairColor04HoneyBlond (exact KNM_AcalyphaFollower HCLF)
 SKY_RACE_NORD       = 0x00013746  # NordRace
 SKY_NOSCAR_HP       = 0x000EC1B2  # MarksFemaleHumanoid00NoGash
+SKY_NOBEARD_HP      = 0x000F5009  # HumanBeard00NoBeard (empty PNAM=4 HDPT)
 SKY_VOICE_EQUP      = 0x00025BEE
 SKY_MGEF_TEMPLATE   = 0x00092C45  # WerewolfChangeEffect (clean Script MGEF)
 SKY_SPEL_LP_TMPL    = 0x000AA01D  # PowerKhajiitNightEye (Lesser Power)
@@ -600,6 +601,7 @@ def build_esp() -> bytes:
         vmad_prop_obj("WitchEyes", M1_EYES_BLUE_HP),
         vmad_prop_obj("WitchBrows", M1_BROWS_HP),
         vmad_prop_obj("WitchHair", M1_HAIR1_HP),
+        vmad_prop_obj("WitchNoBeard", SKY_NOBEARD_HP),
         vmad_prop_obj("WitchNoScar", SKY_NOSCAR_HP),
         vmad_prop_obj("WitchHeadTex", M1_HEAD_TEX),
         vmad_prop_obj("WitchHairColor", SKY_HAIR_BLONDE),
@@ -793,7 +795,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000860))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.5-husband | Witch questline gating Mod 1 (exact porcelain skin + face morph reset, CTD-safe), Mod 2 (Outfits), and Mod 3 (Spells & Staff)."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.6-husband | Witch questline gating Mod 1 (all-race HeadPart wipe + porcelain skin after NiNode rebuild), Mod 2, and Mod 3."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes
