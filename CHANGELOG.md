@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.5.8-husband (Correção de CTD no `showracemenu` — Limpeza de `PO3_SKINTINT`)
+- **Causa do crash (`crash-2026-12-23-23-08-39.log`):** `ApplyNormalForm()` ainda chamava `PO3_SKSEFunctions.SetSkinColor(akPlayer, SavedOrigSkinColor)` ao voltar para a Forma Normal, deixando `ExtraData "PO3_SKINTINT"` (`kFaceGenRGBTint`) ativo no rosto vanilla e causando `EXCEPTION_ACCESS_VIOLATION` ao abrir `RaceSexMenu` (`showracemenu`).
+- **Correção:**
+  - `witch_quest/compiler_stubs/PO3_SKSEFunctions.psc`: adicionado `ResetActor3D(Actor akActor, string asFolderName)`.
+  - `AcaQ_QuestScript`: `ApplyNormalForm()` remove `SetSkinColor(akPlayer, SavedOrigSkinColor)` e executa `PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")` antes do `SetRace`, antes do `QueueNiNodeUpdate()` e após `0.35s`. `EnforceNormalFormLoadCheck()` também limpa `PO3_SKINTINT` ao carregar saves em Forma Normal.
+  - `AcaQ_PlayerAliasScript`: registra `RaceSexMenu` em `OnInit()` / `OnPlayerLoadGame()` e limpa `PO3_SKINTINT` no `OnMenuOpen("RaceSexMenu")`.
+
+## v0.5.7-husband (Lookup Dinâmico `GetFormFromFile` + Remoção de Bocas Bestiais via `ReplaceHeadPart`)
+- **Compatibilidade total com saves antigos (`StartGameEnabled`):** adicionado `EnsureForms()` em `AcaQ_QuestScript` com fallback `Game.GetFormFromFile(...)` para todas as 13 propriedades (`WitchRace`, `WitchSkin`, `HeadPart`s, `WitchHeadTex`, `WitchHairColor`, `WitchNoBeard`, `WitchNoScar`, `WitchSkinColor`, `SavedOrigSkinColor`).
+- **Focinho/boca roxa de Argonian/Khajiit/Orc:** `ChangeHeadPart()` ignora `Type_Misc = 0`; adicionado `ReplaceBeastAndDefaultMouths()` com `Actor.ReplaceHeadPart()` nas 8 bocas vanilla e em `GetNthOverlayHeadPart()`, executado antes e depois de `QueueNiNodeUpdate()`.
+- **Cor porcelana exata `#94BAD1`:** `PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)` aplicado antes e depois de `QueueNiNodeUpdate()` (sem chamar `Game.UpdateTintMaskColors()`).
+
 ## v0.5.6-husband (Limpeza Total de HeadParts de Raças Bestiais + Ordem Correta de `SetSkinColor`)
 - **Chifres/focinho de Argonian/Khajiit atravessando o rosto:**
   - Adicionada propriedade `WitchNoBeard` (`HumanBeard00NoBeard`, `0x000F5009`, `PNAM=4` vazio) ao `QUST VMAD` (`31` props).
