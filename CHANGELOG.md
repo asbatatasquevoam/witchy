@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.5.0-husband (Mod 4: *The Incomplete Ritual* — Questline de Transformação em Witch)
+- **Novo módulo `witch_quest/` (`AcalyphaWitchQuest.esp` — requer Mods 1, 2 e 3):**
+  - **Mods 1, 2 e 3 permanecem 100% independentes e inalterados.** Todas as travas e progressões são aplicadas via *overrides* limpos do Mod 4.
+  - **Quest ambiental curta em inglês (0 NPCs customizados, compatível com Co-op):**
+    - **Ato I — Porão de Anise's Cabin (`AnisesCabin01`):** *Torn Covenant Page* + *Incomplete Ritual Circle* com luz roxa sombria. Ao interagir com o círculo, aplica **toda a aparência da Witch automaticamente** (corpo, mãos/unhas, rosto esculpido, olhos rúnicos azuis, sobrancelhas e cabelo 1), entrega o poder **`Aspect of the Witch`** (alternar Forma de Bruxa ↔ Forma Normal), o traje **`Witch's outfit`**, **`Stranglehold`** e **`The Incomplete Grimoire`** (libera Tier 1 na Tanning Rack).
+    - **Ato II — Glenmoril Coven (`GlenmorilCoven01`):** *Coven Reliquary* junto ao baú chefe. Exige Forma de Bruxa; entrega **`Shearling outfit`**, **`Royal outfit`**, **`Umbral Mass`** e **`Bloodstained Coven Ledger`** (libera Tier 2 na Tanning Rack).
+    - **Ato III — Pântano de The Apprentice Stone (`DoomstoneTundraMarsh01`):** *Altar of the Ominous King*. Exige Forma de Bruxa; entrega **`Skull of the Ominous King`**, **`Prismatic Beam`** e **`Chronicle of the Ominous King`** (libera Tier 3 na Tanning Rack e conclui a quest).
+  - **Restrição estrita em Forma Normal:**
+    - `NPC_ 0x00000007` começa sem `WNAM` da Acalypha; `HDPT`s da Acalypha ficam ocultos no RaceMenu (`DATA &= ~0x01`).
+    - `AcaQ_PlayerAliasScript` desequipa automaticamente qualquer outfit do Mod 2, o cajado `Skull of the Ominous King` ou qualquer magia do Mod 3 se o player estiver em Forma Normal.
+    - Os 3 `SPEL` do Mod 3 recebem condição `CTDA` (`GetGlobalValue AcaQ_IsWitchForm == 1.0`) em todos os efeitos e os 11 `COBJ` recebem `CTDA` (`GetGlobalValue AcaQ_UnlockTier >= Tier`).
+  - **Toolchain reproduzível:** 7 scripts `.psc` compilados com `Caprica v0.3.0 --game skyrim` (+ correção de endianness/inclusão de tamanho no `osize` de PEX v3.2) e ESP construído via `witch_quest/build.py`.
+
 ## v0.4.5-husband (Animação de Fade-Out e Dissipação do Orbe de Umbral Mass)
 - **`scripts/_knm_aca_magic_um_script.pex` (`OnEffectFinish()`):**
   - Alterado `TheOrb.Disable(False)` → **`TheOrb.Disable(True)`** (latente no Papyrus), fazendo a singularidade 3D desaparecer suavemente com *fade-out* em vez de sumir em 1 frame antes do `SetPosition` / `Delete`.

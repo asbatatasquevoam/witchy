@@ -52,8 +52,16 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 - **4 receitas na Mesa de Curtimento (*Tanning Rack*)** — cada item custa **1 Leather Strip**:
   - `Spell tome: Umbral` → ensina **Prismatic Beam** *(dano escalável 10 → 200)*
   - `Spell tome: Ominousness` → ensina **Stranglehold** *(`_knm_aca_magic_darkforce_script`, `SV3_Push = -6.5`, carga `1.0s` — ergue e levita o alvo à frente do conjurador)*
-  - `Spell tome: Ragnarök` → ensina **Umbral Mass** *(`_knm_aca_magic_um_script` + orbe flutuante fixo sem gravidade, `SV3_Height = 190.0`, `SV3_MinDist = 0.0`, carga `1.0s` — puxa alvos imediatamente para cima)*
+  - `Spell tome: Ragnarök` → ensina **Umbral Mass** *(`_knm_aca_magic_um_script` + orbe singularidade 3D animado com fade-out/dissipação suave, `SV3_Height = 190.0`, `SV3_MinDist = 0.0`, carga `1.0s` — puxa alvos imediatamente para cima)*
   - `Skull of the Ominous King` → cajado encantado com **Prismatic Beam**
+
+### 4. `witch_quest/` — Mod 4: *The Incomplete Ritual* (`AcalyphaWitchQuest.esp`, **Requer Mods 1, 2 e 3**)
+- **Questline ambiental em inglês (0 NPCs customizados, compatível com Co-op)** que trava aparência, outfits, magias e cajado até a progressão:
+  - **Ato I — Porão de Anise's Cabin:** leia a *Torn Covenant Page* ou ative o *Incomplete Ritual Circle* para se transformar automaticamente em Witch (corpo, rosto, olhos rúnicos, cabelo), receber o poder **`Aspect of the Witch`** (alternar Forma de Bruxa ↔ Forma Normal), o **`Witch's outfit`** e **`Stranglehold`** *(Tier 1 na Tanning Rack)*.
+  - **Ato II — Glenmoril Coven:** reivindique o *Coven Reliquary* (em Forma de Bruxa) para receber **`Shearling outfit`**, **`Royal outfit`** e **`Umbral Mass`** *(Tier 2 na Tanning Rack)*.
+  - **Ato III — Pântano de The Apprentice Stone:** sele o *Altar of the Ominous King* (em Forma de Bruxa) para receber **`Skull of the Ominous King`** e **`Prismatic Beam`** *(Tier 3 na Tanning Rack)*.
+- **Restrição em Forma Normal:** roupas do Mod 2, cajado e magias do Mod 3 são bloqueados/desequipados automaticamente fora da Forma de Bruxa.
+- **Ordem obrigatória:** `AcalyphaAppearance.esp` → `AcalyphaItems.esp` → `AcalyphaSpells.esp` → `AcalyphaWitchQuest.esp`.
 
 ---
 

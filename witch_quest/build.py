@@ -1,0 +1,777 @@
+"""Build Mod 4: AcalyphaWitchQuest.esp ('The Incomplete Ritual', v0.5.0-husband).
+
+Masters (exact order):
+  00: Skyrim.esm
+  01: Update.esm
+  02: Dawnguard.esm
+  03: AcalyphaAppearance.esp
+  04: AcalyphaItems.esp
+  05: AcalyphaSpells.esp
+
+Reads exact template/override records straight from Skyrim.esm and Mods 1-3 so
+Mod 1, Mod 2, and Mod 3 remain 100% standalone and untouched.
+"""
+from __future__ import annotations
+
+import struct
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent
+OUTPUT = ROOT / "data" / "AcalyphaWitchQuest.esp"
+
+SKYRIM_ESM = Path(r"E:\SteamLibrary\steamapps\common\Skyrim Special Edition\Data\Skyrim.esm")
+MOD1_ESP = REPO / "appearance" / "01_PlayerBody" / "AcalyphaAppearance.esp"
+MOD2_ESP = REPO / "items" / "AcalyphaItems.esp"
+MOD3_ESP = REPO / "spells" / "data" / "AcalyphaSpells.esp"
+
+MASTERS = (
+    "Skyrim.esm",
+    "Update.esm",
+    "Dawnguard.esm",
+    "AcalyphaAppearance.esp",   # index 03
+    "AcalyphaItems.esp",        # index 04
+    "AcalyphaSpells.esp",       # index 05
+)
+MOD4_IDX = 0x06
+
+# New FormIDs in Mod 4 (06xxxxxx)
+FID_GLOB_TIER       = 0x06000801
+FID_GLOB_ISWITCH    = 0x06000802
+FID_FLST_ARMORS     = 0x06000803
+FID_FLST_SPELLS     = 0x06000804
+FID_FLST_WEAPONS    = 0x06000805
+
+FID_MGEF_TOGGLE     = 0x06000810
+FID_SPEL_TOGGLE     = 0x06000811
+
+FID_BOOK_TORN       = 0x06000820
+FID_BOOK_GRIMOIRE   = 0x06000821
+FID_BOOK_LEDGER     = 0x06000822
+FID_BOOK_CHRONICLE  = 0x06000823
+
+FID_ACTI_ACT1       = 0x06000830
+FID_ACTI_ACT2       = 0x06000831
+FID_ACTI_ACT3       = 0x06000832
+
+FID_QUST_MAIN       = 0x06000840
+
+FID_REFR_ACT1       = 0x06000850  # Persistent in AnisesCabin01
+FID_REFR_ACT2       = 0x06000851  # Persistent in GlenmorilCoven01
+FID_REFR_ACT3       = 0x06000852  # Persistent in Tamriel (0x00000D74)
+FID_REFR_TORNPAGE   = 0x06000853  # Temp in AnisesCabin01
+FID_REFR_ACT1_LIGHT = 0x06000854  # Temp in AnisesCabin01
+FID_REFR_ACT2_CIRC  = 0x06000855  # Temp in GlenmorilCoven01
+FID_REFR_ACT2_LIGHT = 0x06000856  # Temp in GlenmorilCoven01
+FID_REFR_ACT3_CIRC  = 0x06000857  # Temp in DoomstoneTundraMarsh01
+FID_REFR_ACT3_LIGHT = 0x06000858  # Temp in DoomstoneTundraMarsh01
+
+# Master FormIDs (remapped to master index 03/04/05)
+M1_SKIN_ARMO        = 0x03000823
+M1_HEAD_HP          = 0x03000890  # AcaPl_PresetFace_HP
+M1_MOUTH_HP         = 0x03000811
+M1_EYES_BLUE_HP     = 0x03000812
+M1_BROWS_HP         = 0x03000814
+M1_HAIR1_HP         = 0x03000815
+M1_HIDE_HDPTS       = (
+    0x03000810, 0x03000811, 0x03000812, 0x03000813,
+    0x03000814, 0x03000815, 0x03000818, 0x0300081B,
+)
+
+M2_ARMORS           = (
+    0x04001101, 0x04001102, 0x04001103, 0x04001104,
+    0x04001109, 0x0400110A, 0x0400110B,
+)
+M2_ARMOR_ROYAL      = 0x04001101
+M2_ARMOR_SHEARLING  = 0x04001102
+M2_ARMOR_WITCH      = 0x04001103
+M2_COBJ_TIERS       = {
+    0x03001103: 1.0,  # Witch's outfit
+    0x0300110B: 1.0,  # Witch's outfit unshod
+    0x03001102: 2.0,  # Shearling outfit
+    0x03001104: 2.0,  # Shearling outfit hoodless
+    0x03001101: 2.0,  # Royal outfit
+    0x03001109: 2.0,  # Royal outfit capeless
+    0x0300110A: 2.0,  # Royal outfit peltless
+}
+
+M3_SPEL_PRISMATIC   = 0x0500C8C5
+M3_SPEL_UMBRAL      = 0x0500F099
+M3_SPEL_STRANGLE    = 0x05011836
+M3_SPELLS           = (M3_SPEL_STRANGLE, M3_SPEL_UMBRAL, M3_SPEL_PRISMATIC)
+M3_WEAP_STAFF       = 0x05006E9D
+M3_EXPL_BURST       = 0x0500F09A  # KNMPlayable_magic_explodiss (0 force, 0 dmg)
+M3_EFSH_VORTEX      = 0x0500F097  # KNMPlayable_magic_fxsum
+M3_LIGH_PURPLE      = 0x0500F092  # Umbral purple ambient light
+M3_COBJ_TIERS       = {
+    0x03001200: 1.0,  # Stranglehold tome
+    0x03001201: 2.0,  # Umbral Mass tome
+    0x03001202: 3.0,  # Prismatic Beam tome
+    0x03006E9D: 3.0,  # Skull of the Ominous King staff
+}
+
+# Vanilla Skyrim.esm FormIDs
+SKY_PLAYER_NPC      = 0x00000007
+SKY_PLAYER_REF      = 0x00000014
+SKY_HAIR_BLONDE     = 0x000A042F  # HairColor03BrightBlond
+SKY_VOICE_EQUP      = 0x00025BEE
+SKY_MGEF_TEMPLATE   = 0x00092C45  # WerewolfChangeEffect (clean Script MGEF)
+SKY_SPEL_LP_TMPL    = 0x000AA01D  # PowerKhajiitNightEye (Lesser Power)
+SKY_BOOK_TMPL       = 0x000B3236  # MGRitual02Book1
+SKY_NOTE_TMPL       = 0x000DDFB6  # dunPOIWitchNote
+SKY_STAT_CIRCLE     = 0x000D7BA1  # MiddenSummonCircle01
+SKY_CELL_ANISE      = 0x000DDF7C  # AnisesCabin01
+SKY_CELL_GLENMORIL  = 0x0001526E  # GlenmorilCoven01
+SKY_WRLD_TAMRIEL    = 0x0000003C  # Tamriel
+SKY_CELL_TAM_PERS   = 0x00000D74  # Tamriel persistent cell
+SKY_CELL_APPR_MARSH = 0x0000933E  # DoomstoneTundraMarsh01 (-14, 19)
+
+
+# ---------------------------------------------------------------------------
+# Low-level ESP helpers
+# ---------------------------------------------------------------------------
+def sub(tag: str, data: bytes) -> bytes:
+    if len(data) > 0xFFFF:
+        return (
+            struct.pack("<4sHI", b"XXXX", 4, len(data))
+            + struct.pack("<4sH", tag.encode("ascii"), 0)
+            + data
+        )
+    return struct.pack("<4sH", tag.encode("ascii"), len(data)) + data
+
+
+def cstr(text: str) -> bytes:
+    return text.encode("utf-8") + b"\0"
+
+
+def rec(kind: str, fid: int, payload: bytes, flags: int = 0) -> bytes:
+    return struct.pack("<4sIIIIHH", kind.encode("ascii"), len(payload), flags, fid, 0, 44, 0) + payload
+
+
+def grup(label: bytes, body: bytes, gtype: int = 0) -> bytes:
+    return struct.pack("<4sI4sIII", b"GRUP", 24 + len(body), label, gtype, 0, 0) + body
+
+
+def read_subs(pay: bytes) -> list[tuple[str, bytes]]:
+    subs = []
+    p = 0
+    while p + 6 <= len(pay):
+        tag = pay[p:p + 4]
+        sz = struct.unpack("<H", pay[p + 4:p + 6])[0]
+        if tag == b"XXXX":
+            sz = struct.unpack("<I", pay[p + 6:p + 10])[0]
+            p += 10
+            tag = pay[p:p + 4]
+            p += 6
+        else:
+            p += 6
+        subs.append((tag.decode("ascii"), pay[p:p + sz]))
+        p += sz
+    return subs
+
+
+def load_records(esp_path: Path, target_types: set[str], target_fids: set[int] | None = None) -> dict[int, tuple[str, int, list[tuple[str, bytes]]]]:
+    data = esp_path.read_bytes()
+    tes4_sz = struct.unpack("<I", data[4:8])[0]
+    found: dict[int, tuple[str, int, list[tuple[str, bytes]]]] = {}
+
+    def walk(start: int, end: int) -> None:
+        p = start
+        while p < end:
+            sig = data[p:p + 4]
+            if sig == b"GRUP":
+                gsz = struct.unpack("<I", data[p + 4:p + 8])[0]
+                glabel = data[p + 8:p + 12]
+                gtype = struct.unpack("<I", data[p + 12:p + 16])[0]
+                if gtype == 0:
+                    if glabel.decode("ascii", "ignore") in target_types:
+                        walk(p + 24, p + gsz)
+                elif gtype == 1:
+                    if struct.unpack("<I", glabel)[0] == SKY_WRLD_TAMRIEL and "CELL" in target_types:
+                        walk(p + 24, p + gsz)
+                elif gtype in (2, 3, 4, 5):
+                    walk(p + 24, p + gsz)
+                p += gsz
+            else:
+                sz, flg, fid = struct.unpack("<III", data[p + 4:p + 16])
+                sname = sig.decode("ascii")
+                if sname in target_types and (target_fids is None or fid in target_fids):
+                    pay = data[p + 24:p + 24 + sz]
+                    if flg & 0x00040000:
+                        pay = zlib.decompress(pay[4:])
+                    found[fid] = (sname, flg & ~0x00040000, read_subs(pay))
+                p += 24 + sz
+
+    walk(24 + tes4_sz, len(data))
+    return found
+
+
+def remap_fid(fid: int, new_mod_idx: int) -> int:
+    if (fid >> 24) == 0x03:
+        return (new_mod_idx << 24) | (fid & 0x00FFFFFF)
+    return fid
+
+
+def ctda_get_global(glob_fid: int, cmp_op: int, value: float) -> bytes:
+    # Skyrim SE CTDA (32 bytes): op(1), pad(3), val(f32), func(u16=74), pad(2),
+    # param1(u32=glob_fid), param2(u32=0), runOn(u32=0 Subject), ref(u32=0), param3(i32=-1)
+    # cmp_op: 0x00 = '==', 0x60 = '>='
+    return struct.pack("<B3xfH2xIIIIi", cmp_op, value, 74, glob_fid, 0, 0, 0, -1)
+
+
+def vmad_prop_obj(name: str, fid: int, alias_id: int = 0xFFFF) -> bytes:
+    nb = name.encode("ascii")
+    return struct.pack("<H", len(nb)) + nb + struct.pack("<BBHHI", 1, 1, 0, alias_id, fid)
+
+
+def vmad_script(name: str, props: list[bytes]) -> bytes:
+    nb = name.encode("ascii")
+    return struct.pack("<H", len(nb)) + nb + struct.pack("<BH", 0, len(props)) + b"".join(props)
+
+
+def vmad_simple(script_name: str, props: list[bytes]) -> bytes:
+    return struct.pack("<HHH", 5, 2, 1) + vmad_script(script_name, props)
+
+
+def vmad_quest(quest_script: str, quest_props: list[bytes], aliases: list[tuple[int, int, str, list[bytes]]]) -> bytes:
+    out = bytearray()
+    out += struct.pack("<HHH", 5, 2, 1)
+    out += vmad_script(quest_script, quest_props)
+    # Fragment block: version/unk=2, fragmentCount=0, fileNameLen=0
+    out += struct.pack("<BHH", 2, 0, 0)
+    # Alias scripts table
+    out += struct.pack("<H", len(aliases))
+    for alias_id, quest_fid, sname, sprops in aliases:
+        # ObjectFormat 2: unk(u16=0), aliasID(u16), questFormID(u32)
+        out += struct.pack("<HHI", 0, alias_id, quest_fid)
+        out += struct.pack("<HHH", 5, 2, 1)
+        out += vmad_script(sname, sprops)
+    return bytes(out)
+
+
+def make_refr(fid: int, base_fid: int, pos: tuple[float, float, float], rot: tuple[float, float, float] = (0.0, 0.0, 0.0), scale: float | None = None, persistent: bool = False) -> bytes:
+    pay = sub("NAME", struct.pack("<I", base_fid))
+    if scale is not None:
+        pay += sub("XSCL", struct.pack("<f", scale))
+    pay += sub("DATA", struct.pack("<6f", pos[0], pos[1], pos[2], rot[0], rot[1], rot[2]))
+    flags = 0x00000400 if persistent else 0
+    return rec("REFR", fid, pay, flags=flags)
+
+
+def make_book(fid: int, edid: str, title: str, text: str, tmpl_subs: list[tuple[str, bytes]], vmad: bytes | None = None, value: int = 25) -> bytes:
+    html = text.replace("\n", "<br>\n")
+    pay = sub("EDID", cstr(edid))
+    if vmad is not None:
+        pay += sub("VMAD", vmad)
+    by_tag = dict(tmpl_subs)
+    pay += sub("OBND", by_tag["OBND"])
+    pay += sub("FULL", cstr(title))
+    pay += sub("MODL", by_tag["MODL"])
+    if "MODT" in by_tag:
+        pay += sub("MODT", by_tag["MODT"])
+    pay += sub("DESC", cstr(html))
+    if "KSIZ" in by_tag and "KWDA" in by_tag:
+        pay += sub("KSIZ", by_tag["KSIZ"])
+        pay += sub("KWDA", by_tag["KWDA"])
+    # DATA: flags(u8), type(u8), pad(2), teaches(i32=-1), value(u32), weight(f32)
+    pay += sub("DATA", struct.pack("<BBhIIf", 0, 0, 0, 0xFFFFFFFF, value, 1.0))
+    if "INAM" in by_tag:
+        pay += sub("INAM", by_tag["INAM"])
+    pay += sub("CNAM", b"\0")
+    return rec("BOOK", fid, pay)
+
+
+def make_acti(fid: int, edid: str, full: str, modl: str, obnd: bytes, vmad: bytes) -> bytes:
+    pay = (
+        sub("EDID", cstr(edid))
+        + sub("VMAD", vmad)
+        + sub("OBND", obnd)
+        + sub("FULL", cstr(full))
+        + sub("MODL", cstr(modl))
+        + sub("FNAM", struct.pack("<H", 0))
+    )
+    return rec("ACTI", fid, pay)
+
+
+def build_esp() -> bytes:
+    print("[1/4] Reading master records from Skyrim.esm and Mods 1-3...")
+    sky_recs = load_records(
+        SKYRIM_ESM,
+        {"NPC_", "MGEF", "SPEL", "BOOK", "CELL", "WRLD"},
+        {
+            SKY_PLAYER_NPC, SKY_MGEF_TEMPLATE, SKY_SPEL_LP_TMPL,
+            SKY_BOOK_TMPL, SKY_NOTE_TMPL,
+            SKY_CELL_ANISE, SKY_CELL_GLENMORIL, SKY_WRLD_TAMRIEL,
+            SKY_CELL_TAM_PERS, SKY_CELL_APPR_MARSH,
+        },
+    )
+    for req in (
+        SKY_PLAYER_NPC, SKY_MGEF_TEMPLATE, SKY_SPEL_LP_TMPL,
+        SKY_BOOK_TMPL, SKY_NOTE_TMPL,
+        SKY_CELL_ANISE, SKY_CELL_GLENMORIL, SKY_WRLD_TAMRIEL,
+        SKY_CELL_TAM_PERS, SKY_CELL_APPR_MARSH,
+    ):
+        assert req in sky_recs, f"Missing Skyrim.esm record 0x{req:08X}"
+
+    m1_hdpts = load_records(MOD1_ESP, {"HDPT"}, set(M1_HIDE_HDPTS))
+    assert len(m1_hdpts) == len(M1_HIDE_HDPTS), f"Expected {len(M1_HIDE_HDPTS)} HDPTs, got {len(m1_hdpts)}"
+
+    m2_cobjs = load_records(MOD2_ESP, {"COBJ"})
+    assert len(m2_cobjs) == 7, f"Expected 7 Mod 2 COBJs, got {len(m2_cobjs)}"
+
+    m3_cobjs = load_records(MOD3_ESP, {"COBJ"})
+    assert len(m3_cobjs) == 4, f"Expected 4 Mod 3 COBJs, got {len(m3_cobjs)}"
+
+    m3_spels = load_records(MOD3_ESP, {"SPEL"}, {0x0300C8C5, 0x0300F099, 0x03011836})
+    assert len(m3_spels) == 3, f"Expected 3 Mod 3 SPELs, got {len(m3_spels)}"
+
+    print("[2/4] Building overrides (Player, HDPT, COBJ, SPEL)...")
+    # GLOB
+    glob_body = (
+        rec("GLOB", FID_GLOB_TIER, sub("EDID", cstr("AcaQ_UnlockTier")) + sub("FNAM", b"f") + sub("FLTV", struct.pack("<f", 0.0)))
+        + rec("GLOB", FID_GLOB_ISWITCH, sub("EDID", cstr("AcaQ_IsWitchForm")) + sub("FNAM", b"f") + sub("FLTV", struct.pack("<f", 0.0)))
+    )
+
+    # FLST
+    flst_body = (
+        rec("FLST", FID_FLST_ARMORS, sub("EDID", cstr("AcaQ_WitchArmorsList")) + b"".join(sub("LNAM", struct.pack("<I", f)) for f in M2_ARMORS))
+        + rec("FLST", FID_FLST_SPELLS, sub("EDID", cstr("AcaQ_WitchSpellsList")) + b"".join(sub("LNAM", struct.pack("<I", f)) for f in M3_SPELLS))
+        + rec("FLST", FID_FLST_WEAPONS, sub("EDID", cstr("AcaQ_WitchWeaponsList")) + sub("LNAM", struct.pack("<I", M3_WEAP_STAFF)))
+    )
+
+    # HDPT overrides (hide Playable bit 0x01 in RaceMenu)
+    hdpt_body = bytearray()
+    for fid in M1_HIDE_HDPTS:
+        _, flg, subs = m1_hdpts[fid]
+        out = bytearray()
+        for t, v in subs:
+            if t == "DATA":
+                v = bytes([v[0] & ~0x01])
+            elif t == "HNAM":
+                v = struct.pack("<I", remap_fid(struct.unpack("<I", v)[0], 0x03))
+            out += sub(t, v)
+        hdpt_body += rec("HDPT", fid, bytes(out), flags=flg)
+
+    # NPC_ override: clean vanilla Player (no WNAM)
+    _, pflg, psubs = sky_recs[SKY_PLAYER_NPC]
+    npc_body = rec("NPC_", SKY_PLAYER_NPC, b"".join(sub(t, v) for t, v in psubs), flags=pflg)
+
+    # MGEF + SPEL for Aspect of the Witch (Lesser Power)
+    _, _, mg_tmpl = sky_recs[SKY_MGEF_TEMPLATE]
+    mg_data = bytearray(dict(mg_tmpl)["DATA"])
+    # Flags: NoDuration(0x200) | NoMagnitude(0x400) | NoArea(0x800) | HideInUI(0x8000) | NoDeathDispel(0x10000000)
+    struct.pack_into("<I", mg_data, 0, 0x00008E00)
+    struct.pack_into("<f", mg_data, 4, 0.0)   # baseCost
+    struct.pack_into("<I", mg_data, 8, 0)     # relatedID
+    struct.pack_into("<I", mg_data, 12, 0xFFFFFFFF)  # skill = None
+    struct.pack_into("<f", mg_data, 28, 0.0)  # taperWeight
+    struct.pack_into("<I", mg_data, 32, 0)    # hitShader
+    struct.pack_into("<I", mg_data, 36, 0)    # enchantShader
+    struct.pack_into("<f", mg_data, 56, 0.0)  # castingTime
+    struct.pack_into("<I", mg_data, 64, 0)    # assocItem1 (none)
+    # Wait: keep archetype from WerewolfChangeEffect (Script = 1 at offset 60 in SSE!)
+    mg_data[80:84] = struct.pack("<I", 0)     # castingLight = None
+    mg_data[84:88] = struct.pack("<f", 0.0)   # taperCurve
+    mg_data[88:92] = struct.pack("<I", 0)     # taperDuration
+    mg_data[92:96] = struct.pack("<I", 0)     # hitEffectArt
+    mg_data[96:100] = struct.pack("<I", 0)    # enchantArt
+    mg_data[100:104] = struct.pack("<I", 0)   # projectile
+    mg_data[104:108] = struct.pack("<I", 0)   # explosion
+    struct.pack_into("<I", mg_data, 108, 1)   # castType = FireAndForget (1)
+    struct.pack_into("<I", mg_data, 112, 0)   # delivery = Self (0)
+    struct.pack_into("<I", mg_data, 116, 0)   # secondAV = None
+    struct.pack_into("<I", mg_data, 120, 0)   # castingArt
+    struct.pack_into("<I", mg_data, 124, 0)   # hitEffectArt
+    struct.pack_into("<I", mg_data, 128, 0)   # impactData
+    struct.pack_into("<I", mg_data, 136, 0)   # dualCastID
+    struct.pack_into("<I", mg_data, 144, 0)   # imageSpaceMod
+    struct.pack_into("<I", mg_data, 148, 0)   # perkToApply
+    mgef_pay = (
+        sub("EDID", cstr("AcaQ_AspectToggleMGEF"))
+        + sub("VMAD", vmad_simple("AcaQ_ToggleFormScript", [vmad_prop_obj("MainQuest", FID_QUST_MAIN)]))
+        + sub("FULL", cstr("Aspect of the Witch"))
+        + sub("MDOB", struct.pack("<I", 0x000435A5))
+        + sub("DATA", bytes(mg_data))
+        + sub("DNAM", cstr("Shift between your mortal guise and the bound Aspect of the Witch."))
+    )
+    mgef_body = rec("MGEF", FID_MGEF_TOGGLE, mgef_pay)
+
+    # SPEL overrides (3 Mod 3 spells gated by AcaQ_IsWitchForm == 1.0) + Aspect of the Witch Lesser Power
+    spel_body = bytearray()
+    _, _, lp_tmpl = sky_recs[SKY_SPEL_LP_TMPL]
+    lp_dict = dict(lp_tmpl)
+    lp_spit = bytearray(lp_dict["SPIT"])
+    # cost=0, flags=0, type=3 (LesserPower), charge=0.5, castType=1 (FireAndForget), delivery=0 (Self)
+    struct.pack_into("<IIIfIIIII", lp_spit, 0, 0, 0, 3, 0.5, 1, 0, 0, 0, 0)
+    lp_pay = (
+        sub("EDID", cstr("AcaQ_AspectOfTheWitch"))
+        + sub("OBND", lp_dict["OBND"])
+        + sub("FULL", cstr("Aspect of the Witch"))
+        + sub("MDOB", lp_dict["MDOB"])
+        + sub("ETYP", struct.pack("<I", SKY_VOICE_EQUP))
+        + sub("DESC", cstr("Shift freely between your mortal guise and the Aspect of the Witch. The Covenant's vestments, spells, and staff may only be borne in Witch Form."))
+        + sub("SPIT", bytes(lp_spit))
+        + sub("EFID", struct.pack("<I", FID_MGEF_TOGGLE))
+        + sub("EFIT", struct.pack("<fII", 0.0, 0, 0))
+    )
+    spel_body += rec("SPEL", FID_SPEL_TOGGLE, lp_pay)
+
+    gate_cond = ctda_get_global(FID_GLOB_ISWITCH, 0x00, 1.0)
+    for src_fid in (0x0300C8C5, 0x0300F099, 0x03011836):
+        _, flg, subs = m3_spels[src_fid]
+        out = bytearray()
+        for t, v in subs:
+            if t in ("MDOB", "EFID"):
+                v = struct.pack("<I", remap_fid(struct.unpack("<I", v)[0], 0x05))
+            out += sub(t, v)
+            if t == "EFIT":
+                out += sub("CTDA", gate_cond)
+        spel_body += rec("SPEL", remap_fid(src_fid, 0x05), bytes(out), flags=flg)
+
+    # COBJ overrides (7 Mod 2 + 4 Mod 3 gated by AcaQ_UnlockTier >= tier)
+    cobj_body = bytearray()
+    for src_fid, (_, flg, subs) in sorted(m2_cobjs.items()):
+        cnam = struct.unpack("<I", dict(subs)["CNAM"])[0]
+        tier = M2_COBJ_TIERS[cnam]
+        out = bytearray()
+        for t, v in subs:
+            if t == "CNAM":
+                v = struct.pack("<I", remap_fid(struct.unpack("<I", v)[0], 0x04))
+            elif t == "CNTO":
+                item, cnt = struct.unpack("<II", v)
+                v = struct.pack("<II", remap_fid(item, 0x04), cnt)
+            out += sub(t, v)
+            if t == "COCT":
+                out += sub("CTDA", ctda_get_global(FID_GLOB_TIER, 0x60, tier))
+        # Ensure CTDA sits right before CNAM (vanilla Skyrim COBJ order)
+        cobj_pay = bytearray()
+        for t, v in read_subs(bytes(out)):
+            if t == "CTDA":
+                continue
+            if t == "CNAM":
+                cobj_pay += sub("CTDA", ctda_get_global(FID_GLOB_TIER, 0x60, tier))
+            cobj_pay += sub(t, v)
+        cobj_body += rec("COBJ", remap_fid(src_fid, 0x04), bytes(cobj_pay), flags=flg)
+
+    for src_fid, (_, flg, subs) in sorted(m3_cobjs.items()):
+        cnam = struct.unpack("<I", dict(subs)["CNAM"])[0]
+        tier = M3_COBJ_TIERS[cnam]
+        cobj_pay = bytearray()
+        for t, v in subs:
+            if t == "CNAM":
+                cobj_pay += sub("CTDA", ctda_get_global(FID_GLOB_TIER, 0x60, tier))
+                v = struct.pack("<I", remap_fid(struct.unpack("<I", v)[0], 0x05))
+            elif t == "CNTO":
+                item, cnt = struct.unpack("<II", v)
+                v = struct.pack("<II", remap_fid(item, 0x05), cnt)
+            cobj_pay += sub(t, v)
+        cobj_body += rec("COBJ", remap_fid(src_fid, 0x05), bytes(cobj_pay), flags=flg)
+
+    print("[3/4] Building books, activators, quest, and world placements...")
+    note_tmpl = sky_recs[SKY_NOTE_TMPL][2]
+    book_tmpl = sky_recs[SKY_BOOK_TMPL][2]
+
+    book_body = (
+        make_book(
+            FID_BOOK_TORN,
+            "AcaQ_Book0_TornPage",
+            "Torn Covenant Page",
+            (
+                "To whoever opens the cellar beneath Anise's Cabin:\n\n"
+                "Do not complete the chalked line without the Glenmoril seal.\n"
+                "My hands burn black already, and the eye in the mirror does not blink when I do.\n\n"
+                "If I fail before dusk, leave the circle dark. Walk away."
+            ),
+            note_tmpl,
+            vmad=vmad_simple("AcaQ_TornPageScript", [vmad_prop_obj("MainQuest", FID_QUST_MAIN)]),
+            value=10,
+        )
+        + make_book(
+            FID_BOOK_GRIMOIRE,
+            "AcaQ_Book1_Grimoire",
+            "The Incomplete Grimoire",
+            (
+                "[pagealign='center']<b>The Incomplete Grimoire</b>[/pagealign]\n\n"
+                "I thought three chalk strokes would bind the Ominous King's veil to bone alone. "
+                "Instead it took the blood of whoever dared touch the broken ring.\n\n"
+                "The first mark grants the Witch's flesh, claws, and the choking grasp called Stranglehold. "
+                "Yet the seal remains unanchored.\n\n"
+                "The second anchor lies inside Glenmoril Coven, resting upon a skull pedestal past the matriarch's hoard. "
+                "Only in Witch Form will the reliquary recognize the blood-debt."
+            ),
+            book_tmpl,
+            value=120,
+        )
+        + make_book(
+            FID_BOOK_LEDGER,
+            "AcaQ_Book2_Ledger",
+            "Bloodstained Coven Ledger",
+            (
+                "[pagealign='center']<b>Bloodstained Coven Ledger</b>[/pagealign]\n\n"
+                "The Glenmoril sisters kept the stolen vestments sealed behind bone and feather. "
+                "They laughed when I begged them for the gravity well.\n\n"
+                "With their reliquary claimed, the shearling furs and royal weave obey the mark, "
+                "and the Umbral Mass now answers the hand.\n\n"
+                "One anchor remains: the misty marsh beside The Apprentice Stone. "
+                "There stands the Altar of the Ominous King. Complete the rite in Witch Form, or let the fog take your name."
+            ),
+            book_tmpl,
+            value=200,
+        )
+        + make_book(
+            FID_BOOK_CHRONICLE,
+            "AcaQ_Book3_Chronicle",
+            "Chronicle of the Ominous King",
+            (
+                "[pagealign='center']<b>Chronicle of the Ominous King</b>[/pagealign]\n\n"
+                "The marsh is quiet. The fog no longer whispers.\n\n"
+                "The Incomplete Ritual is closed at last — not by its first author, "
+                "whose trembling hand broke beneath the cellar, but by the blood that answered in their stead.\n\n"
+                "The Skull of the Ominous King and the Prismatic Beam obey your Aspect. "
+                "Shift between mortal flesh and Witch Form whenever you will; the relics sleep when you wear the world's mask, "
+                "and awaken the instant the rune returns to your eyes."
+            ),
+            book_tmpl,
+            value=350,
+        )
+    )
+
+    acti_body = (
+        make_acti(
+            FID_ACTI_ACT1,
+            "AcaQ_Act1_RitualCircle",
+            "Incomplete Ritual Circle",
+            "Clutter\\Midden\\MiddenSummonCircle01.nif",
+            struct.pack("<6h", -128, -128, -4, 128, 128, 16),
+            vmad_simple("AcaQ_Act1CircleScript", [vmad_prop_obj("MainQuest", FID_QUST_MAIN)]),
+        )
+        + make_acti(
+            FID_ACTI_ACT2,
+            "AcaQ_Act2_CovenReliquary",
+            "Coven Reliquary",
+            "Clutter\\SkullPedestal\\SkullPedestal.nif",
+            struct.pack("<6h", -20, -20, 0, 20, 20, 128),
+            vmad_simple("AcaQ_Act2ReliquaryScript", [vmad_prop_obj("MainQuest", FID_QUST_MAIN)]),
+        )
+        + make_acti(
+            FID_ACTI_ACT3,
+            "AcaQ_Act3_MarshAltar",
+            "Altar of the Ominous King",
+            "Clutter\\Quest\\MS06NecromanticAltar.nif",
+            struct.pack("<6h", -96, -96, -16, 96, 96, 48),
+            vmad_simple("AcaQ_Act3AltarScript", [vmad_prop_obj("MainQuest", FID_QUST_MAIN)]),
+        )
+    )
+
+    # QUST: AcaQ_IncompleteRitual
+    q_props = [
+        vmad_prop_obj("AcaQ_UnlockTier", FID_GLOB_TIER),
+        vmad_prop_obj("AcaQ_IsWitchForm", FID_GLOB_ISWITCH),
+        vmad_prop_obj("WitchSkin", M1_SKIN_ARMO),
+        vmad_prop_obj("WitchFace", M1_HEAD_HP),
+        vmad_prop_obj("WitchMouth", M1_MOUTH_HP),
+        vmad_prop_obj("WitchEyes", M1_EYES_BLUE_HP),
+        vmad_prop_obj("WitchBrows", M1_BROWS_HP),
+        vmad_prop_obj("WitchHair", M1_HAIR1_HP),
+        vmad_prop_obj("WitchHairColor", SKY_HAIR_BLONDE),
+        vmad_prop_obj("AspectToggleSpell", FID_SPEL_TOGGLE),
+        vmad_prop_obj("WitchArmorsList", FID_FLST_ARMORS),
+        vmad_prop_obj("WitchSpellsList", FID_FLST_SPELLS),
+        vmad_prop_obj("WitchWeaponsList", FID_FLST_WEAPONS),
+        vmad_prop_obj("BurstExplosion", M3_EXPL_BURST),
+        vmad_prop_obj("VortexShader", M3_EFSH_VORTEX),
+        vmad_prop_obj("RewardWitchOutfit", M2_ARMOR_WITCH),
+        vmad_prop_obj("RewardShearlingOutfit", M2_ARMOR_SHEARLING),
+        vmad_prop_obj("RewardRoyalOutfit", M2_ARMOR_ROYAL),
+        vmad_prop_obj("RewardStaff", M3_WEAP_STAFF),
+        vmad_prop_obj("SpellStranglehold", M3_SPEL_STRANGLE),
+        vmad_prop_obj("SpellUmbralMass", M3_SPEL_UMBRAL),
+        vmad_prop_obj("SpellPrismaticBeam", M3_SPEL_PRISMATIC),
+        vmad_prop_obj("Book1Grimoire", FID_BOOK_GRIMOIRE),
+        vmad_prop_obj("Book2Ledger", FID_BOOK_LEDGER),
+        vmad_prop_obj("Book3Chronicle", FID_BOOK_CHRONICLE),
+    ]
+    alias_props = [
+        vmad_prop_obj("MainQuest", FID_QUST_MAIN),
+        vmad_prop_obj("AcaQ_IsWitchForm", FID_GLOB_ISWITCH),
+        vmad_prop_obj("WitchArmorsList", FID_FLST_ARMORS),
+        vmad_prop_obj("WitchSpellsList", FID_FLST_SPELLS),
+        vmad_prop_obj("WitchWeaponsList", FID_FLST_WEAPONS),
+    ]
+    qust_vmad = vmad_quest(
+        "AcaQ_QuestScript",
+        q_props,
+        [(0, FID_QUST_MAIN, "AcaQ_PlayerAliasScript", alias_props)],
+    )
+
+    def stage(idx: int, flags: int, qsdt_flags: int, log_text: str | None = None) -> bytes:
+        s = sub("INDX", struct.pack("<HBB", idx, flags, 0)) + sub("QSDT", bytes([qsdt_flags]))
+        if log_text:
+            s += sub("CNAM", cstr(log_text))
+        return s
+
+    def objective(idx: int, text: str, target_alias: int) -> bytes:
+        return (
+            sub("QOBJ", struct.pack("<H", idx))
+            + sub("FNAM", struct.pack("<I", 0))
+            + sub("NNAM", cstr(text))
+            + sub("QSTA", struct.pack("<II", target_alias, 0))
+        )
+
+    def alias_ref(aid: int, name: str, ref_fid: int) -> bytes:
+        return (
+            sub("ALST", struct.pack("<I", aid))
+            + sub("ALID", cstr(name))
+            + sub("FNAM", struct.pack("<I", 0))
+            + sub("ALFR", struct.pack("<I", ref_fid))
+            + sub("VTCK", struct.pack("<I", 0))
+            + sub("ALED", b"")
+        )
+
+    qust_pay = (
+        sub("EDID", cstr("AcaQ_IncompleteRitual"))
+        + sub("VMAD", qust_vmad)
+        + sub("FULL", cstr("The Incomplete Ritual"))
+        # StartGameEnabled (0x0001) | RunOnce (0x0100), priority=50, questType=6 (Misc)
+        + sub("DNAM", struct.pack("<HBBII", 0x0101, 50, 0, 0, 6))
+        + sub("NEXT", b"")
+        + stage(0, 0x02, 0x00)
+        + stage(10, 0x00, 0x00, "A torn Covenant page beneath Anise's Cabin warns against touching the broken chalk circle in the cellar.")
+        + stage(20, 0x00, 0x00, "The incomplete seal bound itself to my blood, transforming me into a Witch. The grimoire points to a Coven Reliquary hidden inside Glenmoril Coven.")
+        + stage(30, 0x00, 0x00, "I claimed the Coven's reliquary and awakened its vestments and gravity magic. One final anchor awaits at an altar in the misty marsh beside The Apprentice Stone.")
+        + stage(100, 0x00, 0x01, "I sealed the Altar of the Ominous King beneath the marsh fog. The Incomplete Ritual is complete, and the Skull of the Ominous King answers my Aspect.")
+        + objective(10, "Investigate the Incomplete Ritual Circle beneath Anise's Cabin", 1)
+        + objective(20, "Claim the Coven Reliquary in Glenmoril Coven (in Witch Form)", 2)
+        + objective(30, "Seal the Altar of the Ominous King near The Apprentice Stone (in Witch Form)", 3)
+        + sub("ANAM", struct.pack("<I", 4))
+        + alias_ref(0, "PlayerRef", SKY_PLAYER_REF)
+        + alias_ref(1, "Act1CircleRef", FID_REFR_ACT1)
+        + alias_ref(2, "Act2ReliquaryRef", FID_REFR_ACT2)
+        + alias_ref(3, "Act3AltarRef", FID_REFR_ACT3)
+    )
+    qust_body = rec("QUST", FID_QUST_MAIN, qust_pay)
+
+    # Interior CELLs (AnisesCabin01 + GlenmorilCoven01)
+    def wrap_interior_cell(cell_fid: int, pers_refs: bytes, temp_refs: bytes) -> bytes:
+        _, cflg, csubs = sky_recs[cell_fid]
+        cell_rec = rec("CELL", cell_fid, b"".join(sub(t, v) for t, v in csubs), flags=cflg)
+        children = (
+            grup(struct.pack("<I", cell_fid), pers_refs, gtype=8)
+            + grup(struct.pack("<I", cell_fid), temp_refs, gtype=9)
+        )
+        return cell_rec + grup(struct.pack("<I", cell_fid), children, gtype=6)
+
+    anise_block = wrap_interior_cell(
+        SKY_CELL_ANISE,
+        make_refr(FID_REFR_ACT1, FID_ACTI_ACT1, (1910.0, -635.0, 3968.5), persistent=True),
+        make_refr(FID_REFR_TORNPAGE, FID_BOOK_TORN, (1955.0, -560.0, 3970.0), (0.0, 0.0, 0.6))
+        + make_refr(FID_REFR_ACT1_LIGHT, M3_LIGH_PURPLE, (1910.0, -635.0, 4035.0)),
+    )
+    glenmoril_block = wrap_interior_cell(
+        SKY_CELL_GLENMORIL,
+        make_refr(FID_REFR_ACT2, FID_ACTI_ACT2, (-7545.0, 7545.0, -1865.0), (0.0, 0.0, 2.35), persistent=True),
+        make_refr(FID_REFR_ACT2_CIRC, SKY_STAT_CIRCLE, (-7545.0, 7545.0, -1864.5), scale=0.85)
+        + make_refr(FID_REFR_ACT2_LIGHT, M3_LIGH_PURPLE, (-7545.0, 7545.0, -1795.0)),
+    )
+    # Interior Block/SubBlock grouping (use cell_fid % 10 for Block/SubBlock)
+    cell_groups = (
+        grup(struct.pack("<I", SKY_CELL_ANISE % 10),
+             grup(struct.pack("<I", (SKY_CELL_ANISE // 10) % 10), anise_block, gtype=3), gtype=2)
+        + grup(struct.pack("<I", SKY_CELL_GLENMORIL % 10),
+               grup(struct.pack("<I", (SKY_CELL_GLENMORIL // 10) % 10), glenmoril_block, gtype=3), gtype=2)
+    )
+
+    # Exterior WRLD (Tamriel 0x3C) -> persistent cell 0x0D74 + DoomstoneTundraMarsh01 (-14, 19)
+    _, wflg, wsubs = sky_recs[SKY_WRLD_TAMRIEL]
+    _, tpflg, tpsubs = sky_recs[SKY_CELL_TAM_PERS]
+    _, apflg, apsubs = sky_recs[SKY_CELL_APPR_MARSH]
+
+    tam_pers_cell = (
+        rec("CELL", SKY_CELL_TAM_PERS, b"".join(sub(t, v) for t, v in tpsubs), flags=tpflg)
+        + grup(
+            struct.pack("<I", SKY_CELL_TAM_PERS),
+            grup(
+                struct.pack("<I", SKY_CELL_TAM_PERS),
+                make_refr(FID_REFR_ACT3, FID_ACTI_ACT3, (-55985.0, 79680.0, -13893.0), (0.0, 0.0, 0.8), persistent=True),
+                gtype=8,
+            ),
+            gtype=6,
+        )
+    )
+    appr_cell = (
+        rec("CELL", SKY_CELL_APPR_MARSH, b"".join(sub(t, v) for t, v in apsubs), flags=apflg)
+        + grup(
+            struct.pack("<I", SKY_CELL_APPR_MARSH),
+            grup(
+                struct.pack("<I", SKY_CELL_APPR_MARSH),
+                make_refr(FID_REFR_ACT3_CIRC, SKY_STAT_CIRCLE, (-55985.0, 79680.0, -13892.5), scale=1.0)
+                + make_refr(FID_REFR_ACT3_LIGHT, M3_LIGH_PURPLE, (-55985.0, 79680.0, -13810.0)),
+                gtype=9,
+            ),
+            gtype=6,
+        )
+    )
+    # Grid (-14, 19): block = (19//32, -14//32) = (0, -1), subblock = (19//8, -14//8) = (2, -2)
+    wrld_children = (
+        tam_pers_cell
+        + grup(
+            struct.pack("<hh", 0, -1),
+            grup(struct.pack("<hh", 2, -2), appr_cell, gtype=5),
+            gtype=4,
+        )
+    )
+    wrld_body = (
+        rec("WRLD", SKY_WRLD_TAMRIEL, b"".join(sub(t, v) for t, v in wsubs), flags=wflg)
+        + grup(struct.pack("<I", SKY_WRLD_TAMRIEL), wrld_children, gtype=1)
+    )
+
+    print("[4/4] Assembling TES4 header and top-level GRUPs...")
+    top_groups = [
+        (b"GLOB", glob_body),
+        (b"MGEF", mgef_body),
+        (b"SPEL", bytes(spel_body)),
+        (b"ACTI", acti_body),
+        (b"BOOK", book_body),
+        (b"HDPT", bytes(hdpt_body)),
+        (b"NPC_", npc_body),
+        (b"CELL", cell_groups),
+        (b"WRLD", wrld_body),
+        (b"QUST", qust_body),
+        (b"COBJ", bytes(cobj_body)),
+        (b"FLST", flst_body),
+    ]
+    groups_bytes = b"".join(grup(lbl, body, gtype=0) for lbl, body in top_groups)
+
+    # Count every record + GRUP (excluding TES4) for HEDR.numRecords
+    def count_entries(buf: bytes) -> int:
+        cnt = 0
+        p = 0
+        while p < len(buf):
+            sig = buf[p:p + 4]
+            sz = struct.unpack("<I", buf[p + 4:p + 8])[0]
+            if sig == b"GRUP":
+                cnt += 1 + count_entries(buf[p + 24:p + sz])
+                p += sz
+            else:
+                cnt += 1
+                p += 24 + sz
+        return cnt
+
+    total_entries = count_entries(groups_bytes)
+    masters_bytes = b"".join(sub("MAST", cstr(m)) + sub("DATA", bytes(8)) for m in MASTERS)
+    header = (
+        sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000860))
+        + sub("CNAM", cstr("asbatatasquevoam"))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.0-husband | Witch questline gating Mod 1 (Appearance + Aspect toggle), Mod 2 (Outfits), and Mod 3 (Spells & Staff)."))
+        + masters_bytes
+    )
+    esp_bytes = rec("TES4", 0, header) + groups_bytes
+    return esp_bytes
+
+
+if __name__ == "__main__":
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    esp = build_esp()
+    OUTPUT.write_bytes(esp)
+    print(f"[OK] Built {OUTPUT} ({len(esp):,} B)")
