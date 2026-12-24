@@ -42,6 +42,8 @@ FID_GLOB_ISWITCH    = 0x06000802
 FID_FLST_ARMORS     = 0x06000803
 FID_FLST_SPELLS     = 0x06000804
 FID_FLST_WEAPONS    = 0x06000805
+FID_CLFM_WITCHSKIN  = 0x06000806
+FID_CLFM_ORIGSKIN   = 0x06000807
 
 FID_MGEF_TOGGLE     = 0x06000810
 FID_SPEL_TOGGLE     = 0x06000811
@@ -69,7 +71,8 @@ FID_REFR_ACT3_LIGHT = 0x06000858  # Temp in DoomstoneTundraMarsh01
 
 # Master FormIDs (remapped to master index 03/04/05)
 M1_SKIN_ARMO        = 0x03000823
-M1_HEAD_HP          = 0x03000890  # AcaPl_PresetFace_HP
+M1_HEAD_TEX         = 0x03000803  # AcaPl_HeadTex
+M1_HEAD_HP          = 0x03000810  # AcaPl_Head_HP (matches Acalypha 4.jslot)
 M1_MOUTH_HP         = 0x03000811
 M1_EYES_BLUE_HP     = 0x03000812
 M1_BROWS_HP         = 0x03000814
@@ -114,8 +117,9 @@ M3_COBJ_TIERS       = {
 # Vanilla Skyrim.esm FormIDs
 SKY_PLAYER_NPC      = 0x00000007
 SKY_PLAYER_REF      = 0x00000014
-SKY_HAIR_BLONDE     = 0x000A042F  # HairColor03BrightBlond
+SKY_HAIR_BLONDE     = 0x000A042E  # HairColor04HoneyBlond (exact KNM_AcalyphaFollower HCLF)
 SKY_RACE_NORD       = 0x00013746  # NordRace
+SKY_NOSCAR_HP       = 0x000EC1B2  # MarksFemaleHumanoid00NoGash
 SKY_VOICE_EQUP      = 0x00025BEE
 SKY_MGEF_TEMPLATE   = 0x00092C45  # WerewolfChangeEffect (clean Script MGEF)
 SKY_SPEL_LP_TMPL    = 0x000AA01D  # PowerKhajiitNightEye (Lesser Power)
@@ -332,6 +336,26 @@ def build_esp() -> bytes:
     glob_body = (
         rec("GLOB", FID_GLOB_TIER, sub("EDID", cstr("AcaQ_UnlockTier")) + sub("FNAM", b"f") + sub("FLTV", struct.pack("<f", 0.0)))
         + rec("GLOB", FID_GLOB_ISWITCH, sub("EDID", cstr("AcaQ_IsWitchForm")) + sub("FNAM", b"f") + sub("FLTV", struct.pack("<f", 0.0)))
+    )
+
+    # CLFM records (exact Acalypha porcelain RGB(148, 186, 209) + saved original skin slot)
+    clfm_body = (
+        rec(
+            "CLFM",
+            FID_CLFM_WITCHSKIN,
+            sub("EDID", cstr("AcaQ_WitchSkinColor"))
+            + sub("FULL", cstr("Acalypha Porcelain"))
+            + sub("CNAM", bytes([148, 186, 209, 0]))
+            + sub("FNAM", struct.pack("<I", 0)),
+        )
+        + rec(
+            "CLFM",
+            FID_CLFM_ORIGSKIN,
+            sub("EDID", cstr("AcaQ_SavedOrigSkinColor"))
+            + sub("FULL", cstr("Saved Original Skin"))
+            + sub("CNAM", bytes([200, 180, 165, 0]))
+            + sub("FNAM", struct.pack("<I", 0)),
+        )
     )
 
     # FLST
@@ -576,7 +600,11 @@ def build_esp() -> bytes:
         vmad_prop_obj("WitchEyes", M1_EYES_BLUE_HP),
         vmad_prop_obj("WitchBrows", M1_BROWS_HP),
         vmad_prop_obj("WitchHair", M1_HAIR1_HP),
+        vmad_prop_obj("WitchNoScar", SKY_NOSCAR_HP),
+        vmad_prop_obj("WitchHeadTex", M1_HEAD_TEX),
         vmad_prop_obj("WitchHairColor", SKY_HAIR_BLONDE),
+        vmad_prop_obj("WitchSkinColor", FID_CLFM_WITCHSKIN),
+        vmad_prop_obj("SavedOrigSkinColor", FID_CLFM_ORIGSKIN),
         vmad_prop_obj("AspectToggleSpell", FID_SPEL_TOGGLE),
         vmad_prop_obj("WitchArmorsList", FID_FLST_ARMORS),
         vmad_prop_obj("WitchSpellsList", FID_FLST_SPELLS),
@@ -741,6 +769,7 @@ def build_esp() -> bytes:
         (b"QUST", qust_body),
         (b"COBJ", bytes(cobj_body)),
         (b"FLST", flst_body),
+        (b"CLFM", clfm_body),
     ]
     groups_bytes = b"".join(grup(lbl, body, gtype=0) for lbl, body in top_groups)
 
@@ -764,7 +793,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000860))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.3-husband | Witch questline gating Mod 1 (Appearance + Nord/Female Aspect toggle), Mod 2 (Outfits), and Mod 3 (Spells & Staff)."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.4-husband | Witch questline gating Mod 1 (exact porcelain skin + face morph reset), Mod 2 (Outfits), and Mod 3 (Spells & Staff)."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes

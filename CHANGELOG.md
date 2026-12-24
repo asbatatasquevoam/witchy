@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.4-husband (Cor de Pele Porcelana Exata, Reset de Morphs e TintMasks da Acalypha)
+- **Corrigida pele amarela/esverdeada e rosto deformado ao transformar de qualquer raça/sexo (ex.: High Elf/Orc) para Witch:**
+  - Adicionados `CLFM 0x06000806 AcaQ_WitchSkinColor` (**`RGB(148, 186, 209)` / `#94BAD1`**, tom porcelana exato do `KNM_AcalyphaFollower.esp`) e `CLFM 0x06000807 AcaQ_SavedOrigSkinColor` (restaura a cor de pele original na forma normal via `PO3_SKSEFunctions.SetSkinColor`).
+  - **`AcaQ_QuestScript.psc`:** zera todos os `18` `FaceMorph`s (`0.0`), define `FacePreset = [0, -1, 0, 0]`, aplica `SetFaceTextureSet(AcaPl_HeadTex)`, `AcaPl_Head_HP (0x03000810)`, `MarksFemaleHumanoid00NoGash (0x000EC1B2)`, `HairColor04HoneyBlond (0x000A042E)` e os `TintMasks` exatos do `Acalypha 4.jslot` (limpando *warpaints*, sujeira e tint de pele élfico/orc).
+  - Executada segunda passada de `SetSkinColor` + `ApplyWitchTintMasks` + `QueueNiNodeUpdate()` após `0.2s` para evitar reversão pelo motor após `SetRace`/`player.sexchange`.
+  - Na volta para **Forma Normal**, restaura integralmente raça, sexo, peso, pele, `TextureSet`, `18` morphs, `4` presets, `HeadPart`s, cor do cabelo, cor de pele RGB e `TintMasks` originais.
+- Adicionado stub `witch_quest/compiler_stubs/PO3_SKSEFunctions.psc` (usa o `powerofthree's Papyrus Extender` já ativo no MO2).
+
 ## v0.5.3-husband (Troca Automática para Nord + Feminino + Weight 0.0 na Forma de Bruxa)
 - **`AcaQ_QuestScript.psc` / `.pex` + `AcalyphaWitchQuest.esp`:**
   - Adicionada propriedade `Race Property WitchRace` vinculada a **`NordRace (0x00013746)`**.
