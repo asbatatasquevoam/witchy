@@ -2,7 +2,8 @@
 
 ## v0.5.8-husband (Unificação dos 4 Mods + Preset `Witch` Padrão + Fix FOMOD)
 - **Preset humano standalone no Mod 1 (`Witch - Human.jslot`, baseado no `Witch Human Fixed`) + variante `03_HumanBody`:**
-  - `Witch - Human.jslot` atualizado com a configuração exata do `Witch Human Fixed` (`AcaPl_Head_HP`, `AcaPl_EyesHuman_HP`, `AcaPl_Hair3_HP`, `SkinTone 0xFFD3CDBD`, `Lips 0x60A95452`, demais tint masks limpos).
+  - `femalehead_human.dds` (4K DXT1, 13 mips): removidas a mancha escura do olho esquerdo e todas as veias/rachaduras escuras ao redor dos olhos, têmporas e bochechas, preservando poros, sardas leves, cílios, lábios e a pinta natural. Conectada a `femalehead_human.nif`, `TXST 0x030008B7` (`AcaPl_HumanHeadTex`), `HDPT 0x030008B0` (`AcaPl_HeadHuman_HP`) e `Witch - Human.jslot`.
+  - `Witch - Human.jslot` atualizado com a configuração exata do `Witch Human Fixed` (`AcaPl_HeadHuman_HP`, `AcaPl_EyesHuman_HP`, `AcaPl_Hair3_HP`, `SkinTone 0xFFD3CDBD`, `Lips 0x60A95452`, demais tint masks limpos).
   - Geradas texturas DXT1 4K/2K limpas (`femalebody_human_1.dds` sem braços pretos e sem marca preta nas costas; `femalehands_human_1.dds` no tom exato dos pulsos) e malhas sem garras (`femalebody_human_0/1.nif` e `femalehands_human_0/1.nif` sem `Block 7`).
   - Adicionados `TXST 0x030008B2`–`0x030008B3`, `ARMA 0x030008B4`–`0x030008B5` e `ARMO 0x030008B6` (`AcaPl_HumanSkin_ARMO`) nos ESPs do Mod 1 + nova opção `03_HumanBody` no FOMOD (**Humano — Corpo 4K sem braços pretos nem unhas longas**).
 - **Preset `Witch` e malhas faciais portados da branch `princess` (`088e727`):**

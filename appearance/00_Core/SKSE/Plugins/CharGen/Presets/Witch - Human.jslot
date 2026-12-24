@@ -1,14 +1,14 @@
 {
    "actor": {
       "hairColor": 0,
-      "headTexture": "AcalyphaAppearance.esp|000803",
+      "headTexture": "AcalyphaAppearance.esp|0008B7",
       "weight": 0.0
    },
    "bodyMorphs": [],
    "faceTextures": [
       {
          "index": 0,
-         "texture": "acalypha_player\\body\\femalehead.dds"
+         "texture": "acalypha_player\\body\\femalehead_human.dds"
       },
       {
          "index": 1,
@@ -34,8 +34,8 @@
          "type": 0
       },
       {
-         "formId": 50333712,
-         "formIdentifier": "AcalyphaAppearance.esp|000810",
+         "formId": 50333872,
+         "formIdentifier": "AcalyphaAppearance.esp|0008B0",
          "type": 1
       },
       {
