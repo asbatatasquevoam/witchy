@@ -795,7 +795,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000860))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.7-husband | Witch questline gating Mod 1 (dynamic form lookup + ReplaceHeadPart beast-mouth fix + porcelain skin), Mod 2, and Mod 3."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.8-husband | Witch questline gating Mod 1 (dynamic form lookup + ReplaceHeadPart beast-mouth fix + PO3_SKINTINT cleanup for RaceSexMenu), Mod 2, and Mod 3."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes

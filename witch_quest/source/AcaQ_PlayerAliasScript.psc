@@ -7,6 +7,7 @@ FormList Property WitchSpellsList Auto
 FormList Property WitchWeaponsList Auto
 
 Event OnInit()
+    RegisterForMenu("RaceSexMenu")
     Actor p = GetActorReference()
     if MainQuest != None && p != None
         MainQuest.EnforceNormalFormLoadCheck(p)
@@ -14,9 +15,19 @@ Event OnInit()
 EndEvent
 
 Event OnPlayerLoadGame()
+    RegisterForMenu("RaceSexMenu")
     Actor p = GetActorReference()
     if MainQuest != None && p != None
         MainQuest.EnforceNormalFormLoadCheck(p)
+    endif
+EndEvent
+
+Event OnMenuOpen(string MenuName)
+    if MenuName == "RaceSexMenu"
+        Actor p = GetActorReference()
+        if p != None
+            PO3_SKSEFunctions.ResetActor3D(p, "PO3_SKINTINT")
+        endif
     endif
 EndEvent
 

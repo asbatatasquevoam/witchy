@@ -434,6 +434,9 @@ Function ApplyNormalForm(Actor akPlayer)
         akPlayer.PlaceAtMe(BurstExplosion, 1, false, false)
     endif
 
+    ; Strip PO3_SKINTINT before race revert so kFaceGenRGBTint is never stuck on Normal Form
+    PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
+
     if OrigRace != None && akPlayer.GetRace() != OrigRace
         akPlayer.SetRace(OrigRace)
         Utility.Wait(0.35)
@@ -507,20 +510,15 @@ Function ApplyNormalForm(Actor akPlayer)
             Game.SetNthTintMaskColor(0, OrigSkinTint0)
         endif
         Game.UpdateHairColor()
-        if OrigSkinRGBInt >= 0 && SavedOrigSkinColor != None
-            SavedOrigSkinColor.SetColor(OrigSkinRGBInt)
-            PO3_SKSEFunctions.SetSkinColor(akPlayer, SavedOrigSkinColor)
-        endif
+        ; Strip PO3_SKINTINT (never re-apply SetSkinColor on Normal Form so RaceSexMenu / showracemenu won't CTD)
+        PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
         akPlayer.QueueNiNodeUpdate()
 
         Utility.Wait(0.35)
         if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
             akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
         endif
-        if OrigSkinRGBInt >= 0 && SavedOrigSkinColor != None
-            SavedOrigSkinColor.SetColor(OrigSkinRGBInt)
-            PO3_SKSEFunctions.SetSkinColor(akPlayer, SavedOrigSkinColor)
-        endif
+        PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
     endif
 
     AcaQ_IsWitchForm.SetValue(0.0)
@@ -554,6 +552,7 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
             kBase.SetSkin(None)
             akPlayer.QueueNiNodeUpdate()
         endif
+        PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
         UnequipAllWitchGear(akPlayer)
     endif
 EndFunction
