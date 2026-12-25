@@ -156,6 +156,25 @@ SKY_WRLD_TAMRIEL    = 0x0000003C  # Tamriel
 SKY_CELL_TAM_PERS   = 0x00000D74  # Tamriel persistent cell
 SKY_CELL_APPR_MARSH = 0x0000933E  # DoomstoneTundraMarsh01 (-14, 19)
 
+# 8 humanoid mortal/vampire race pairs and their mortal default eye HEAD FormIDs
+# (verified against Skyrim.esm and Dawnguard.esm)
+HUMANOID_VAMP_RACE_PAIRS = (
+    # (mortal_fid, vampire_fid, mortal_male_eye, mortal_female_eye)
+    (0x00013746, 0x00088794, 0x000E7AEE, 0x00051548),  # Nord
+    (0x00013741, 0x0008883C, 0x00051632, 0x00051548),  # Breton
+    (0x00013742, 0x0008883D, 0x00051625, 0x00051540),  # DarkElf
+    (0x00013743, 0x00088840, 0x00051627, 0x0005153F),  # HighElf
+    (0x00013744, 0x00088844, 0x00051632, 0x00051548),  # Imperial
+    (0x00013747, 0x000A82B9, 0x0009250A, 0x00040222),  # Orc
+    (0x00013748, 0x00088846, 0x00051632, 0x00051548),  # Redguard
+    (0x00013749, 0x00088884, 0x00051626, 0x00051510),  # WoodElf
+)
+RACE_HEAD_TAGS = {
+    "NAM0", "MNAM", "FNAM", "INDX", "HEAD", "MPAI", "MPAV",
+    "RPRM", "AHCM", "FTSM", "DFTM", "RPRF", "AHCF", "FTSF", "DFTF",
+    "TINI", "TINT", "TINP", "TIND", "TINC", "TINV", "TIRS",
+}
+
 
 # ---------------------------------------------------------------------------
 # Low-level ESP helpers
@@ -325,9 +344,12 @@ def make_acti(fid: int, edid: str, full: str, modl: str, obnd: bytes, vmad: byte
 
 def build_esp() -> bytes:
     print("[1/4] Reading master records from Skyrim.esm and Mods 1-3...")
+    mortal_race_fids = {m for m, _, _, _ in HUMANOID_VAMP_RACE_PAIRS}
+    vamp_race_fids = {v for _, v, _, _ in HUMANOID_VAMP_RACE_PAIRS}
+
     sky_recs = load_records(
         SKYRIM_ESM,
-        {"MGEF", "SPEL", "BOOK", "CELL", "WRLD", "HDPT"},
+        {"MGEF", "SPEL", "BOOK", "CELL", "WRLD", "HDPT", "RACE"},
         {
             SKY_MGEF_TEMPLATE, SKY_MGEF_RECOV_TMPL,
             SKY_MGEF_DMGR_TMPL, SKY_SPEL_AB_TMPL, SKY_SPEL_LP_TMPL,
@@ -335,29 +357,29 @@ def build_esp() -> bytes:
             SKY_CELL_ANISE, SKY_CELL_GLENMORIL, SKY_WRLD_TAMRIEL,
             SKY_CELL_TAM_PERS, SKY_CELL_APPR_MARSH,
             0x0007291E, 0x000E7AEB,  # FemaleEyesHumanVampire, MaleEyesHumanVampire
-        },
+        } | mortal_race_fids,
     )
-    for req in (
+    for req in {
         SKY_MGEF_TEMPLATE, SKY_MGEF_RECOV_TMPL,
         SKY_MGEF_DMGR_TMPL, SKY_SPEL_AB_TMPL, SKY_SPEL_LP_TMPL,
         SKY_BOOK_TMPL, SKY_NOTE_TMPL,
         SKY_CELL_ANISE, SKY_CELL_GLENMORIL, SKY_WRLD_TAMRIEL,
         SKY_CELL_TAM_PERS, SKY_CELL_APPR_MARSH,
         0x0007291E, 0x000E7AEB,
-    ):
+    } | mortal_race_fids:
         assert req in sky_recs, f"Missing Skyrim.esm record 0x{req:08X}"
 
     dg_recs = load_records(
         DAWNGUARD_ESM,
-        {"TXST", "HDPT"},
+        {"TXST", "HDPT", "RACE"},
         {
             0x02006F9C, 0x02006F83,  # SkinHeadFemaleVampire, SkinHeadMaleDarkElfVampire
             0x02006F90, 0x02006F88,  # FemaleEyesHumanVampire01, MaleEyesHumanVampire01
             0x0200D6D3, 0x0200D6D4,  # FemaleEyesHumanVampireNord, FemaleEyesHumanVampire01Nord
             0x0200D6D5, 0x0200D6D6,  # MaleEyesHumanVampireNord, MaleEyesHumanVampire01Nord
-        },
+        } | vamp_race_fids,
     )
-    for req in (0x02006F9C, 0x02006F83, 0x02006F90, 0x02006F88, 0x0200D6D3, 0x0200D6D4, 0x0200D6D5, 0x0200D6D6):
+    for req in {0x02006F9C, 0x02006F83, 0x02006F90, 0x02006F88, 0x0200D6D3, 0x0200D6D4, 0x0200D6D5, 0x0200D6D6} | vamp_race_fids:
         assert req in dg_recs, f"Missing Dawnguard.esm record 0x{req:08X}"
 
     m1_hdpts = load_records(MOD1_ESP, {"HDPT"}, set(M1_HIDE_HDPTS)) if M1_HIDE_HDPTS else {}
@@ -547,43 +569,71 @@ def build_esp() -> bytes:
         + sub("RNAM", struct.pack("<I", SKY_FLST_HUMANOID)),
     )
 
-    # Override ALL 8 vanilla/Dawnguard vampire eye HDPTs: replace BOTH MODL (removes yellow glowing Eyes*Vampire.nif!) and TNAM (Eye 128 Quirk_Eyes_Red)
-    def override_eye_hdpt(src_rec, fid: int, new_tnam: int, new_modl: str) -> bytes:
-        _, flg, subs = src_rec
-        out = bytearray()
-        replaced_tnam = False
-        replaced_modl = False
-        for t, v in subs:
-            if t == "MODL":
-                v = cstr(new_modl)
-                replaced_modl = True
-            elif t == "MODT":
-                v = eye_modt
-            elif t == "TNAM":
-                v = struct.pack("<I", new_tnam)
-                replaced_tnam = True
-            elif t == "RNAM" and not replaced_tnam:
-                out += sub("TNAM", struct.pack("<I", new_tnam))
-                replaced_tnam = True
-            out += sub(t, v)
-        assert replaced_modl, f"HDPT 0x{fid:08X} missing MODL"
-        if not replaced_tnam:
-            out += sub("TNAM", struct.pack("<I", new_tnam))
-        return rec("HDPT", fid, bytes(out), flags=flg)
+    # RACE overrides for all 8 humanoid *RaceVampire records:
+    # Clear bit 0x04000000 (Overlay Head Part List) so FemaleHead*Vampire is never rendered on top of custom heads,
+    # and copy mortal Head Data span swapping ONLY the default Male/Female eye HEAD to our Eye 128 overrides.
+    def find_race_head_span(subs: list[tuple[str, bytes]]) -> tuple[int, int]:
+        start = None
+        for i in range(len(subs) - 1):
+            if subs[i][0] == "NAM0" and subs[i + 1][0] in ("MNAM", "FNAM"):
+                start = i
+                break
+        assert start is not None, "RACE missing Head Data NAM0/MNAM/FNAM block"
+        end = start
+        while end < len(subs) and subs[end][0] in RACE_HEAD_TAGS:
+            end += 1
+        return start, end
 
-    eyes_f_nif = "Actors\\Character\\Character Assets\\EyesFemale.nif"
-    eyes_m_nif = "Actors\\Character\\Character Assets\\EyesMale.nif"
-    for eyefid, src, modl in (
-        (0x02006F90, dg_recs[0x02006F90], eyes_f_nif),
-        (0x0200D6D3, dg_recs[0x0200D6D3], eyes_f_nif),
-        (0x0200D6D4, dg_recs[0x0200D6D4], eyes_f_nif),
-        (0x0007291E, sky_recs[0x0007291E], eyes_f_nif),
-        (0x02006F88, dg_recs[0x02006F88], eyes_m_nif),
-        (0x0200D6D5, dg_recs[0x0200D6D5], eyes_m_nif),
-        (0x0200D6D6, dg_recs[0x0200D6D6], eyes_m_nif),
-        (0x000E7AEB, sky_recs[0x000E7AEB], eyes_m_nif),
-    ):
-        hdpt_body += override_eye_hdpt(src, eyefid, FID_TXST_VAMPEYE, modl)
+    race_body = bytearray()
+    for mfid, vfid, m_eye, f_eye in HUMANOID_VAMP_RACE_PAIRS:
+        _, _, msubs = sky_recs[mfid]
+        _, vflg, vsubs = dg_recs[vfid]
+
+        ms, me = find_race_head_span(msubs)
+        vs, ve = find_race_head_span(vsubs)
+        assert vsubs[ve:] and vsubs[ve][0] == "NAM8", f"RACE 0x{vfid:08X} missing trailing NAM8"
+
+        # Copy mortal head span and swap ONLY default Male/Female eye HEAD to overridden Eye 128 HDPTs
+        mode = ""
+        m_replaced = 0
+        f_replaced = 0
+        patched_head: list[tuple[str, bytes]] = []
+        for t, v in msubs[ms:me]:
+            if t == "MNAM":
+                mode = "M"
+            elif t == "FNAM":
+                mode = "F"
+            elif t == "HEAD":
+                hfid = struct.unpack("<I", v)[0]
+                if mode == "M" and hfid == m_eye:
+                    v = struct.pack("<I", 0x02006F88)  # MaleEyesHumanVampire01 (Eye 128)
+                    m_replaced += 1
+                elif mode == "F" and hfid == f_eye:
+                    v = struct.pack("<I", 0x02006F90)  # FemaleEyesHumanVampire01 (Eye 128)
+                    f_replaced += 1
+            patched_head.append((t, v))
+        assert m_replaced == 1, f"RACE 0x{vfid:08X}: expected 1 male eye swap, got {m_replaced}"
+        assert f_replaced == 1, f"RACE 0x{vfid:08X}: expected 1 female eye swap, got {f_replaced}"
+
+        # Clear ONLY bit 0x04000000 (Overlay Head Part List) in DATA@0x20
+        patched_pre: list[tuple[str, bytes]] = []
+        data_patched = False
+        for t, v in vsubs[:vs]:
+            if t == "DATA":
+                assert len(v) == 164, f"RACE 0x{vfid:08X} unexpected DATA len {len(v)}"
+                d = bytearray(v)
+                flags1 = struct.unpack_from("<I", d, 0x20)[0]
+                flags1 &= ~0x04000000
+                struct.pack_into("<I", d, 0x20, flags1)
+                assert (flags1 & 0x04000000) == 0
+                assert (flags1 & 0x00000001) == 0
+                v = bytes(d)
+                data_patched = True
+            patched_pre.append((t, v))
+        assert data_patched, f"RACE 0x{vfid:08X} missing DATA"
+
+        race_pay = b"".join(sub(t, v) for t, v in (patched_pre + patched_head + vsubs[ve:]))
+        race_body += rec("RACE", vfid, race_pay, flags=vflg)
 
     # NPC_ 0x00000007 override removed so Mod 4 never locks/overrides the Player body skin from Mod 1
 
@@ -1129,6 +1179,7 @@ def build_esp() -> bytes:
         (b"ACTI", acti_body),
         (b"BOOK", book_body),
         (b"HDPT", bytes(hdpt_body)),
+        (b"RACE", bytes(race_body)),
         (b"CELL", cell_groups),
         (b"WRLD", wrld_body),
         (b"QUST", qust_body),
@@ -1159,7 +1210,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000900))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.4-husband | Eliminates double head mesh rendering (strict 1-slot-per-type HeadPart deduplication), fixes MPAV=0xFF, yellow eye glow, OnUpdate(1.5) polling, zero-CTD native SkinTone."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.5-husband | Clears Overlay Head Part List (0x04000000) and aligns Head Data across all 8 humanoid *RaceVampire races (eliminates double-head clipping), preserves Hair ExtraParts, deduplicates eye HDPT overrides."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes

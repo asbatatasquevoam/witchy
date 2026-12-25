@@ -633,6 +633,14 @@ Function SetSingleHeadPartByType(Actor akPlayer, ActorBase akBase, int aiType, H
     if akPlayer == None || akBase == None
         return
     endif
+    ; Hair meshes (e.g. AcaPl_Hair3_HP) own ExtraParts that also report GetType() == 3;
+    ; never wipe duplicate type-3 slots with WitchNoScar.
+    if aiType == 3
+        if akPart != None
+            akPlayer.ChangeHeadPart(akPart)
+        endif
+        return
+    endif
     if WitchNoScar == None
         WitchNoScar = Game.GetFormFromFile(0x000EC1B2, "Skyrim.esm") as HeadPart
     endif
