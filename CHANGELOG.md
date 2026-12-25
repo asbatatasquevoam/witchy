@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.4-husband (Fix Definitivo de Cabeça Dupla — Deduplicação Estrita de `HeadParts[]` por Tipo)
+- **Causa comprovada no close-up:** o corte diagonal simétrico nas bochechas, fenda vertical no rosto, queixo duplicado e pálpebra cobrindo os olhos vermelhos eram **duas malhas `Type_Face (1)` renderizadas ao mesmo tempo** (`FemaleHeadNordVampire` + `AcaPl_HeadHuman_HP`).
+  - `RestoreMortalHeadAndMorphs()` gravava `akBase.SetNthHeadPart(OrigHeadParts[hi], hi)` pelo índice bruto `hi` após `SetRace(NordRaceVampire)` reorganizar o array `HeadParts[]` (de 5/6 slots em `NordRace` para 3 slots em `NordRaceVampire`), criando entradas duplicadas de `Type_Face (1)`.
+- **Correção (`AcaQ_QuestScript`):**
+  - Removido completamente o loop cego por índice `SetNthHeadPart(OrigHeadParts[hi], hi)`.
+  - Adicionado **`SetSingleHeadPartByType(akPlayer, akBase, aiType, akPart)`**: garante estritamente **1 único slot por tipo**, substituindo duplicatas pelo slot vazio `WitchNoScar` (`0x000EC1B2`).
+  - Adicionado **`ScrubDuplicateFaceAndEyeSlots(akPlayer, akBase, akKeepFace, akKeepEyes)`**: varredura final antes do `QueueNiNodeUpdate()` garantindo no máximo 1 rosto e 1 olho, e limpando qualquer `HDPT` vampiro do Dawnguard sobrando em `HeadParts[]`.
+  - Aplicado em `RestoreMortalHeadAndMorphs`, `ApplyVampireNormalAppearance`, `ApplyWitchForm` e `ApplyNormalForm` (com fallbacks `OrigMouth -> WitchMouth` e `OrigBrows -> WitchBrows` para saves carregados já como vampiro).
+
 ## v0.6.3-husband (Fix Distorção de Pálpebras/Queixo/Bochecha no `NordRaceVampire` + Sobreposição de Boca)
 - **Causa (bit a bit em `Skyrim.esm` vs `Dawnguard.esm`):**
   - Em `NordRace (0x00013746)`, os `MPAV[0/2/3]` femininos têm **bit 0 = `0`** (`0x3E`, `0x3E`, `0x7E`), então `FacePreset = 0` nos presets `Witch.jslot` / `Witch - Human.jslot` (`[0, -1, 0, 0]`) significa **desligado**.

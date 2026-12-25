@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fomod>
-  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.3-husband</Name>
+  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.4-husband</Name>
   <Author>asbatatasquevoam</Author>
-  <Version>0.6.3-husband</Version>
+  <Version>0.6.4-husband</Version>
   <Website>https://github.com/asbatatasquevoam/witchy/tree/husband</Website>
   <Description>Mod 4 (Requires Mods 1, 2 &amp; 3): Fixes yellow glowing vampire eyes (overrides MODL+TNAM on all 8 vanilla/Dawnguard vampire eye HDPTs to EyesFemale/Male.nif + Eye 128 Quirk_Eyes_Red), replaces non-firing ReferenceAlias OnRaceSwitchComplete with OnUpdate(1.5) race polling + mortal appearance auto-sync, swaps overlay HeadParts (Mouth/Face/Eyes), permanently fixes RaceSexMenu CTD via native SkinTone (zero PO3_SKINTINT), clean Dawnguard vampire face TXSTs, Werewolf/VL safe, Hunger + Devour Soul Gem.</Description>
 </fomod>

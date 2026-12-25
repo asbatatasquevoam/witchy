@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.3-husband</moduleName>
+  <moduleName>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.4-husband</moduleName>
   <requiredInstallFiles>
     <file source="AcalyphaWitchQuest.esp" destination="AcalyphaWitchQuest.esp" priority="0" />
     <folder source="scripts" destination="scripts" priority="0" />
   </requiredInstallFiles>
   <installSteps order="Explicit">
-    <installStep name="Acalypha - 4. The Incomplete Ritual (v0.6.3-husband)">
+    <installStep name="Acalypha - 4. The Incomplete Ritual (v0.6.4-husband)">
       <optionalFileGroups order="Explicit">
         <group name="Conteúdo do Mod 4 (Requer Mods 1, 2 e 3)" type="SelectExactlyOne">
           <plugins order="Explicit">
-            <plugin name="The Incomplete Ritual - Witch Quest (v0.6.3-husband)">
+            <plugin name="The Incomplete Ritual - Witch Quest (v0.6.4-husband)">
               <description>Corrige olhos amarelos brilhantes de vampiro (MODL+TNAM nos 8 HDPTs de olho vampiro para EyesFemale/Male.nif + Eye 128 Quirk_Eyes_Red), substitui OnRaceSwitchComplete inexistente por polling real OnUpdate(1.5) + auto-sync da aparência mortal, corrige overlay HeadParts (boca/rosto/olhos), fix definitivo de CTD no showracemenu, rosto de vampiro limpo, Fome + Devour Soul Gem.</description>
               <files>
                 <file source="AcalyphaWitchQuest.esp" destination="AcalyphaWitchQuest.esp" priority="1" />
