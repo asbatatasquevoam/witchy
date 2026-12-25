@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.0-husband</moduleName>
+  <moduleName>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.1-husband</moduleName>
   <requiredInstallFiles>
     <file source="AcalyphaWitchQuest.esp" destination="AcalyphaWitchQuest.esp" priority="0" />
     <folder source="scripts" destination="scripts" priority="0" />
   </requiredInstallFiles>
   <installSteps order="Explicit">
-    <installStep name="Acalypha - 4. The Incomplete Ritual (v0.6.0-husband)">
+    <installStep name="Acalypha - 4. The Incomplete Ritual (v0.6.1-husband)">
       <optionalFileGroups order="Explicit">
         <group name="Conteúdo do Mod 4 (Requer Mods 1, 2 e 3)" type="SelectExactlyOne">
           <plugins order="Explicit">
-            <plugin name="The Incomplete Ritual - Witch Quest (v0.6.0-husband)">
-              <description>Questline ambiental de transformação em Witch (0 NPCs customizados, inglês). Coexistência total com Vampirismo/Sacrosanct (mantém rosto/corpo, pele pálida + Olho 128 Quirk_Eyes_Red; Forma de Bruxa sobrepõe visual de vampiro). Sistema de Fome com efeitos ativos, poder Devour Soul Gem (Petty a Grand/Black cheias), alimentação por sangue do Sacrosanct, comida mortal não sacia vampiro e ponte automática para CC Survival Mode. Presets humanos liberados pré-quest.</description>
+            <plugin name="The Incomplete Ritual - Witch Quest (v0.6.1-husband)">
+              <description>Questline ambiental de transformação em Witch (0 NPCs customizados, inglês). Corrige definitivamente CTD no showracemenu (tinting nativo sem PO3_SKINTINT), corrige rosto deformado de vampiro (overrides de TXST do Dawnguard) e olhos Eye 128 (Quirk_Eyes_Red), mantém cabelo/rosto em Vampiro e Vampiro+Bruxa, corpo humano limpo automático no preset humano, Sistema de Fome + Devour Soul Gem.</description>
               <files>
                 <file source="AcalyphaWitchQuest.esp" destination="AcalyphaWitchQuest.esp" priority="1" />
               </files>

@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.6.1-husband (Fix Definitivo RaceMenu CTD + Rosto/Cabelo de Vampiro e Vampiro+Bruxa + Corpo Humano Limpo Padrão)
+- **Bug 1 — Braços/mãos pretas e cicatriz nas costas no preset humano:**
+  - **Causa:** o FOMOD do Mod 1 tinha `01_PlayerBody` (corpo de bruxa com braços pretos e cicatriz) como opção padrão `Recommended`, e o Mod 4 não alternava para `AcaPl_HumanSkin_ARMO` (`0x030008B6`) ao usar `AcaPl_HeadHuman_HP` (`0x030008B0`).
+  - **Correção:** `03_HumanBody` agora é a **1ª opção `Recommended`** no FOMOD do Mod 1 (e sincronizado imediatamente no MO2 ativo); adicionado `EnsureHumanSkinIfHumanPreset()` no Mod 4 para trocar `WitchSkin` → `AcaPl_HumanSkin_ARMO` automaticamente em Forma Normal quando `AcaPl_HeadHuman_HP` estiver equipado.
+- **Bug 2 — Rosto deformado (lábio leporino, bochechas afundadas, nariz de morcego) e perda de cabelo em Vampiro / Vampiro+Bruxa:**
+  - **Causa:** `TXST 0x02006F9C` (`SkinHeadFemaleVampire`) e `0x02006F83` (`SkinHeadMaleDarkElfVampire`) do `Dawnguard.esm` aplicam texturas/normal maps deformados nos 16 `HDPT`s `*Head*Vampire`, e o script só chamava `ChangeHeadPart()` sem `ReplaceHeadPart()` nesses `HDPT`s (além de não reaplicar cabelo após `QueueNiNodeUpdate()`).
+  - **Correção:** overrides em `AcalyphaWitchQuest.esp` limpando `TXST 0x02006F9C` / `0x02006F83` (para `FemaleHead.dds`/`_msn.dds` e `MaleHead.dds`/`_msn.dds`) e apontando os 4 `HDPT`s de olho vampiro vanilla/Dawnguard (`0x02006F90`, `0x02006F88`, `0x0007291E`, `0x000E7AEB`) diretamente para **Eye 128 (`0x06000860`)**. Adicionado `ReplaceAllVampireAndVanillaHeads()` (16 rostos vampiros + Nord M/F) e `IsDawnguardVampireHead()` com dupla passada de rosto/cabelo/boca/olhos antes e depois de `QueueNiNodeUpdate()`.
+- **Bug 3 — CTD ao abrir `RaceSexMenu` (`showracemenu`) durante a quest da Witch:**
+  - **Causa (`crash-2026-12-24-13-17-40.log`):** `PO3_SKSEFunctions.SetSkinColor()` substitui o material facial por `BSLightingShaderMaterialFacegenTint` (`kFaceGenRGBTint`), onde `RaceSexMenu::ProcessMessage(kShow)` lê os floats RGB como `NiSourceTexture*` **antes** do `OnMenuOpen` do Papyrus rodar.
+  - **Correção definitiva:** **removidas 100% das chamadas a `PO3_SKSEFunctions.SetSkinColor()`** em `AcaQ_QuestScript`. Agora usa tinting nativo seguro (`ApplyNativeSkinTone` via `Game.SetTintMaskColor(argb, 6, 0)` + `PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")` em todo load/troca de forma para expurgar `PO3_SKINTINT` de saves antigos, e `Game.UpdateTintMaskColors()` apenas após o rebuild).
+
 ## v0.6.0-husband (Lobisomem/Vampire Lord Visíveis + Coexistência Vampirismo/Sacrosanct + Fome & Devour Soul Gem)
 - **Mod 1 (`appearance/`): Correção de Lobisomem e Vampire Lord invisíveis (`AcalyphaAppearance.esp` nas 3 variantes `01_PlayerBody`, `02_CoopMode`, `03_HumanBody`):**
   - Adicionados os `ARMA`s `NakedTorsoWerewolfBeast` (`0x000CDD87`, `Skyrim.esm`) e `DLC1NakedVampireLord` (`0x020023F4`, `Dawnguard.esm`) em `AcaPl_NakedSkin_ARMO` (`0x03000823`) e `AcaPl_HumanSkin_ARMO` (`0x030008B6`), pois o `NPC_ 0x07 WNAM` sobrescreve o `RACE.WNAM` durante transformações.

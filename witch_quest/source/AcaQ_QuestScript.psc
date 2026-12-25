@@ -309,25 +309,134 @@ Race Function GetMortalRaceFor(Race akRace)
     return akRace
 EndFunction
 
-Function ComputeAndApplyVampirePaleSkin(Actor akPlayer)
-    if akPlayer == None || VampirePaleColor == None
+int Function ComputeVampirePaleARGB()
+    int baseTint = -2896451 ; 0xFFD3CDBD (Witch - Human.jslot default)
+    if bSavedSkinTint0 && OrigSkinTint0 != 0
+        baseTint = OrigSkinTint0
+    endif
+    int origR = ColorComponent.GetRed(baseTint)
+    int origG = ColorComponent.GetGreen(baseTint)
+    int origB = ColorComponent.GetBlue(baseTint)
+    ; Blend 40% toward cool alabaster (236, 240, 246)
+    int r = (origR * 60 + 236 * 40) / 100
+    int g = (origG * 60 + 240 * 40) / 100
+    int b = (origB * 60 + 246 * 40) / 100
+    return -16777216 + (r * 65536) + (g * 256) + b
+EndFunction
+
+Function ApplyNativeSkinTone(Actor akPlayer, int aiARGB)
+    if akPlayer == None
         return
     endif
-    int r = 218
-    int g = 222
-    int b = 228
-    if OrigSkinRGBInt >= 0
-        int origR = (OrigSkinRGBInt / 65536) % 256
-        int origG = (OrigSkinRGBInt / 256) % 256
-        int origB = OrigSkinRGBInt % 256
-        ; Blend 35% toward cool alabaster (235, 238, 244) so character keeps own tone but reads visibly paler
-        r = (origR * 65 + 235 * 35) / 100
-        g = (origG * 65 + 238 * 35) / 100
-        b = (origB * 65 + 244 * 35) / 100
+    ; Purge any PO3_SKINTINT (BSLightingShaderMaterialFacegenTint) so RaceSexMenu never CTDs
+    PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
+    Game.SetTintMaskColor(aiARGB, 6, 0)
+    if Game.GetNumTintMasks() > 0 && Game.GetNthTintMaskType(0) == 6
+        Game.SetNthTintMaskColor(0, aiARGB)
     endif
-    int packed = (r * 65536) + (g * 256) + b
-    VampirePaleColor.SetColor(packed)
-    PO3_SKSEFunctions.SetSkinColor(akPlayer, VampirePaleColor)
+EndFunction
+
+bool Function IsDawnguardVampireHead(HeadPart akHead)
+    if akHead == None
+        return false
+    endif
+    if akHead == (Game.GetFormFromFile(0x00006F97, "Dawnguard.esm") as HeadPart) ; FemaleHeadNordVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F8A, "Dawnguard.esm") as HeadPart) ; MaleHeadNordVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F93, "Dawnguard.esm") as HeadPart) ; FemaleHeadBretonVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F8D, "Dawnguard.esm") as HeadPart) ; MaleHeadBretonVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F92, "Dawnguard.esm") as HeadPart) ; FemaleHeadDarkElfVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F84, "Dawnguard.esm") as HeadPart) ; MaleHeadDarkElfVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F95, "Dawnguard.esm") as HeadPart) ; FemaleHeadHighElfVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F8C, "Dawnguard.esm") as HeadPart) ; MaleHeadHighElfVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F96, "Dawnguard.esm") as HeadPart) ; FemaleHeadImperialVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F8B, "Dawnguard.esm") as HeadPart) ; MaleHeadImperialVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F9B, "Dawnguard.esm") as HeadPart) ; FemaleHeadOrcVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F9A, "Dawnguard.esm") as HeadPart) ; MaleHeadOrcVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F98, "Dawnguard.esm") as HeadPart) ; FemaleHeadRedguardVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F8E, "Dawnguard.esm") as HeadPart) ; MaleHeadRedguardVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F99, "Dawnguard.esm") as HeadPart) ; FemaleHeadWoodElfVampire
+        return true
+    elseif akHead == (Game.GetFormFromFile(0x00006F8F, "Dawnguard.esm") as HeadPart) ; MaleHeadWoodElfVampire
+        return true
+    endif
+    return false
+EndFunction
+
+Function ReplaceOneHead(Actor akPlayer, int aiFormID, string asFile, HeadPart akNewFace)
+    HeadPart oldHp = Game.GetFormFromFile(aiFormID, asFile) as HeadPart
+    if oldHp != None && oldHp != akNewFace
+        akPlayer.ReplaceHeadPart(oldHp, akNewFace)
+    endif
+EndFunction
+
+Function ReplaceAllVampireAndVanillaHeads(Actor akPlayer, HeadPart akNewFace)
+    if akPlayer == None || akNewFace == None
+        return
+    endif
+    ; All 16 Dawnguard *Head*Vampire HDPTs
+    ReplaceOneHead(akPlayer, 0x00006F84, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F8A, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F8B, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F8C, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F8D, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F8E, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F8F, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F92, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F93, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F95, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F96, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F97, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F98, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F99, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F9A, "Dawnguard.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00006F9B, "Dawnguard.esm", akNewFace)
+    ; Vanilla Nord faces
+    ReplaceOneHead(akPlayer, 0x00051623, "Skyrim.esm", akNewFace)
+    ReplaceOneHead(akPlayer, 0x00051624, "Skyrim.esm", akNewFace)
+EndFunction
+
+Function EnsureHumanSkinIfHumanPreset(Actor akPlayer)
+    if akPlayer == None || AcaQ_IsWitchForm.GetValue() >= 1.0 || IsBeastOrNonNPCRace(akPlayer)
+        return
+    endif
+    ActorBase kBase = akPlayer.GetActorBase()
+    if kBase == None
+        return
+    endif
+    HeadPart humanHead = Game.GetFormFromFile(0x0008B0, "AcalyphaAppearance.esp") as HeadPart ; AcaPl_HeadHuman_HP
+    if humanHead == None
+        return
+    endif
+    bool isHumanFace = false
+    int hpCount = kBase.GetNumHeadParts()
+    int i = 0
+    while i < hpCount
+        if kBase.GetNthHeadPart(i) == humanHead
+            isHumanFace = true
+        endif
+        i += 1
+    endwhile
+    if isHumanFace && WitchSkin != None && kBase.GetSkin() == WitchSkin
+        Armor humanSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
+        if humanSkin != None
+            kBase.SetSkin(humanSkin)
+            OrigSkin = humanSkin
+        endif
+    endif
 EndFunction
 
 Function ReplaceVanillaVampireEyes(Actor akPlayer, HeadPart akNewEyes)
@@ -457,9 +566,14 @@ Function SaveOriginalAppearance(Actor akPlayer, bool abForceRefresh = false)
                 OrigSkinRGBInt = (rgb[0] * 65536) + (rgb[1] * 256) + rgb[2]
             endif
         endif
-        if (!bSavedSkinTint0 || (abForceRefresh && !isVamp)) && Game.GetNumTintMasks() > 0
-            OrigSkinTint0 = Game.GetNthTintMaskColor(0)
-            bSavedSkinTint0 = true
+        if (!bSavedSkinTint0 || (abForceRefresh && !isVamp))
+            if Game.GetNumTintsByType(6) > 0
+                OrigSkinTint0 = Game.GetTintMaskColor(6, 0)
+                bSavedSkinTint0 = true
+            elseif Game.GetNumTintMasks() > 0
+                OrigSkinTint0 = Game.GetNthTintMaskColor(0)
+                bSavedSkinTint0 = true
+            endif
         endif
         bSavedFaceDetails = true
     endif
@@ -490,13 +604,17 @@ Function SaveOriginalAppearance(Actor akPlayer, bool abForceRefresh = false)
             if hpType == 0
                 OrigMouth = hp
             elseif hpType == 1
-                OrigFace = hp
+                if !IsDawnguardVampireHead(hp)
+                    OrigFace = hp
+                endif
             elseif hpType == 2
                 if !IsVampireEyeHeadPart(hp)
                     OrigEyes = hp
                 endif
             elseif hpType == 3
-                OrigHair = hp
+                if hp != None
+                    OrigHair = hp
+                endif
             elseif hpType == 5
                 OrigScar = hp
             elseif hpType == 6
@@ -583,7 +701,29 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
 
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase != None
+        EnsureHumanSkinIfHumanPreset(akPlayer)
+
+        HeadPart humanHead = Game.GetFormFromFile(0x0008B0, "AcalyphaAppearance.esp") as HeadPart
+        HeadPart targetFace = OrigFace
+        if targetFace == None && humanHead != None
+            targetFace = humanHead
+        endif
+        if targetFace == humanHead && OrigHeadTex == None
+            OrigHeadTex = Game.GetFormFromFile(0x0008B7, "AcalyphaAppearance.esp") as TextureSet ; AcaPl_HumanHeadTex
+        endif
+        HeadPart targetHair = OrigHair
+        if targetHair == None && targetFace == humanHead
+            targetHair = WitchHair
+        endif
+
         RestoreMortalHeadAndMorphs(akPlayer, kBase)
+        if targetFace != None
+            akPlayer.ChangeHeadPart(targetFace)
+            ReplaceAllVampireAndVanillaHeads(akPlayer, targetFace)
+        endif
+        if targetHair != None
+            akPlayer.ChangeHeadPart(targetHair)
+        endif
 
         HeadPart vampEyes = VampireEyesRedF
         if kBase.GetSex() == 0 && VampireEyesRedM != None
@@ -606,15 +746,22 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
             ReplaceVanillaVampireEyes(akPlayer, vampEyes)
         endif
 
+        int paleARGB = ComputeVampirePaleARGB()
+        ApplyNativeSkinTone(akPlayer, paleARGB)
         Game.UpdateHairColor()
-        ComputeAndApplyVampirePaleSkin(akPlayer)
         akPlayer.QueueNiNodeUpdate()
 
         Utility.Wait(0.35)
+        if targetFace != None
+            ReplaceAllVampireAndVanillaHeads(akPlayer, targetFace)
+        endif
+        if targetHair != None
+            akPlayer.ChangeHeadPart(targetHair)
+        endif
         if vampEyes != None
             ReplaceVanillaVampireEyes(akPlayer, vampEyes)
         endif
-        ComputeAndApplyVampirePaleSkin(akPlayer)
+        Game.UpdateTintMaskColors()
     endif
 
     bWasVampire = true
@@ -708,6 +855,7 @@ Function HandleRaceMenuClosed(Actor akPlayer)
         ApplyWitchForm(akPlayer, false)
     else
         ; Re-snapshot any player edits made inside RaceMenu
+        EnsureHumanSkinIfHumanPreset(akPlayer)
         SaveOriginalAppearance(akPlayer, true)
         if IsPlayerVampire(akPlayer)
             ApplyVampireNormalAppearance(akPlayer)
@@ -870,6 +1018,7 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
 
         if WitchFace != None
             akPlayer.ChangeHeadPart(WitchFace)
+            ReplaceAllVampireAndVanillaHeads(akPlayer, WitchFace)
         endif
         if WitchEyes != None
             akPlayer.ChangeHeadPart(WitchEyes)
@@ -897,24 +1046,31 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         if WitchHairColor != None
             kBase.SetHairColor(WitchHairColor)
         endif
-        ; Update tint slot 0 in RAM only (NEVER call Game.UpdateTintMaskColors)
-        if Game.GetNumTintMasks() > 0
-            Game.SetNthTintMaskColor(0, -7030063) ; 0xFF94BAD1 exact Acalypha porcelain SkinTone
-        endif
+        ; Native SkinTone tinting (NEVER call PO3_SKSEFunctions.SetSkinColor — causes RaceSexMenu CTD)
+        ApplyNativeSkinTone(akPlayer, -7030063) ; 0xFF94BAD1 exact Acalypha porcelain SkinTone
         Game.UpdateHairColor()
-        if WitchSkinColor != None
-            PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)
-        endif
         akPlayer.QueueNiNodeUpdate()
 
         Utility.Wait(0.35)
+        if WitchHeadTex != None
+            kBase.SetFaceTextureSet(WitchHeadTex)
+        endif
+        if WitchFace != None
+            akPlayer.ChangeHeadPart(WitchFace)
+            ReplaceAllVampireAndVanillaHeads(akPlayer, WitchFace)
+        endif
+        if WitchHair != None
+            akPlayer.ChangeHeadPart(WitchHair)
+        endif
+        if WitchBrows != None
+            akPlayer.ChangeHeadPart(WitchBrows)
+        endif
         ReplaceBeastAndDefaultMouths(akPlayer, WitchMouth)
         if WitchEyes != None
+            akPlayer.ChangeHeadPart(WitchEyes)
             ReplaceVanillaVampireEyes(akPlayer, WitchEyes)
         endif
-        if WitchSkinColor != None
-            PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)
-        endif
+        Game.UpdateTintMaskColors()
     endif
 
     bWasVampire = bIsVamp
@@ -967,6 +1123,13 @@ Function ApplyNormalForm(Actor akPlayer)
         endif
 
         RestoreMortalHeadAndMorphs(akPlayer, kBase)
+        if OrigFace != None
+            akPlayer.ChangeHeadPart(OrigFace)
+            ReplaceAllVampireAndVanillaHeads(akPlayer, OrigFace)
+        endif
+        if OrigHair != None
+            akPlayer.ChangeHeadPart(OrigHair)
+        endif
 
         if bIsVamp
             HeadPart vampEyes = VampireEyesRedF
@@ -989,18 +1152,24 @@ Function ApplyNormalForm(Actor akPlayer)
                 akPlayer.ChangeHeadPart(vampEyes)
                 ReplaceVanillaVampireEyes(akPlayer, vampEyes)
             endif
+            ApplyNativeSkinTone(akPlayer, ComputeVampirePaleARGB())
             Game.UpdateHairColor()
-            ComputeAndApplyVampirePaleSkin(akPlayer)
             akPlayer.QueueNiNodeUpdate()
 
             Utility.Wait(0.35)
+            if OrigFace != None
+                ReplaceAllVampireAndVanillaHeads(akPlayer, OrigFace)
+            endif
+            if OrigHair != None
+                akPlayer.ChangeHeadPart(OrigHair)
+            endif
             if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
                 akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
             endif
             if vampEyes != None
                 ReplaceVanillaVampireEyes(akPlayer, vampEyes)
             endif
-            ComputeAndApplyVampirePaleSkin(akPlayer)
+            Game.UpdateTintMaskColors()
         else
             if OrigEyes != None
                 int hpCount = kBase.GetNumHeadParts()
@@ -1017,21 +1186,30 @@ Function ApplyNormalForm(Actor akPlayer)
                 endwhile
                 akPlayer.ChangeHeadPart(OrigEyes)
             endif
-            ; Restore tint slot 0 in RAM only (NEVER call Game.UpdateTintMaskColors)
-            if bSavedSkinTint0 && Game.GetNumTintMasks() > 0
-                Game.SetNthTintMaskColor(0, OrigSkinTint0)
+            if bSavedSkinTint0
+                ApplyNativeSkinTone(akPlayer, OrigSkinTint0)
+            else
+                PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
             endif
             Game.UpdateHairColor()
-            PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
             akPlayer.QueueNiNodeUpdate()
 
             Utility.Wait(0.35)
+            if OrigFace != None
+                ReplaceAllVampireAndVanillaHeads(akPlayer, OrigFace)
+            endif
+            if OrigHair != None
+                akPlayer.ChangeHeadPart(OrigHair)
+            endif
             if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
                 akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
             endif
-            PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
+            if bSavedSkinTint0
+                Game.UpdateTintMaskColors()
+            endif
         endif
     endif
+    EnsureHumanSkinIfHumanPreset(akPlayer)
 
     bWasVampire = bIsVamp
     AcaQ_IsWitchForm.SetValue(0.0)
@@ -1066,19 +1244,25 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
     endif
 
     if !IsBeastOrNonNPCRace(akPlayer)
+        ; ALWAYS purge any leftover PO3_SKINTINT baked into older saves (permanently prevents RaceSexMenu CTD)
+        PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
+
         if AcaQ_IsWitchForm.GetValue() < 1.0
+            EnsureHumanSkinIfHumanPreset(akPlayer)
             if !bSavedOriginal
                 SaveOriginalAppearance(akPlayer, false)
             endif
             if IsPlayerVampire(akPlayer)
                 ApplyVampireNormalAppearance(akPlayer)
-            else
-                PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
             endif
             UnequipAllWitchGear(akPlayer)
         else
-            ; In Witch Form on load: ensure vampire status is tracked cleanly
+            ; In Witch Form on load: ensure native porcelain tinting is active (zero PO3_SKINTINT)
             bWasVampire = IsPlayerVampire(akPlayer)
+            ApplyNativeSkinTone(akPlayer, -7030063)
+            akPlayer.QueueNiNodeUpdate()
+            Utility.Wait(0.35)
+            Game.UpdateTintMaskColors()
         endif
     endif
 
