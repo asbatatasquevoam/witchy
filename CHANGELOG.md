@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.3-husband (Fix Distorção de Pálpebras/Queixo/Bochecha no `NordRaceVampire` + Sobreposição de Boca)
+- **Causa (bit a bit em `Skyrim.esm` vs `Dawnguard.esm`):**
+  - Em `NordRace (0x00013746)`, os `MPAV[0/2/3]` femininos têm **bit 0 = `0`** (`0x3E`, `0x3E`, `0x7E`), então `FacePreset = 0` nos presets `Witch.jslot` / `Witch - Human.jslot` (`[0, -1, 0, 0]`) significa **desligado**.
+  - Em `NordRaceVampire (0x00088794)`, os `MPAV[0/1/2/3]` femininos têm **bit 0 = `1`** (`0xFF`), fazendo `SetFacePreset(0, 0/2/3)` ativar o morph `0` do `FemaleHeadCharGen.tri` nas **pálpebras (olhos caídos), queixo/boca e bochechas**.
+- **Correção (`AcaQ_QuestScript`):**
+  - `ApplyWitchForm()` agora define `SetFacePreset(-1, 0..3)` (desliga todos os presets `CharGen.tri` em `NordRace` e `NordRaceVampire`).
+  - `RestoreMortalHeadAndMorphs()` detecta cabeças esculpidas da Acalypha (`0x03000810` / `0x030008B0`) forçando `morphs = 0.0` e `presets = -1`, e em qualquer outro rosto vampiro converte `OrigPresets[pr] == 0` → `-1` para impedir ativação acidental do morph `0`.
+  - `ApplyVampireNormalAppearance()` e `ApplyNormalForm()` agora executam `ReplaceBeastAndDefaultMouths(akPlayer, OrigMouth)` e reaplicam `OrigHeadTex` **antes e depois** de `QueueNiNodeUpdate()`.
+
 ## v0.6.2-husband (Fix Olhos Amarelos de Vampiro + Polling Real de Troca de Raça + Overlay HeadParts)
 - **Olhos amarelos brilhantes ao virar vampiro:**
   - **Causa:** os 6 `HDPT`s de olho vampiro do `Dawnguard.esm` (`0x02006F90`, `0x02006F88`, `0x0200D6D3`–`0x0200D6D6`) usam `EyesFemaleVampire.nif` / `EyesMaleVampire.nif`, que embutem shader emissivo amarelo na própria malha NIF.

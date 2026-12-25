@@ -1159,7 +1159,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000900))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.2-husband | Fixes yellow vampire eye glow (all 8 HDPT MODL+TNAM), real OnUpdate(1.5) race polling (replaces broken ReferenceAlias OnRaceSwitchComplete), zero-CTD native SkinTone."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.3-husband | Fixes NordRaceVampire MPAV=0xFF morph distortion (SetFacePreset -1), mouth overlap, yellow eye glow, OnUpdate(1.5) polling, zero-CTD native SkinTone."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes

@@ -640,14 +640,27 @@ Function RestoreMortalHeadAndMorphs(Actor akPlayer, ActorBase akBase)
         if OrigHeadTex != None
             akBase.SetFaceTextureSet(OrigHeadTex)
         endif
+        HeadPart acaHumanHead = Game.GetFormFromFile(0x0008B0, "AcalyphaAppearance.esp") as HeadPart
+        bool isAcaSculpt = (OrigFace != None && (OrigFace == WitchFace || (acaHumanHead != None && OrigFace == acaHumanHead)))
+        bool isVamp = IsPlayerVampire(akPlayer)
         int m = 0
         while m < 18
-            akBase.SetFaceMorph(OrigMorphs[m], m)
+            if isAcaSculpt
+                akBase.SetFaceMorph(0.0, m)
+            else
+                akBase.SetFaceMorph(OrigMorphs[m], m)
+            endif
             m += 1
         endwhile
         int pr = 0
         while pr < 4
-            akBase.SetFacePreset(OrigPresets[pr], pr)
+            ; NordRaceVampire sets MPAV bit 0 = 1 (0xFF), so preset 0 triggers distorted morph 0!
+            ; Use -1 on sculpted Acalypha heads or when vampire preset was 0 (off on mortal NordRace).
+            if isAcaSculpt || (isVamp && OrigPresets[pr] == 0)
+                akBase.SetFacePreset(-1, pr)
+            else
+                akBase.SetFacePreset(OrigPresets[pr], pr)
+            endif
             pr += 1
         endwhile
     endif
@@ -803,6 +816,9 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
             akPlayer.ChangeHeadPart(targetFace)
             ReplaceAllVampireAndVanillaHeads(akPlayer, targetFace)
         endif
+        if OrigMouth != None
+            ReplaceBeastAndDefaultMouths(akPlayer, OrigMouth)
+        endif
         if targetHair != None
             akPlayer.ChangeHeadPart(targetHair)
         endif
@@ -836,8 +852,14 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
         akPlayer.QueueNiNodeUpdate()
 
         Utility.Wait(0.35)
+        if OrigHeadTex != None
+            kBase.SetFaceTextureSet(OrigHeadTex)
+        endif
         if targetFace != None
             ReplaceAllVampireAndVanillaHeads(akPlayer, targetFace)
+        endif
+        if OrigMouth != None
+            ReplaceBeastAndDefaultMouths(akPlayer, OrigMouth)
         endif
         if targetHair != None
             akPlayer.ChangeHeadPart(targetHair)
@@ -1050,16 +1072,16 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
             kBase.SetFaceTextureSet(WitchHeadTex)
         endif
 
-        ; Reset all 18 race face morph sliders and presets to Witch.jslot exact values
+        ; Reset all 18 race face morph sliders and disable ALL 4 presets (-1) so NordRaceVampire MPAV=0xFF never triggers morph 0
         int m = 0
         while m < 18
             kBase.SetFaceMorph(0.0, m)
             m += 1
         endwhile
-        kBase.SetFacePreset(0, 0)
+        kBase.SetFacePreset(-1, 0)
         kBase.SetFacePreset(-1, 1)
-        kBase.SetFacePreset(0, 2)
-        kBase.SetFacePreset(0, 3)
+        kBase.SetFacePreset(-1, 2)
+        kBase.SetFacePreset(-1, 3)
 
         ; Replace EVERY existing HeadPart slot (overrides vampire eyes, Argonian/Khajiit horns/snouts)
         int hpCount = kBase.GetNumHeadParts()
@@ -1210,6 +1232,9 @@ Function ApplyNormalForm(Actor akPlayer)
             akPlayer.ChangeHeadPart(OrigFace)
             ReplaceAllVampireAndVanillaHeads(akPlayer, OrigFace)
         endif
+        if OrigMouth != None
+            ReplaceBeastAndDefaultMouths(akPlayer, OrigMouth)
+        endif
         if OrigHair != None
             akPlayer.ChangeHeadPart(OrigHair)
         endif
@@ -1242,8 +1267,14 @@ Function ApplyNormalForm(Actor akPlayer)
             akPlayer.QueueNiNodeUpdate()
 
             Utility.Wait(0.35)
+            if OrigHeadTex != None
+                kBase.SetFaceTextureSet(OrigHeadTex)
+            endif
             if OrigFace != None
                 ReplaceAllVampireAndVanillaHeads(akPlayer, OrigFace)
+            endif
+            if OrigMouth != None
+                ReplaceBeastAndDefaultMouths(akPlayer, OrigMouth)
             endif
             if OrigHair != None
                 akPlayer.ChangeHeadPart(OrigHair)
@@ -1283,8 +1314,14 @@ Function ApplyNormalForm(Actor akPlayer)
             akPlayer.QueueNiNodeUpdate()
 
             Utility.Wait(0.35)
+            if OrigHeadTex != None
+                kBase.SetFaceTextureSet(OrigHeadTex)
+            endif
             if OrigFace != None
                 ReplaceAllVampireAndVanillaHeads(akPlayer, OrigFace)
+            endif
+            if OrigMouth != None
+                ReplaceBeastAndDefaultMouths(akPlayer, OrigMouth)
             endif
             if OrigHair != None
                 akPlayer.ChangeHeadPart(OrigHair)
