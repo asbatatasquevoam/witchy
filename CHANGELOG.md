@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.2-husband (Fix Olhos Amarelos de Vampiro + Polling Real de Troca de Raça + Overlay HeadParts)
+- **Olhos amarelos brilhantes ao virar vampiro:**
+  - **Causa:** os 6 `HDPT`s de olho vampiro do `Dawnguard.esm` (`0x02006F90`, `0x02006F88`, `0x0200D6D3`–`0x0200D6D6`) usam `EyesFemaleVampire.nif` / `EyesMaleVampire.nif`, que embutem shader emissivo amarelo na própria malha NIF.
+  - **Correção (`witch_quest/build.py`):** todos os 8 `HDPT`s de olho vampiro (`Skyrim.esm` + `Dawnguard.esm`) agora sobrescrevem **`MODL` + `MODT`** para `EyesFemale.nif` / `EyesMale.nif` **e `TNAM`** para `0x06000860` (`Quirk\Eyes\32_Red.dds`, Eye 128).
+- **Rosto voltando para Nord vanilla ao virar vampiro:**
+  - **Causa:** `ReferenceAlias` no Skyrim SE **não** recebe `Event OnRaceSwitchComplete()` (existe apenas em `Actor`/`ActiveMagicEffect`), então `HandleRaceSwitchComplete()` e `ApplyVampireNormalAppearance()` nunca disparavam quando o Sacrosanct chamava `SetRace(NordRaceVampire)`.
+  - **Correção:** removido `OnRaceSwitchComplete` falso de `ReferenceAlias.psc` e `AcaQ_PlayerAliasScript.psc`; substituído por `RegisterForUpdate(1.5)` chamando `MainQuest.PollPlayerState(p)` (detecta troca de raça em ≤ 1,5s, auto-sincroniza mudanças de preset mortal no RaceMenu e mantém verificação de sangue/Survival Mode).
+  - Adicionado `ReplaceOverlayHeadParts()` para substituir `Mouth`/`Face`/`Eyes` em `GetNumOverlayHeadParts()` em `ApplyWitchForm`, `ApplyVampireNormalAppearance` e `ApplyNormalForm`, e dupla passada de `Game.UpdateTintMaskColors()`.
+
 ## v0.6.1-husband (Fix Definitivo RaceMenu CTD + Rosto/Cabelo de Vampiro e Vampiro+Bruxa + Corpo Humano Limpo Padrão)
 - **Bug 1 — Braços/mãos pretas e cicatriz nas costas no preset humano:**
   - **Causa:** o FOMOD do Mod 1 tinha `01_PlayerBody` (corpo de bruxa com braços pretos e cicatriz) como opção padrão `Recommended`, e o Mod 4 não alternava para `AcaPl_HumanSkin_ARMO` (`0x030008B6`) ao usar `AcaPl_HeadHuman_HP` (`0x030008B0`).

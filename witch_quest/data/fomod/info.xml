@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fomod>
-  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.1-husband</Name>
+  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.2-husband</Name>
   <Author>asbatatasquevoam</Author>
-  <Version>0.6.1-husband</Version>
+  <Version>0.6.2-husband</Version>
   <Website>https://github.com/asbatatasquevoam/witchy/tree/husband</Website>
-  <Description>Mod 4 (Requires Mods 1, 2 &amp; 3): Short environmental Witch transformation questline with zero custom NPCs (English). Permanently fixes RaceSexMenu (showracemenu) CTD by removing PO3_SKINTINT and using native SkinTone tinting. Overrides Dawnguard vampire face textures (no cleft lip/bat nose) and vanilla vampire eyes (Eye 128 Quirk_Eyes_Red). Full Vampirism/Sacrosanct coexistence, Werewolf/VL safe, Hunger system + Devour Soul Gem, vampire mortal-food block, and smart human body skin selection.</Description>
+  <Description>Mod 4 (Requires Mods 1, 2 &amp; 3): Fixes yellow glowing vampire eyes (overrides MODL+TNAM on all 8 vanilla/Dawnguard vampire eye HDPTs to EyesFemale/Male.nif + Eye 128 Quirk_Eyes_Red), replaces non-firing ReferenceAlias OnRaceSwitchComplete with OnUpdate(1.5) race polling + mortal appearance auto-sync, swaps overlay HeadParts (Mouth/Face/Eyes), permanently fixes RaceSexMenu CTD via native SkinTone (zero PO3_SKINTINT), clean Dawnguard vampire face TXSTs, Werewolf/VL safe, Hunger + Devour Soul Gem.</Description>
 </fomod>

@@ -353,9 +353,11 @@ def build_esp() -> bytes:
         {
             0x02006F9C, 0x02006F83,  # SkinHeadFemaleVampire, SkinHeadMaleDarkElfVampire
             0x02006F90, 0x02006F88,  # FemaleEyesHumanVampire01, MaleEyesHumanVampire01
+            0x0200D6D3, 0x0200D6D4,  # FemaleEyesHumanVampireNord, FemaleEyesHumanVampire01Nord
+            0x0200D6D5, 0x0200D6D6,  # MaleEyesHumanVampireNord, MaleEyesHumanVampire01Nord
         },
     )
-    for req in (0x02006F9C, 0x02006F83, 0x02006F90, 0x02006F88):
+    for req in (0x02006F9C, 0x02006F83, 0x02006F90, 0x02006F88, 0x0200D6D3, 0x0200D6D4, 0x0200D6D5, 0x0200D6D6):
         assert req in dg_recs, f"Missing Dawnguard.esm record 0x{req:08X}"
 
     m1_hdpts = load_records(MOD1_ESP, {"HDPT"}, set(M1_HIDE_HDPTS)) if M1_HIDE_HDPTS else {}
@@ -491,30 +493,43 @@ def build_esp() -> bytes:
         + sub("RNAM", struct.pack("<I", SKY_FLST_HUMANOID)),
     )
 
-    # Override vanilla/Dawnguard vampire eye HDPTs so the engine itself applies Eye 128 (Quirk_Eyes_Red)
-    def override_eye_hdpt(src_rec, fid: int, new_tnam: int) -> bytes:
+    # Override ALL 8 vanilla/Dawnguard vampire eye HDPTs: replace BOTH MODL (removes yellow glowing Eyes*Vampire.nif!) and TNAM (Eye 128 Quirk_Eyes_Red)
+    def override_eye_hdpt(src_rec, fid: int, new_tnam: int, new_modl: str) -> bytes:
         _, flg, subs = src_rec
         out = bytearray()
-        replaced = False
+        replaced_tnam = False
+        replaced_modl = False
         for t, v in subs:
-            if t == "TNAM":
+            if t == "MODL":
+                v = cstr(new_modl)
+                replaced_modl = True
+            elif t == "MODT":
+                v = eye_modt
+            elif t == "TNAM":
                 v = struct.pack("<I", new_tnam)
-                replaced = True
-            elif t == "RNAM" and not replaced:
+                replaced_tnam = True
+            elif t == "RNAM" and not replaced_tnam:
                 out += sub("TNAM", struct.pack("<I", new_tnam))
-                replaced = True
+                replaced_tnam = True
             out += sub(t, v)
-        if not replaced:
+        assert replaced_modl, f"HDPT 0x{fid:08X} missing MODL"
+        if not replaced_tnam:
             out += sub("TNAM", struct.pack("<I", new_tnam))
         return rec("HDPT", fid, bytes(out), flags=flg)
 
-    for eyefid, src in (
-        (0x02006F90, dg_recs[0x02006F90]),
-        (0x02006F88, dg_recs[0x02006F88]),
-        (0x0007291E, sky_recs[0x0007291E]),
-        (0x000E7AEB, sky_recs[0x000E7AEB]),
+    eyes_f_nif = "Actors\\Character\\Character Assets\\EyesFemale.nif"
+    eyes_m_nif = "Actors\\Character\\Character Assets\\EyesMale.nif"
+    for eyefid, src, modl in (
+        (0x02006F90, dg_recs[0x02006F90], eyes_f_nif),
+        (0x0200D6D3, dg_recs[0x0200D6D3], eyes_f_nif),
+        (0x0200D6D4, dg_recs[0x0200D6D4], eyes_f_nif),
+        (0x0007291E, sky_recs[0x0007291E], eyes_f_nif),
+        (0x02006F88, dg_recs[0x02006F88], eyes_m_nif),
+        (0x0200D6D5, dg_recs[0x0200D6D5], eyes_m_nif),
+        (0x0200D6D6, dg_recs[0x0200D6D6], eyes_m_nif),
+        (0x000E7AEB, sky_recs[0x000E7AEB], eyes_m_nif),
     ):
-        hdpt_body += override_eye_hdpt(src, eyefid, FID_TXST_VAMPEYE)
+        hdpt_body += override_eye_hdpt(src, eyefid, FID_TXST_VAMPEYE, modl)
     hdpt_body += rec(
         "HDPT",
         FID_HDPT_VAMPEYE_M,
@@ -532,30 +547,43 @@ def build_esp() -> bytes:
         + sub("RNAM", struct.pack("<I", SKY_FLST_HUMANOID)),
     )
 
-    # Override vanilla/Dawnguard vampire eye HDPTs so the engine itself applies Eye 128 (Quirk_Eyes_Red)
-    def override_eye_hdpt(src_rec, fid: int, new_tnam: int) -> bytes:
+    # Override ALL 8 vanilla/Dawnguard vampire eye HDPTs: replace BOTH MODL (removes yellow glowing Eyes*Vampire.nif!) and TNAM (Eye 128 Quirk_Eyes_Red)
+    def override_eye_hdpt(src_rec, fid: int, new_tnam: int, new_modl: str) -> bytes:
         _, flg, subs = src_rec
         out = bytearray()
-        replaced = False
+        replaced_tnam = False
+        replaced_modl = False
         for t, v in subs:
-            if t == "TNAM":
+            if t == "MODL":
+                v = cstr(new_modl)
+                replaced_modl = True
+            elif t == "MODT":
+                v = eye_modt
+            elif t == "TNAM":
                 v = struct.pack("<I", new_tnam)
-                replaced = True
-            elif t == "RNAM" and not replaced:
+                replaced_tnam = True
+            elif t == "RNAM" and not replaced_tnam:
                 out += sub("TNAM", struct.pack("<I", new_tnam))
-                replaced = True
+                replaced_tnam = True
             out += sub(t, v)
-        if not replaced:
+        assert replaced_modl, f"HDPT 0x{fid:08X} missing MODL"
+        if not replaced_tnam:
             out += sub("TNAM", struct.pack("<I", new_tnam))
         return rec("HDPT", fid, bytes(out), flags=flg)
 
-    for eyefid, src in (
-        (0x02006F90, dg_recs[0x02006F90]),
-        (0x02006F88, dg_recs[0x02006F88]),
-        (0x0007291E, sky_recs[0x0007291E]),
-        (0x000E7AEB, sky_recs[0x000E7AEB]),
+    eyes_f_nif = "Actors\\Character\\Character Assets\\EyesFemale.nif"
+    eyes_m_nif = "Actors\\Character\\Character Assets\\EyesMale.nif"
+    for eyefid, src, modl in (
+        (0x02006F90, dg_recs[0x02006F90], eyes_f_nif),
+        (0x0200D6D3, dg_recs[0x0200D6D3], eyes_f_nif),
+        (0x0200D6D4, dg_recs[0x0200D6D4], eyes_f_nif),
+        (0x0007291E, sky_recs[0x0007291E], eyes_f_nif),
+        (0x02006F88, dg_recs[0x02006F88], eyes_m_nif),
+        (0x0200D6D5, dg_recs[0x0200D6D5], eyes_m_nif),
+        (0x0200D6D6, dg_recs[0x0200D6D6], eyes_m_nif),
+        (0x000E7AEB, sky_recs[0x000E7AEB], eyes_m_nif),
     ):
-        hdpt_body += override_eye_hdpt(src, eyefid, FID_TXST_VAMPEYE)
+        hdpt_body += override_eye_hdpt(src, eyefid, FID_TXST_VAMPEYE, modl)
 
     # NPC_ 0x00000007 override removed so Mod 4 never locks/overrides the Player body skin from Mod 1
 
@@ -1131,7 +1159,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000900))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.1-husband | Zero-CTD native SkinTone (no PO3_SKINTINT), clean Dawnguard vampire faces + Eye 128, Werewolf/VL safe, Hunger + Devour Soul Gem."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.2-husband | Fixes yellow vampire eye glow (all 8 HDPT MODL+TNAM), real OnUpdate(1.5) race polling (replaces broken ReferenceAlias OnRaceSwitchComplete), zero-CTD native SkinTone."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes

@@ -58,9 +58,11 @@ bool bWasVampire = false
 bool bClearedSkinForThirdPartyBeast = false
 bool bInitHungerTime = false
 bool bInitNecks = false
+bool bInitObservedRace = false
 
 Race OrigRace
 Race OrigMortalRace
+Race LastObservedRace
 int OrigSex = 1
 float OrigWeight = 0.0
 Armor OrigSkin
@@ -689,6 +691,86 @@ Function RestoreMortalHeadAndMorphs(Actor akPlayer, ActorBase akBase)
     endif
 EndFunction
 
+Function ReplaceOverlayHeadParts(Actor akPlayer, ActorBase akBase, HeadPart akNewMouth, HeadPart akNewFace, HeadPart akNewEyes)
+    if akPlayer == None || akBase == None
+        return
+    endif
+    int ovCount = akBase.GetNumOverlayHeadParts()
+    int oi = 0
+    while oi < ovCount
+        HeadPart ovHp = akBase.GetNthOverlayHeadPart(oi)
+        if ovHp != None
+            int ot = ovHp.GetType()
+            if ot == 0 && akNewMouth != None && ovHp != akNewMouth
+                akPlayer.ReplaceHeadPart(ovHp, akNewMouth)
+            elseif ot == 1 && akNewFace != None && ovHp != akNewFace
+                akPlayer.ReplaceHeadPart(ovHp, akNewFace)
+            elseif ot == 2 && akNewEyes != None && ovHp != akNewEyes
+                akPlayer.ReplaceHeadPart(ovHp, akNewEyes)
+            endif
+        endif
+        oi += 1
+    endwhile
+EndFunction
+
+Function PollPlayerState(Actor akPlayer)
+    if akPlayer == None
+        return
+    endif
+    CheckSacrosanctBloodFeed(akPlayer)
+    SnapshotSurvivalHunger(akPlayer)
+
+    if bBusy
+        return
+    endif
+
+    Race curRace = akPlayer.GetRace()
+    if !bInitObservedRace
+        LastObservedRace = curRace
+        bInitObservedRace = true
+        if !IsBeastOrNonNPCRace(akPlayer) && AcaQ_IsWitchForm.GetValue() < 1.0 && !IsPlayerVampire(akPlayer)
+            EnsureHumanSkinIfHumanPreset(akPlayer)
+            SaveOriginalAppearance(akPlayer, false)
+        endif
+        return
+    endif
+
+    if curRace != LastObservedRace
+        LastObservedRace = curRace
+        HandleRaceSwitchComplete(akPlayer)
+        return
+    endif
+
+    ; Auto-sync mortal RaceMenu preset changes while NOT vampire and NOT Witch Form
+    if !IsBeastOrNonNPCRace(akPlayer) && AcaQ_IsWitchForm.GetValue() < 1.0 && !IsPlayerVampire(akPlayer)
+        ActorBase kb = akPlayer.GetActorBase()
+        if kb != None
+            HeadPart curFace = None
+            HeadPart curHair = None
+            int hc = kb.GetNumHeadParts()
+            int hi = 0
+            while hi < hc
+                HeadPart hp = kb.GetNthHeadPart(hi)
+                if hp != None
+                    int ht = hp.GetType()
+                    if ht == 1
+                        curFace = hp
+                    elseif ht == 3
+                        curHair = hp
+                    endif
+                endif
+                hi += 1
+            endwhile
+            if curFace != None && !IsDawnguardVampireHead(curFace)
+                if curFace != OrigFace || (curHair != None && curHair != OrigHair)
+                    EnsureHumanSkinIfHumanPreset(akPlayer)
+                    SaveOriginalAppearance(akPlayer, true)
+                endif
+            endif
+        endif
+    endif
+EndFunction
+
 Function ApplyVampireNormalAppearance(Actor akPlayer)
     if akPlayer == None || bBusy
         return
@@ -748,6 +830,8 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
 
         int paleARGB = ComputeVampirePaleARGB()
         ApplyNativeSkinTone(akPlayer, paleARGB)
+        Game.UpdateTintMaskColors()
+        ReplaceOverlayHeadParts(akPlayer, kBase, OrigMouth, targetFace, vampEyes)
         Game.UpdateHairColor()
         akPlayer.QueueNiNodeUpdate()
 
@@ -761,9 +845,12 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
         if vampEyes != None
             ReplaceVanillaVampireEyes(akPlayer, vampEyes)
         endif
+        ReplaceOverlayHeadParts(akPlayer, kBase, OrigMouth, targetFace, vampEyes)
         Game.UpdateTintMaskColors()
     endif
 
+    LastObservedRace = akPlayer.GetRace()
+    bInitObservedRace = true
     bWasVampire = true
     bBusy = false
 EndFunction
@@ -1006,15 +1093,7 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
             hi += 1
         endwhile
 
-        int ovCount = kBase.GetNumOverlayHeadParts()
-        int oi = 0
-        while oi < ovCount
-            HeadPart ovHp = kBase.GetNthOverlayHeadPart(oi)
-            if ovHp != None && ovHp.GetType() == 0 && WitchMouth != None && ovHp != WitchMouth
-                akPlayer.ReplaceHeadPart(ovHp, WitchMouth)
-            endif
-            oi += 1
-        endwhile
+        ReplaceOverlayHeadParts(akPlayer, kBase, WitchMouth, WitchFace, WitchEyes)
 
         if WitchFace != None
             akPlayer.ChangeHeadPart(WitchFace)
@@ -1048,6 +1127,7 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         endif
         ; Native SkinTone tinting (NEVER call PO3_SKSEFunctions.SetSkinColor — causes RaceSexMenu CTD)
         ApplyNativeSkinTone(akPlayer, -7030063) ; 0xFF94BAD1 exact Acalypha porcelain SkinTone
+        Game.UpdateTintMaskColors()
         Game.UpdateHairColor()
         akPlayer.QueueNiNodeUpdate()
 
@@ -1070,9 +1150,12 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
             akPlayer.ChangeHeadPart(WitchEyes)
             ReplaceVanillaVampireEyes(akPlayer, WitchEyes)
         endif
+        ReplaceOverlayHeadParts(akPlayer, kBase, WitchMouth, WitchFace, WitchEyes)
         Game.UpdateTintMaskColors()
     endif
 
+    LastObservedRace = akPlayer.GetRace()
+    bInitObservedRace = true
     bWasVampire = bIsVamp
     AcaQ_IsWitchForm.SetValue(1.0)
     bBusy = false
@@ -1153,6 +1236,8 @@ Function ApplyNormalForm(Actor akPlayer)
                 ReplaceVanillaVampireEyes(akPlayer, vampEyes)
             endif
             ApplyNativeSkinTone(akPlayer, ComputeVampirePaleARGB())
+            Game.UpdateTintMaskColors()
+            ReplaceOverlayHeadParts(akPlayer, kBase, OrigMouth, OrigFace, vampEyes)
             Game.UpdateHairColor()
             akPlayer.QueueNiNodeUpdate()
 
@@ -1169,6 +1254,7 @@ Function ApplyNormalForm(Actor akPlayer)
             if vampEyes != None
                 ReplaceVanillaVampireEyes(akPlayer, vampEyes)
             endif
+            ReplaceOverlayHeadParts(akPlayer, kBase, OrigMouth, OrigFace, vampEyes)
             Game.UpdateTintMaskColors()
         else
             if OrigEyes != None
@@ -1188,9 +1274,11 @@ Function ApplyNormalForm(Actor akPlayer)
             endif
             if bSavedSkinTint0
                 ApplyNativeSkinTone(akPlayer, OrigSkinTint0)
+                Game.UpdateTintMaskColors()
             else
                 PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
             endif
+            ReplaceOverlayHeadParts(akPlayer, kBase, OrigMouth, OrigFace, OrigEyes)
             Game.UpdateHairColor()
             akPlayer.QueueNiNodeUpdate()
 
@@ -1204,6 +1292,7 @@ Function ApplyNormalForm(Actor akPlayer)
             if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
                 akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
             endif
+            ReplaceOverlayHeadParts(akPlayer, kBase, OrigMouth, OrigFace, OrigEyes)
             if bSavedSkinTint0
                 Game.UpdateTintMaskColors()
             endif
@@ -1211,6 +1300,8 @@ Function ApplyNormalForm(Actor akPlayer)
     endif
     EnsureHumanSkinIfHumanPreset(akPlayer)
 
+    LastObservedRace = akPlayer.GetRace()
+    bInitObservedRace = true
     bWasVampire = bIsVamp
     AcaQ_IsWitchForm.SetValue(0.0)
     Debug.Notification("Your mortal form returns. The Covenant's relics fall dormant.")
@@ -1260,11 +1351,15 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
             ; In Witch Form on load: ensure native porcelain tinting is active (zero PO3_SKINTINT)
             bWasVampire = IsPlayerVampire(akPlayer)
             ApplyNativeSkinTone(akPlayer, -7030063)
+            Game.UpdateTintMaskColors()
             akPlayer.QueueNiNodeUpdate()
             Utility.Wait(0.35)
             Game.UpdateTintMaskColors()
         endif
     endif
+
+    LastObservedRace = akPlayer.GetRace()
+    bInitObservedRace = true
 
     ; Initialize hunger tracking timestamps cleanly without spurious spikes
     if !bInitHungerTime

@@ -8,7 +8,7 @@ FormList Property WitchWeaponsList Auto
 
 Function RegisterListeners()
     RegisterForMenu("RaceSexMenu")
-    RegisterForUpdate(5.0)
+    RegisterForUpdate(1.5)
     RegisterForUpdateGameTime(1.0)
 EndFunction
 
@@ -31,8 +31,7 @@ EndEvent
 Event OnUpdate()
     Actor p = GetActorReference()
     if MainQuest != None && p != None
-        MainQuest.CheckSacrosanctBloodFeed(p)
-        MainQuest.SnapshotSurvivalHunger(p)
+        MainQuest.PollPlayerState(p)
     endif
 EndEvent
 
@@ -40,13 +39,6 @@ Event OnUpdateGameTime()
     Actor p = GetActorReference()
     if MainQuest != None && p != None
         MainQuest.TickHunger(p)
-    endif
-EndEvent
-
-Event OnRaceSwitchComplete()
-    Actor p = GetActorReference()
-    if MainQuest != None && p != None
-        MainQuest.HandleRaceSwitchComplete(p)
     endif
 EndEvent
 
