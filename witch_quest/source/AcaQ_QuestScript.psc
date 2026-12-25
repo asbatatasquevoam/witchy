@@ -468,12 +468,7 @@ Function SaveOriginalAppearance(Actor akPlayer, bool abForceRefresh = false)
         return
     endif
 
-    Armor curSkin = kBase.GetSkin()
-    if curSkin != None && curSkin != WitchSkin
-        OrigSkin = curSkin
-    elseif !bSavedOriginal
-        OrigSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
-    endif
+    OrigSkin = kBase.GetSkin()
 
     OrigHairColor = kBase.GetHairColor()
 
@@ -588,12 +583,6 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
 
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase != None
-        Armor targetSkin = OrigSkin
-        if targetSkin == None || targetSkin == WitchSkin
-            targetSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
-        endif
-        kBase.SetSkin(targetSkin)
-
         RestoreMortalHeadAndMorphs(akPlayer, kBase)
 
         HeadPart vampEyes = VampireEyesRedF
@@ -659,11 +648,8 @@ Function HandleRaceSwitchComplete(Actor akPlayer)
         if kbRest != None
             if AcaQ_IsWitchForm.GetValue() >= 1.0 && WitchSkin != None
                 kbRest.SetSkin(WitchSkin)
-            elseif OrigSkin != None && OrigSkin != WitchSkin
+            elseif bSavedOriginal
                 kbRest.SetSkin(OrigSkin)
-            else
-                Armor humanSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor
-                kbRest.SetSkin(humanSkin)
             endif
         endif
         bClearedSkinForThirdPartyBeast = false
@@ -976,11 +962,9 @@ Function ApplyNormalForm(Actor akPlayer)
 
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase != None
-        Armor targetSkin = OrigSkin
-        if targetSkin == None || targetSkin == WitchSkin
-            targetSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
+        if bSavedOriginal
+            kBase.SetSkin(OrigSkin)
         endif
-        kBase.SetSkin(targetSkin)
 
         RestoreMortalHeadAndMorphs(akPlayer, kBase)
 
@@ -1083,12 +1067,6 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
 
     if !IsBeastOrNonNPCRace(akPlayer)
         if AcaQ_IsWitchForm.GetValue() < 1.0
-            ActorBase kBase = akPlayer.GetActorBase()
-            if kBase != None && WitchSkin != None && kBase.GetSkin() == WitchSkin
-                Armor humanSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
-                kBase.SetSkin(humanSkin)
-                akPlayer.QueueNiNodeUpdate()
-            endif
             if !bSavedOriginal
                 SaveOriginalAppearance(akPlayer, false)
             endif

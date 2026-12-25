@@ -19,6 +19,10 @@
   - **Comida mortal:** vampiros (e vampiro-bruxas) ainda podem comer, mas **não sacia a fome** (mostra notificação e desfaz redução de fome no CC Survival Mode caso ativo).
   - **Ponte automática CC Survival Mode:** se `ccQDRSSE001-SurvivalMode.esl` estiver ativo, sincroniza reduções de sangue e Soul Gems em `Survival_HungerNeedValue` (sem dependência obrigatória de master).
   - FOMOD (`info.xml` / `ModuleConfig.xml`) e `SNAM` atualizados para **`0.6.0-husband`**.
+- **Mod 4 (`witch_quest/`): Travas de skin/HeadParts destravadas (debugging):**
+  - `M1_HIDE_HDPTS = ()`: removidos os overrides de `HDPT` do Mod 1 (`0x03000812` e `0x03000813`) em `AcalyphaWitchQuest.esp` — todos os olhos/peças da Acalypha ficam 100% liberados no RaceMenu.
+  - Removido o override `NPC_ 0x00000007 (Player)` em `AcalyphaWitchQuest.esp`, deixando o Mod 4 respeitar exatamente a skin selecionada no Mod 1 (`01_PlayerBody`, `02_CoopMode` ou `03_HumanBody`).
+  - `AcaQ_QuestScript`: removida a troca forçada de `WitchSkin` → `AcaPl_HumanSkin_ARMO` em `EnforceNormalFormLoadCheck`, `ApplyVampireNormalAppearance`, `ApplyNormalForm`, `SaveOriginalAppearance` e `HandleRaceSwitchComplete`.
 
 ## v0.5.9-husband (Mod 4: Presets Humanos Liberados Sem Quest)
 - **`witch_quest/build.py`:**

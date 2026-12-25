@@ -97,10 +97,8 @@ M1_EYES_BLUE_HP     = 0x03000812
 M1_BROWS_HP         = 0x03000814
 M1_HAIR1_HP         = 0x03000815
 M1_HAIR3_HP         = 0x0300081B
-# Only hide supernatural glowing witch eyes in RaceMenu before the quest so Witch - Human & Witch Human Fixed work immediately
-M1_HIDE_HDPTS       = (
-    0x03000812, 0x03000813,
-)
+# Skin & HeadPart locks unlocked for debugging (Mod 4 leaves Mod 1 eyes/body skin completely unlocked)
+M1_HIDE_HDPTS       = ()
 
 M2_ARMORS           = (
     0x04001101, 0x04001102, 0x04001103, 0x04001104,
@@ -328,9 +326,9 @@ def build_esp() -> bytes:
     print("[1/4] Reading master records from Skyrim.esm and Mods 1-3...")
     sky_recs = load_records(
         SKYRIM_ESM,
-        {"NPC_", "MGEF", "SPEL", "BOOK", "CELL", "WRLD"},
+        {"MGEF", "SPEL", "BOOK", "CELL", "WRLD"},
         {
-            SKY_PLAYER_NPC, SKY_MGEF_TEMPLATE, SKY_MGEF_RECOV_TMPL,
+            SKY_MGEF_TEMPLATE, SKY_MGEF_RECOV_TMPL,
             SKY_MGEF_DMGR_TMPL, SKY_SPEL_AB_TMPL, SKY_SPEL_LP_TMPL,
             SKY_BOOK_TMPL, SKY_NOTE_TMPL,
             SKY_CELL_ANISE, SKY_CELL_GLENMORIL, SKY_WRLD_TAMRIEL,
@@ -338,7 +336,7 @@ def build_esp() -> bytes:
         },
     )
     for req in (
-        SKY_PLAYER_NPC, SKY_MGEF_TEMPLATE, SKY_MGEF_RECOV_TMPL,
+        SKY_MGEF_TEMPLATE, SKY_MGEF_RECOV_TMPL,
         SKY_MGEF_DMGR_TMPL, SKY_SPEL_AB_TMPL, SKY_SPEL_LP_TMPL,
         SKY_BOOK_TMPL, SKY_NOTE_TMPL,
         SKY_CELL_ANISE, SKY_CELL_GLENMORIL, SKY_WRLD_TAMRIEL,
@@ -346,7 +344,7 @@ def build_esp() -> bytes:
     ):
         assert req in sky_recs, f"Missing Skyrim.esm record 0x{req:08X}"
 
-    m1_hdpts = load_records(MOD1_ESP, {"HDPT"}, set(M1_HIDE_HDPTS))
+    m1_hdpts = load_records(MOD1_ESP, {"HDPT"}, set(M1_HIDE_HDPTS)) if M1_HIDE_HDPTS else {}
     assert len(m1_hdpts) == len(M1_HIDE_HDPTS), f"Expected {len(M1_HIDE_HDPTS)} HDPTs, got {len(m1_hdpts)}"
 
     m2_cobjs = load_records(MOD2_ESP, {"COBJ"})
@@ -469,25 +467,7 @@ def build_esp() -> bytes:
         + sub("RNAM", struct.pack("<I", SKY_FLST_HUMANOID)),
     )
 
-    # NPC_ override: Player starts with AcaPl_HumanSkin_ARMO (clean 4K human body, clawless hands; vanilla male/beast bodies intact)
-    _, pflg, psubs = sky_recs[SKY_PLAYER_NPC]
-    out_psubs = []
-    has_wnam = False
-    has_rnam = False
-    for t, v in psubs:
-        if t == "WNAM":
-            out_psubs.append((t, struct.pack("<I", M1_HUMAN_SKIN_ARMO)))
-            has_wnam = True
-        else:
-            out_psubs.append((t, v))
-            if t == "RNAM":
-                has_rnam = True
-                if not has_wnam and not any(k == "WNAM" for k, _ in psubs):
-                    out_psubs.append(("WNAM", struct.pack("<I", M1_HUMAN_SKIN_ARMO)))
-                    has_wnam = True
-    assert has_rnam, "NPC_ 0x00000007 missing RNAM for WNAM insertion"
-    assert has_wnam, "Failed to set WNAM on NPC_ 0x00000007"
-    npc_body = rec("NPC_", SKY_PLAYER_NPC, b"".join(sub(t, v) for t, v in out_psubs), flags=pflg)
+    # NPC_ 0x00000007 override removed so Mod 4 never locks/overrides the Player body skin from Mod 1
 
     # MGEF + SPEL for Aspect of the Witch (Lesser Power)
     _, _, mg_tmpl = sky_recs[SKY_MGEF_TEMPLATE]
@@ -1031,7 +1011,6 @@ def build_esp() -> bytes:
         (b"ACTI", acti_body),
         (b"BOOK", book_body),
         (b"HDPT", bytes(hdpt_body)),
-        (b"NPC_", npc_body),
         (b"CELL", cell_groups),
         (b"WRLD", wrld_body),
         (b"QUST", qust_body),
@@ -1062,7 +1041,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000900))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.0-husband | Vampirism/Sacrosanct coexistence (Eye 128 + pale skin), Werewolf/VL safe, Hunger system + Devour Soul Gem, vampire food block, Survival Mode bridge."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.0-husband | Skin & HeadPart locks unlocked for debugging | Vampirism/Sacrosanct coexistence, Werewolf/VL safe, Hunger + Devour Soul Gem."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes
