@@ -156,19 +156,20 @@ SKY_WRLD_TAMRIEL    = 0x0000003C  # Tamriel
 SKY_CELL_TAM_PERS   = 0x00000D74  # Tamriel persistent cell
 SKY_CELL_APPR_MARSH = 0x0000933E  # DoomstoneTundraMarsh01 (-14, 19)
 
-# 8 humanoid mortal/vampire race pairs and their mortal default eye HEAD FormIDs
+# 8 humanoid mortal/vampire race pairs, mortal default eye HEAD FormIDs, and plain English names
 # (verified against Skyrim.esm and Dawnguard.esm)
 HUMANOID_VAMP_RACE_PAIRS = (
-    # (mortal_fid, vampire_fid, mortal_male_eye, mortal_female_eye)
-    (0x00013746, 0x00088794, 0x000E7AEE, 0x00051548),  # Nord
-    (0x00013741, 0x0008883C, 0x00051632, 0x00051548),  # Breton
-    (0x00013742, 0x0008883D, 0x00051625, 0x00051540),  # DarkElf
-    (0x00013743, 0x00088840, 0x00051627, 0x0005153F),  # HighElf
-    (0x00013744, 0x00088844, 0x00051632, 0x00051548),  # Imperial
-    (0x00013747, 0x000A82B9, 0x0009250A, 0x00040222),  # Orc
-    (0x00013748, 0x00088846, 0x00051632, 0x00051548),  # Redguard
-    (0x00013749, 0x00088884, 0x00051626, 0x00051510),  # WoodElf
+    # (mortal_fid, vampire_fid, mortal_male_eye, mortal_female_eye, display_name)
+    (0x00013746, 0x00088794, 0x000E7AEE, 0x00051548, "Nord"),
+    (0x00013741, 0x0008883C, 0x00051632, 0x00051548, "Breton"),
+    (0x00013742, 0x0008883D, 0x00051625, 0x00051540, "Dark Elf"),
+    (0x00013743, 0x00088840, 0x00051627, 0x0005153F, "High Elf"),
+    (0x00013744, 0x00088844, 0x00051632, 0x00051548, "Imperial"),
+    (0x00013747, 0x000A82B9, 0x0009250A, 0x00040222, "Orc"),
+    (0x00013748, 0x00088846, 0x00051632, 0x00051548, "Redguard"),
+    (0x00013749, 0x00088884, 0x00051626, 0x00051510, "Wood Elf"),
 )
+SKYRIM_MESHES0_BSA = Path(r"E:\SteamLibrary\steamapps\common\Skyrim Special Edition\Data\Skyrim - Meshes0.bsa")
 RACE_HEAD_TAGS = {
     "NAM0", "MNAM", "FNAM", "INDX", "HEAD", "MPAI", "MPAV",
     "RPRM", "AHCM", "FTSM", "DFTM", "RPRF", "AHCF", "FTSF", "DFTF",
@@ -344,8 +345,8 @@ def make_acti(fid: int, edid: str, full: str, modl: str, obnd: bytes, vmad: byte
 
 def build_esp() -> bytes:
     print("[1/4] Reading master records from Skyrim.esm and Mods 1-3...")
-    mortal_race_fids = {m for m, _, _, _ in HUMANOID_VAMP_RACE_PAIRS}
-    vamp_race_fids = {v for _, v, _, _ in HUMANOID_VAMP_RACE_PAIRS}
+    mortal_race_fids = {m for m, _, _, _, _ in HUMANOID_VAMP_RACE_PAIRS}
+    vamp_race_fids = {v for _, v, _, _, _ in HUMANOID_VAMP_RACE_PAIRS}
 
     sky_recs = load_records(
         SKYRIM_ESM,
@@ -585,13 +586,20 @@ def build_esp() -> bytes:
         return start, end
 
     race_body = bytearray()
-    for mfid, vfid, m_eye, f_eye in HUMANOID_VAMP_RACE_PAIRS:
+    for mfid, vfid, m_eye, f_eye, rname in HUMANOID_VAMP_RACE_PAIRS:
         _, _, msubs = sky_recs[mfid]
         _, vflg, vsubs = dg_recs[vfid]
 
         ms, me = find_race_head_span(msubs)
         vs, ve = find_race_head_span(vsubs)
         assert vsubs[ve:] and vsubs[ve][0] == "NAM8", f"RACE 0x{vfid:08X} missing trailing NAM8"
+
+        # Grab mortal TINL (tint list count) and HCLF (default hair colors) so RaceMenu/skee matches mortal race cleanly
+        m_tinl_list = [v for t, v in msubs[:ms] if t == "TINL"]
+        assert m_tinl_list, f"Mortal RACE 0x{mfid:08X} missing TINL"
+        m_tinl = m_tinl_list[0]
+        m_hclf_list = [v for t, v in msubs[:ms] if t == "HCLF"]
+        m_hclf = m_hclf_list[0] if m_hclf_list else None
 
         # Copy mortal head span and swap ONLY default Male/Female eye HEAD to overridden Eye 128 HDPTs
         mode = ""
@@ -615,9 +623,15 @@ def build_esp() -> bytes:
         assert m_replaced == 1, f"RACE 0x{vfid:08X}: expected 1 male eye swap, got {m_replaced}"
         assert f_replaced == 1, f"RACE 0x{vfid:08X}: expected 1 female eye swap, got {f_replaced}"
 
-        # Clear ONLY bit 0x04000000 (Overlay Head Part List) in DATA@0x20
+        # Clear ONLY bit 0x04000000 (Overlay Head Part List) in DATA@0x20,
+        # replace localized 4-byte FULL/DESC IDs with plain UTF-8 strings,
+        # and align TINL/HCLF with the mortal race.
         patched_pre: list[tuple[str, bytes]] = []
         data_patched = False
+        full_patched = False
+        desc_patched = False
+        tinl_patched = False
+        has_hclf = any(t == "HCLF" for t, _ in vsubs[:vs])
         for t, v in vsubs[:vs]:
             if t == "DATA":
                 assert len(v) == 164, f"RACE 0x{vfid:08X} unexpected DATA len {len(v)}"
@@ -629,8 +643,25 @@ def build_esp() -> bytes:
                 assert (flags1 & 0x00000001) == 0
                 v = bytes(d)
                 data_patched = True
+            elif t == "FULL":
+                v = cstr(rname)
+                full_patched = True
+            elif t == "DESC":
+                v = cstr(f"{rname} Vampire")
+                desc_patched = True
+            elif t == "TINL":
+                if m_hclf is not None and not has_hclf:
+                    patched_pre.append(("HCLF", m_hclf))
+                    has_hclf = True
+                v = m_tinl
+                tinl_patched = True
             patched_pre.append((t, v))
         assert data_patched, f"RACE 0x{vfid:08X} missing DATA"
+        assert full_patched and desc_patched, f"RACE 0x{vfid:08X} missing FULL/DESC"
+        if m_hclf is not None and not has_hclf:
+            patched_pre.append(("HCLF", m_hclf))
+        if not tinl_patched:
+            patched_pre.append(("TINL", m_tinl))
 
         race_pay = b"".join(sub(t, v) for t, v in (patched_pre + patched_head + vsubs[ve:]))
         race_body += rec("RACE", vfid, race_pay, flags=vflg)
@@ -1210,11 +1241,136 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000900))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.5-husband | Clears Overlay Head Part List (0x04000000) and aligns Head Data across all 8 humanoid *RaceVampire races (eliminates double-head clipping), preserves Hair ExtraParts, deduplicates eye HDPT overrides."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.6-husband | Neutralizes VampireMorph in FemaleHeadCharGen.tri & MaleHeadCustomizations.tri, fixes plain UTF-8 FULL/DESC + TINL/HCLF on all 8 humanoid *RaceVampire races (Overlay Head Part List 0x04000000 cleared), surgical eye-only vampire transition, exact presets [0,-1,0,0], Hair ExtraPart safe, HeadDebug telemetry."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes
     return esp_bytes
+
+
+def _lz4_decompress_block(blk: bytes) -> bytes:
+    out = bytearray()
+    ip = 0
+    cl = len(blk)
+    while ip < cl:
+        tok = blk[ip]; ip += 1
+        lit = tok >> 4
+        if lit == 15:
+            while True:
+                b = blk[ip]; ip += 1
+                lit += b
+                if b != 255:
+                    break
+        out.extend(blk[ip:ip + lit]); ip += lit
+        if ip >= cl:
+            break
+        o = blk[ip] | (blk[ip + 1] << 8); ip += 2
+        ml = (tok & 0x0F) + 4
+        if ml == 19:
+            while True:
+                b = blk[ip]; ip += 1
+                ml += b
+                if b != 255:
+                    break
+        s = len(out) - o
+        for _ in range(ml):
+            out.append(out[s])
+            s += 1
+    return bytes(out)
+
+
+def _extract_bsa_files(bsa_path: Path, targets: set[str]) -> dict[str, bytes]:
+    bdata = bsa_path.read_bytes()
+    magic, ver, off, arch_flags, folder_cnt, file_cnt, tfl, tfn, fflags = struct.unpack_from("<4sIIIIIIII", bdata, 0)
+    assert magic == b"BSA\x00" and ver == 105, f"Unexpected BSA {magic!r} v{ver}"
+    pos = off
+    folders = []
+    for _ in range(folder_cnt):
+        _, fcnt, _, foff = struct.unpack_from("<QIIQ", bdata, pos)
+        pos += 24
+        folders.append((fcnt, foff))
+    all_files = []
+    for fcnt, foff in folders:
+        fp = foff - tfn
+        flen = bdata[fp]; fp += 1
+        fname = bdata[fp:fp + flen - 1].decode("latin1")
+        fp += flen
+        for _ in range(fcnt):
+            _, fsize, doff = struct.unpack_from("<QII", bdata, fp)
+            fp += 16
+            all_files.append((fname, fsize, doff))
+    fnames_raw = bdata[fp:fp + tfn].split(b"\0")
+    out_map: dict[str, bytes] = {}
+    for idx, (folder, fsize, doff) in enumerate(all_files):
+        name = fnames_raw[idx].decode("latin1") if idx < len(fnames_raw) else ""
+        full = (folder + "\\" + name).lower()
+        if full not in targets:
+            continue
+        comp = bool(arch_flags & 0x4)
+        if fsize & (1 << 30):
+            comp = not comp
+        raw = bdata[doff:doff + (fsize & 0x3FFFFFFF)]
+        if arch_flags & 0x100:
+            raw = raw[1 + raw[0]:]
+        if comp:
+            if raw[4:8] == b"\x04\x22\x4d\x18":
+                p = 8
+                flg = raw[p]; p += 2
+                if flg & 0x08:
+                    p += 8
+                p += 1
+                out = bytearray()
+                while p < len(raw):
+                    bsz = struct.unpack_from("<I", raw, p)[0]; p += 4
+                    if bsz == 0:
+                        break
+                    is_uncomp = bool(bsz & 0x80000000)
+                    bsz &= 0x7FFFFFFF
+                    blk = raw[p:p + bsz]; p += bsz
+                    if flg & 0x10:
+                        p += 4
+                    out.extend(blk if is_uncomp else _lz4_decompress_block(blk))
+                raw = bytes(out)
+            else:
+                raw = zlib.decompress(raw[4:])
+        out_map[full] = raw
+    return out_map
+
+
+def _zero_vampire_morph_tri(raw: bytes, label: str) -> bytes:
+    assert raw[:8] == b"FRTRI003", f"{label}: bad TRI header {raw[:8]!r}"
+    buf = bytearray(raw)
+    v_cnt, tri_cnt, _, _, _, uv_cnt, _, num_morphs, _, stat_verts = struct.unpack_from("<10I", buf, 8)
+    p = 64 + v_cnt * 12 + stat_verts * 12 + uv_cnt * 8 + tri_cnt * 12 + tri_cnt * 12
+    found = 0
+    for _ in range(num_morphs):
+        mlen = struct.unpack_from("<I", buf, p)[0]; p += 4
+        mname = bytes(buf[p:p + mlen]).rstrip(b"\0").decode("latin1")
+        p += mlen
+        scale_off = p; p += 4
+        deltas_off = p; p += v_cnt * 6
+        if mname == "VampireMorph":
+            struct.pack_into("<f", buf, scale_off, 0.0)
+            buf[deltas_off:deltas_off + v_cnt * 6] = bytes(v_cnt * 6)
+            found += 1
+    assert found == 1, f"{label}: expected 1 VampireMorph, found {found}"
+    assert len(buf) == len(raw), f"{label}: size changed {len(raw)} -> {len(buf)}"
+    return bytes(buf)
+
+
+def build_neutral_vampire_tris() -> None:
+    targets = {
+        r"meshes\actors\character\character assets\femaleheadchargen.tri",
+        r"meshes\actors\character\character assets\maleheadcustomizations.tri",
+    }
+    extracted = _extract_bsa_files(SKYRIM_MESHES0_BSA, targets)
+    assert set(extracted.keys()) == targets, f"Missing TRI assets in BSA: {targets - set(extracted.keys())}"
+    for rel in sorted(targets):
+        patched = _zero_vampire_morph_tri(extracted[rel], rel)
+        out_path = ROOT / "data" / rel
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_bytes(patched)
+        print(f"[OK] Neutralized VampireMorph: {out_path} ({len(patched):,} B)")
 
 
 if __name__ == "__main__":
@@ -1222,3 +1378,4 @@ if __name__ == "__main__":
     esp = build_esp()
     OUTPUT.write_bytes(esp)
     print(f"[OK] Built {OUTPUT} ({len(esp):,} B)")
+    build_neutral_vampire_tris()

@@ -601,7 +601,7 @@ Function SaveOriginalAppearance(Actor akPlayer, bool abForceRefresh = false)
         if i < saveCount
             OrigHeadParts[i] = hp
         endif
-        if hp != None
+        if hp != None && !hp.IsExtraPart()
             int hpType = hp.GetType()
             if hpType == 0
                 OrigMouth = hp
@@ -614,9 +614,7 @@ Function SaveOriginalAppearance(Actor akPlayer, bool abForceRefresh = false)
                     OrigEyes = hp
                 endif
             elseif hpType == 3
-                if hp != None
-                    OrigHair = hp
-                endif
+                OrigHair = hp
             elseif hpType == 5
                 OrigScar = hp
             elseif hpType == 6
@@ -735,6 +733,39 @@ Function ScrubDuplicateFaceAndEyeSlots(Actor akPlayer, ActorBase akBase, HeadPar
     endwhile
 EndFunction
 
+Function DumpHeadDebug(string asTag, Actor akPlayer)
+    if akPlayer == None
+        return
+    endif
+    ActorBase kb = akPlayer.GetActorBase()
+    if kb == None
+        return
+    endif
+    Debug.Trace("[AcaQ] " + asTag + " race=" + akPlayer.GetRace() + " numHP=" + kb.GetNumHeadParts() + " numOv=" + kb.GetNumOverlayHeadParts() + " tex=" + kb.GetFaceTextureSet() + " presets=" + kb.GetFacePreset(0) + "," + kb.GetFacePreset(1) + "," + kb.GetFacePreset(2) + "," + kb.GetFacePreset(3))
+    int i = 0
+    int n = kb.GetNumHeadParts()
+    while i < n
+        HeadPart hp = kb.GetNthHeadPart(i)
+        if hp != None
+            Debug.Trace("[AcaQ]   HP[" + i + "] " + hp + " name=" + hp.GetPartName() + " type=" + hp.GetType() + " extra=" + hp.IsExtraPart())
+        else
+            Debug.Trace("[AcaQ]   HP[" + i + "] None")
+        endif
+        i += 1
+    endwhile
+    int oi = 0
+    int onum = kb.GetNumOverlayHeadParts()
+    while oi < onum
+        HeadPart ohp = kb.GetNthOverlayHeadPart(oi)
+        if ohp != None
+            Debug.Trace("[AcaQ]   OV[" + oi + "] " + ohp + " name=" + ohp.GetPartName() + " type=" + ohp.GetType() + " extra=" + ohp.IsExtraPart())
+        else
+            Debug.Trace("[AcaQ]   OV[" + oi + "] None")
+        endif
+        oi += 1
+    endwhile
+EndFunction
+
 Function RestoreMortalHeadAndMorphs(Actor akPlayer, ActorBase akBase)
     if akPlayer == None || akBase == None
         return
@@ -748,7 +779,6 @@ Function RestoreMortalHeadAndMorphs(Actor akPlayer, ActorBase akBase)
         endif
         HeadPart acaHumanHead = Game.GetFormFromFile(0x0008B0, "AcalyphaAppearance.esp") as HeadPart
         bool isAcaSculpt = (OrigFace != None && (OrigFace == WitchFace || (acaHumanHead != None && OrigFace == acaHumanHead)))
-        bool isVamp = IsPlayerVampire(akPlayer)
         int m = 0
         while m < 18
             if isAcaSculpt
@@ -760,13 +790,8 @@ Function RestoreMortalHeadAndMorphs(Actor akPlayer, ActorBase akBase)
         endwhile
         int pr = 0
         while pr < 4
-            ; NordRaceVampire sets MPAV bit 0 = 1 (0xFF), so preset 0 triggers distorted morph 0!
-            ; Use -1 on sculpted Acalypha heads or when vampire preset was 0 (off on mortal NordRace).
-            if isAcaSculpt || (isVamp && OrigPresets[pr] == 0)
-                akBase.SetFacePreset(-1, pr)
-            else
-                akBase.SetFacePreset(OrigPresets[pr], pr)
-            endif
+            ; All 8 humanoid *RaceVampire races now share exact mortal MPAV; restore OrigPresets verbatim
+            akBase.SetFacePreset(OrigPresets[pr], pr)
             pr += 1
         endwhile
     endif
@@ -858,7 +883,7 @@ Function PollPlayerState(Actor akPlayer)
             int hi = 0
             while hi < hc
                 HeadPart hp = kb.GetNthHeadPart(hi)
-                if hp != None
+                if hp != None && !hp.IsExtraPart()
                     int ht = hp.GetType()
                     if ht == 1
                         curFace = hp
@@ -887,6 +912,7 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
     endif
     bBusy = true
     EnsureForms()
+    DumpHeadDebug("ApplyVamp_IN", akPlayer)
 
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase != None
@@ -895,12 +921,11 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
         HeadPart humanHead = Game.GetFormFromFile(0x0008B0, "AcalyphaAppearance.esp") as HeadPart
         HeadPart targetFace = OrigFace
         if targetFace == None
-            ; Existing vampire save loaded directly: prefer AcaPl_HeadHuman_HP or AcaPl_Head_HP if present
             int hc = kBase.GetNumHeadParts()
             int hi0 = 0
             while hi0 < hc
                 HeadPart hp0 = kBase.GetNthHeadPart(hi0)
-                if hp0 != None && (hp0 == humanHead || hp0 == WitchFace)
+                if hp0 != None && !hp0.IsExtraPart() && (hp0 == humanHead || hp0 == WitchFace)
                     targetFace = hp0
                 endif
                 hi0 += 1
@@ -925,20 +950,41 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
             targetHair = WitchHair
         endif
 
-        RestoreMortalHeadAndMorphs(akPlayer, kBase)
-        if targetFace != None
-            SetSingleHeadPartByType(akPlayer, kBase, 1, targetFace)
-            ReplaceAllVampireAndVanillaHeads(akPlayer, targetFace)
-        endif
-        if targetMouth != None
-            SetSingleHeadPartByType(akPlayer, kBase, 0, targetMouth)
-            ReplaceBeastAndDefaultMouths(akPlayer, targetMouth)
-        endif
-        if targetBrows != None
-            SetSingleHeadPartByType(akPlayer, kBase, 6, targetBrows)
-        endif
-        if targetHair != None
-            SetSingleHeadPartByType(akPlayer, kBase, 3, targetHair)
+        ; Check whether kBase already has a clean single face slot (no Dawnguard vampire head, no duplicate face)
+        int faceCount = 0
+        HeadPart curFace = None
+        bool hasVampHead = false
+        int fchk = 0
+        int fnum = kBase.GetNumHeadParts()
+        while fchk < fnum
+            HeadPart fhp = kBase.GetNthHeadPart(fchk)
+            if fhp != None && !fhp.IsExtraPart() && fhp.GetType() == 1
+                faceCount += 1
+                curFace = fhp
+                if IsDawnguardVampireHead(fhp)
+                    hasVampHead = true
+                endif
+            endif
+            fchk += 1
+        endwhile
+        bool needFaceFix = hasVampHead || (faceCount != 1) || (targetFace != None && curFace != targetFace)
+
+        if needFaceFix
+            RestoreMortalHeadAndMorphs(akPlayer, kBase)
+            if targetFace != None
+                SetSingleHeadPartByType(akPlayer, kBase, 1, targetFace)
+                ReplaceAllVampireAndVanillaHeads(akPlayer, targetFace)
+            endif
+            if targetMouth != None
+                SetSingleHeadPartByType(akPlayer, kBase, 0, targetMouth)
+                ReplaceBeastAndDefaultMouths(akPlayer, targetMouth)
+            endif
+            if targetBrows != None
+                SetSingleHeadPartByType(akPlayer, kBase, 6, targetBrows)
+            endif
+            if targetHair != None
+                SetSingleHeadPartByType(akPlayer, kBase, 3, targetHair)
+            endif
         endif
 
         HeadPart vampEyes = VampireEyesRedF
@@ -950,11 +996,19 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
             ReplaceVanillaVampireEyes(akPlayer, vampEyes)
         endif
 
-        ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, targetFace, vampEyes)
+        if needFaceFix
+            ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, targetFace, vampEyes)
+        else
+            ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, None, vampEyes)
+        endif
         int paleARGB = ComputeVampirePaleARGB()
         ApplyNativeSkinTone(akPlayer, paleARGB)
         Game.UpdateTintMaskColors()
-        ReplaceOverlayHeadParts(akPlayer, kBase, targetMouth, targetFace, vampEyes)
+        if needFaceFix
+            ReplaceOverlayHeadParts(akPlayer, kBase, targetMouth, targetFace, vampEyes)
+        else
+            ReplaceOverlayHeadParts(akPlayer, kBase, None, None, vampEyes)
+        endif
         Game.UpdateHairColor()
         akPlayer.QueueNiNodeUpdate()
 
@@ -962,23 +1016,19 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
         if OrigHeadTex != None
             kBase.SetFaceTextureSet(OrigHeadTex)
         endif
-        if targetFace != None
+        if needFaceFix && targetFace != None
             ReplaceAllVampireAndVanillaHeads(akPlayer, targetFace)
         endif
-        if targetMouth != None
+        if needFaceFix && targetMouth != None
             ReplaceBeastAndDefaultMouths(akPlayer, targetMouth)
-        endif
-        if targetHair != None
-            akPlayer.ChangeHeadPart(targetHair)
         endif
         if vampEyes != None
             ReplaceVanillaVampireEyes(akPlayer, vampEyes)
         endif
-        ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, targetFace, vampEyes)
-        ReplaceOverlayHeadParts(akPlayer, kBase, targetMouth, targetFace, vampEyes)
         Game.UpdateTintMaskColors()
     endif
 
+    DumpHeadDebug("ApplyVamp_OUT", akPlayer)
     LastObservedRace = akPlayer.GetRace()
     bInitObservedRace = true
     bWasVampire = true
@@ -1180,16 +1230,16 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
             kBase.SetFaceTextureSet(WitchHeadTex)
         endif
 
-        ; Reset all 18 race face morph sliders and disable ALL 4 presets (-1) so NordRaceVampire MPAV=0xFF never triggers morph 0
+        ; Reset all 18 race face morph sliders and set exact Acalypha preset indices [0, -1, 0, 0]
         int m = 0
         while m < 18
             kBase.SetFaceMorph(0.0, m)
             m += 1
         endwhile
-        kBase.SetFacePreset(-1, 0)
+        kBase.SetFacePreset(0, 0)
         kBase.SetFacePreset(-1, 1)
-        kBase.SetFacePreset(-1, 2)
-        kBase.SetFacePreset(-1, 3)
+        kBase.SetFacePreset(0, 2)
+        kBase.SetFacePreset(0, 3)
 
         ; Strictly deduplicate EVERY HeadPart type (eliminates double faces & Argonian/Khajiit horns/snouts)
         SetSingleHeadPartByType(akPlayer, kBase, 0, WitchMouth)
@@ -1248,6 +1298,7 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         Game.UpdateTintMaskColors()
     endif
 
+    DumpHeadDebug("ApplyWitch_OUT", akPlayer)
     LastObservedRace = akPlayer.GetRace()
     bInitObservedRace = true
     bWasVampire = bIsVamp
@@ -1389,6 +1440,7 @@ Function ApplyNormalForm(Actor akPlayer)
     endif
     EnsureHumanSkinIfHumanPreset(akPlayer)
 
+    DumpHeadDebug("ApplyNormal_OUT", akPlayer)
     LastObservedRace = akPlayer.GetRace()
     bInitObservedRace = true
     bWasVampire = bIsVamp

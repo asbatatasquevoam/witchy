@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fomod>
-  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.5-husband</Name>
+  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.6-husband</Name>
   <Author>asbatatasquevoam</Author>
-  <Version>0.6.5-husband</Version>
+  <Version>0.6.6-husband</Version>
   <Website>https://github.com/asbatatasquevoam/witchy/tree/husband</Website>
-  <Description>Mod 4 (Requires Mods 1, 2 &amp; 3): Clears Overlay Head Part List (0x04000000) and aligns mortal Head Data across all 8 humanoid *RaceVampire races (eliminates double-head face clipping), preserves Hair ExtraParts, deduplicates eye HDPT overrides (EyesFemale/Male.nif + Eye 128 Quirk_Eyes_Red), OnUpdate(1.5) race polling, zero-CTD native SkinTone, Werewolf/VL safe, Hunger + Devour Soul Gem.</Description>
+  <Description>Mod 4 (Requires Mods 1, 2 &amp; 3): Neutralizes VampireMorph in FemaleHeadCharGen.tri and MaleHeadCustomizations.tri (stops vampire cheek/mouth/chin pinching), fixes plain UTF-8 FULL/DESC + TINL/HCLF on all 8 humanoid *RaceVampire races (Overlay Head Part List 0x04000000 cleared), restores exact presets [0,-1,0,0], surgical eye-only vampire update, Hair ExtraPart safe, HeadDebug telemetry, zero-CTD native SkinTone, Hunger + Devour Soul Gem.</Description>
 </fomod>
