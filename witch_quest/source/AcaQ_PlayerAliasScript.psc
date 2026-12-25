@@ -6,8 +6,14 @@ FormList Property WitchArmorsList Auto
 FormList Property WitchSpellsList Auto
 FormList Property WitchWeaponsList Auto
 
-Event OnInit()
+Function RegisterListeners()
     RegisterForMenu("RaceSexMenu")
+    RegisterForUpdate(5.0)
+    RegisterForUpdateGameTime(1.0)
+EndFunction
+
+Event OnInit()
+    RegisterListeners()
     Actor p = GetActorReference()
     if MainQuest != None && p != None
         MainQuest.EnforceNormalFormLoadCheck(p)
@@ -15,10 +21,32 @@ Event OnInit()
 EndEvent
 
 Event OnPlayerLoadGame()
-    RegisterForMenu("RaceSexMenu")
+    RegisterListeners()
     Actor p = GetActorReference()
     if MainQuest != None && p != None
         MainQuest.EnforceNormalFormLoadCheck(p)
+    endif
+EndEvent
+
+Event OnUpdate()
+    Actor p = GetActorReference()
+    if MainQuest != None && p != None
+        MainQuest.CheckSacrosanctBloodFeed(p)
+        MainQuest.SnapshotSurvivalHunger(p)
+    endif
+EndEvent
+
+Event OnUpdateGameTime()
+    Actor p = GetActorReference()
+    if MainQuest != None && p != None
+        MainQuest.TickHunger(p)
+    endif
+EndEvent
+
+Event OnRaceSwitchComplete()
+    Actor p = GetActorReference()
+    if MainQuest != None && p != None
+        MainQuest.HandleRaceSwitchComplete(p)
     endif
 EndEvent
 
@@ -31,16 +59,41 @@ Event OnMenuOpen(string MenuName)
     endif
 EndEvent
 
+Event OnMenuClose(string MenuName)
+    if MenuName == "RaceSexMenu"
+        Actor p = GetActorReference()
+        if MainQuest != None && p != None
+            MainQuest.HandleRaceMenuClosed(p)
+        endif
+    endif
+EndEvent
+
 Event OnObjectEquipped(Form akBaseObject, ObjectReference akReference)
     if akBaseObject == None || AcaQ_IsWitchForm == None
-        return
-    endif
-    if AcaQ_IsWitchForm.GetValue() >= 1.0
         return
     endif
 
     Actor p = GetActorReference()
     if p == None
+        return
+    endif
+
+    ; Handle food & blood potions regardless of Witch vs Normal Form
+    if MainQuest != None && (akBaseObject as Potion) != None
+        Keyword kwFood = Game.GetFormFromFile(0x0008CDEA, "Skyrim.esm") as Keyword ; VendorItemFood
+        Keyword kwRaw = Game.GetFormFromFile(0x000A0E56, "Skyrim.esm") as Keyword  ; VendorItemFoodRaw
+        bool isFood = (kwFood != None && akBaseObject.HasKeyword(kwFood)) || (kwRaw != None && akBaseObject.HasKeyword(kwRaw))
+        if isFood
+            MainQuest.HandleFoodConsumed(p, akBaseObject)
+        elseif MainQuest.IsPlayerVampire(p)
+            ; Blood potions (Dawnguard / Sacrosanct) increment Necks Bitten via PlayerVampireQuest.VampireFeed
+            Utility.Wait(0.5)
+            MainQuest.CheckSacrosanctBloodFeed(p)
+        endif
+        return
+    endif
+
+    if AcaQ_IsWitchForm.GetValue() >= 1.0
         return
     endif
 

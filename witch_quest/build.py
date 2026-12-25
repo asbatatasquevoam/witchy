@@ -45,9 +45,26 @@ FID_FLST_WEAPONS    = 0x06000805
 FID_CLFM_WITCHSKIN  = 0x06000806
 FID_CLFM_ORIGSKIN   = 0x06000807
 FID_CLFM_WITCHHAIR  = 0x06000808
+FID_CLFM_VAMPPALE   = 0x06000809
+FID_GLOB_HUNGER     = 0x0600080A
 
 FID_MGEF_TOGGLE     = 0x06000810
 FID_SPEL_TOGGLE     = 0x06000811
+FID_MGEF_DEVOUR     = 0x06000812
+FID_SPEL_DEVOUR     = 0x06000813
+FID_MGEF_HMAG_BUFF  = 0x06000814
+FID_MGEF_HSTM_BUFF  = 0x06000815
+FID_MGEF_HMAG_DEBF  = 0x06000816
+FID_MGEF_HSTM_DEBF  = 0x06000817
+FID_SPEL_HUNGER_0   = 0x06000818
+FID_SPEL_HUNGER_2   = 0x06000819
+FID_SPEL_HUNGER_3   = 0x0600081A
+FID_SPEL_HUNGER_4   = 0x0600081B
+
+FID_TXST_VAMPEYE    = 0x06000860
+FID_HDPT_VAMPEYE_F  = 0x06000861
+FID_HDPT_VAMPEYE_M  = 0x06000862
+FID_MESG_DEVOUR     = 0x06000870
 
 FID_BOOK_TORN       = 0x06000820
 FID_BOOK_GRIMOIRE   = 0x06000821
@@ -126,7 +143,11 @@ SKY_NOSCAR_HP       = 0x000EC1B2  # MarksFemaleHumanoid00NoGash
 SKY_NOBEARD_HP      = 0x000F5009  # HumanBeard00NoBeard (empty PNAM=4 HDPT)
 SKY_VOICE_EQUP      = 0x00025BEE
 SKY_MGEF_TEMPLATE   = 0x00092C45  # WerewolfChangeEffect (clean Script MGEF)
+SKY_MGEF_RECOV_TMPL = 0x000E5F52  # doomStaminaRecoveryEffect (PeakValueModifier AV=157)
+SKY_MGEF_DMGR_TMPL  = 0x000A1A45  # AbDamageMagickaRate (ValueModifier Detrimental AV=156)
+SKY_SPEL_AB_TMPL    = 0x000E5F51  # doomAtronachAbility (type=4 Ability)
 SKY_SPEL_LP_TMPL    = 0x000AA01D  # PowerKhajiitNightEye (Lesser Power)
+SKY_FLST_HUMANOID   = 0x000A803F  # HeadPartsAllRacesMinusBeast (includes all vampire races)
 SKY_BOOK_TMPL       = 0x000B3236  # MGRitual02Book1
 SKY_NOTE_TMPL       = 0x000DDFB6  # dunPOIWitchNote
 SKY_STAT_CIRCLE     = 0x000D7BA1  # MiddenSummonCircle01
@@ -309,14 +330,16 @@ def build_esp() -> bytes:
         SKYRIM_ESM,
         {"NPC_", "MGEF", "SPEL", "BOOK", "CELL", "WRLD"},
         {
-            SKY_PLAYER_NPC, SKY_MGEF_TEMPLATE, SKY_SPEL_LP_TMPL,
+            SKY_PLAYER_NPC, SKY_MGEF_TEMPLATE, SKY_MGEF_RECOV_TMPL,
+            SKY_MGEF_DMGR_TMPL, SKY_SPEL_AB_TMPL, SKY_SPEL_LP_TMPL,
             SKY_BOOK_TMPL, SKY_NOTE_TMPL,
             SKY_CELL_ANISE, SKY_CELL_GLENMORIL, SKY_WRLD_TAMRIEL,
             SKY_CELL_TAM_PERS, SKY_CELL_APPR_MARSH,
         },
     )
     for req in (
-        SKY_PLAYER_NPC, SKY_MGEF_TEMPLATE, SKY_SPEL_LP_TMPL,
+        SKY_PLAYER_NPC, SKY_MGEF_TEMPLATE, SKY_MGEF_RECOV_TMPL,
+        SKY_MGEF_DMGR_TMPL, SKY_SPEL_AB_TMPL, SKY_SPEL_LP_TMPL,
         SKY_BOOK_TMPL, SKY_NOTE_TMPL,
         SKY_CELL_ANISE, SKY_CELL_GLENMORIL, SKY_WRLD_TAMRIEL,
         SKY_CELL_TAM_PERS, SKY_CELL_APPR_MARSH,
@@ -340,9 +363,10 @@ def build_esp() -> bytes:
     glob_body = (
         rec("GLOB", FID_GLOB_TIER, sub("EDID", cstr("AcaQ_UnlockTier")) + sub("FNAM", b"f") + sub("FLTV", struct.pack("<f", 0.0)))
         + rec("GLOB", FID_GLOB_ISWITCH, sub("EDID", cstr("AcaQ_IsWitchForm")) + sub("FNAM", b"f") + sub("FLTV", struct.pack("<f", 0.0)))
+        + rec("GLOB", FID_GLOB_HUNGER, sub("EDID", cstr("AcaQ_HungerValue")) + sub("FNAM", b"f") + sub("FLTV", struct.pack("<f", 0.0)))
     )
 
-    # CLFM records (exact Acalypha porcelain RGB(148, 186, 209) + saved original skin slot + Witch jet-black hair RGB(0, 0, 0))
+    # CLFM records (exact Acalypha porcelain RGB(148, 186, 209) + saved original skin slot + Witch jet-black hair + Vampire pale skin)
     clfm_body = (
         rec(
             "CLFM",
@@ -368,6 +392,27 @@ def build_esp() -> bytes:
             + sub("CNAM", bytes([0, 0, 0, 0]))
             + sub("FNAM", struct.pack("<I", 0)),
         )
+        + rec(
+            "CLFM",
+            FID_CLFM_VAMPPALE,
+            sub("EDID", cstr("AcaQ_VampirePaleColor"))
+            + sub("FULL", cstr("Vampire Pale Skin"))
+            + sub("CNAM", bytes([218, 222, 228, 0]))
+            + sub("FNAM", struct.pack("<I", 0)),
+        )
+    )
+
+    # TXST for Vampire Eye 128 (Quirk_Eyes_Red textures — zero hard master dependency on Quirk Eyes.esp)
+    txst_body = rec(
+        "TXST",
+        FID_TXST_VAMPEYE,
+        sub("EDID", cstr("AcaQ_VampireEyesRed_TXST"))
+        + sub("OBND", bytes(12))
+        + sub("TX00", cstr("Quirk\\Eyes\\32_Red.dds"))
+        + sub("TX01", cstr("Actors\\Character\\Eyes\\EyeBrown_n.dds"))
+        + sub("TX02", cstr("Actors\\Character\\Eyes\\EyeEnvironmentMask_M.dds"))
+        + sub("TX05", cstr("Cubemaps\\EyeCubeMap.dds"))
+        + sub("DNAM", b"\x00\x00"),
     )
 
     # FLST
@@ -377,7 +422,7 @@ def build_esp() -> bytes:
         + rec("FLST", FID_FLST_WEAPONS, sub("EDID", cstr("AcaQ_WitchWeaponsList")) + sub("LNAM", struct.pack("<I", M3_WEAP_STAFF)))
     )
 
-    # HDPT overrides (hide Playable bit 0x01 in RaceMenu)
+    # HDPT overrides (hide Playable bit 0x01 in RaceMenu) + non-playable Vampire Eye 128 HDPTs (Quirk_Eyes_Red)
     hdpt_body = bytearray()
     for fid in M1_HIDE_HDPTS:
         _, flg, subs = m1_hdpts[fid]
@@ -389,6 +434,40 @@ def build_esp() -> bytes:
                 v = struct.pack("<I", remap_fid(struct.unpack("<I", v)[0], 0x03))
             out += sub(t, v)
         hdpt_body += rec("HDPT", fid, bytes(out), flags=flg)
+
+    eye_modt = struct.pack("<III", 2, 0, 0)
+    hdpt_body += rec(
+        "HDPT",
+        FID_HDPT_VAMPEYE_F,
+        sub("EDID", cstr("AcaQ_VampireEyesRedF_HP"))
+        + sub("FULL", cstr("Vampire Red Eyes"))
+        + sub("MODL", cstr("Actors\\Character\\Character Assets\\EyesFemale.nif"))
+        + sub("MODT", eye_modt)
+        + sub("DATA", b"\x04")  # Female, NOT playable in RaceMenu (applied automatically for vampirism)
+        + sub("PNAM", struct.pack("<I", 2))
+        + sub("NAM0", struct.pack("<I", 1))
+        + sub("NAM1", cstr("Actors\\Character\\Character Assets\\EyesFemale.tri"))
+        + sub("NAM0", struct.pack("<I", 2))
+        + sub("NAM1", cstr("Actors\\Character\\Character Assets\\EyesFemaleChargen.tri"))
+        + sub("TNAM", struct.pack("<I", FID_TXST_VAMPEYE))
+        + sub("RNAM", struct.pack("<I", SKY_FLST_HUMANOID)),
+    )
+    hdpt_body += rec(
+        "HDPT",
+        FID_HDPT_VAMPEYE_M,
+        sub("EDID", cstr("AcaQ_VampireEyesRedM_HP"))
+        + sub("FULL", cstr("Vampire Red Eyes"))
+        + sub("MODL", cstr("Actors\\Character\\Character Assets\\EyesMale.nif"))
+        + sub("MODT", eye_modt)
+        + sub("DATA", b"\x02")  # Male, NOT playable in RaceMenu
+        + sub("PNAM", struct.pack("<I", 2))
+        + sub("NAM0", struct.pack("<I", 1))
+        + sub("NAM1", cstr("Actors\\Character\\Character Assets\\EyesMale.tri"))
+        + sub("NAM0", struct.pack("<I", 2))
+        + sub("NAM1", cstr("Actors\\Character\\Character Assets\\EyesMaleCharGen.tri"))
+        + sub("TNAM", struct.pack("<I", FID_TXST_VAMPEYE))
+        + sub("RNAM", struct.pack("<I", SKY_FLST_HUMANOID)),
+    )
 
     # NPC_ override: Player starts with AcaPl_HumanSkin_ARMO (clean 4K human body, clawless hands; vanilla male/beast bodies intact)
     _, pflg, psubs = sky_recs[SKY_PLAYER_NPC]
@@ -448,9 +527,71 @@ def build_esp() -> bytes:
         + sub("DATA", bytes(mg_data))
         + sub("DNAM", cstr("Shift between your mortal guise and the bound Aspect of the Witch."))
     )
-    mgef_body = rec("MGEF", FID_MGEF_TOGGLE, mgef_pay)
+    mgef_body = bytearray(rec("MGEF", FID_MGEF_TOGGLE, mgef_pay))
 
-    # SPEL overrides (3 Mod 3 spells gated by AcaQ_IsWitchForm == 1.0) + Aspect of the Witch Lesser Power
+    # MGEF for Devour Soul Gem Lesser Power (same clean Script template as AspectToggle)
+    dev_mgef_pay = (
+        sub("EDID", cstr("AcaQ_DevourSoulGemMGEF"))
+        + sub("VMAD", vmad_simple("AcaQ_DevourSoulGemScript", [vmad_prop_obj("MainQuest", FID_QUST_MAIN)]))
+        + sub("FULL", cstr("Devour Soul Gem"))
+        + sub("MDOB", struct.pack("<I", 0x000435A5))
+        + sub("DATA", bytes(mg_data))
+        + sub("DNAM", cstr("Consume a filled Soul Gem from your pack to sate your hunger and restore Magicka."))
+    )
+    mgef_body += rec("MGEF", FID_MGEF_DEVOUR, dev_mgef_pay)
+
+    # Hunger Ability MGEFs (verified offsets from Skyrim.esm)
+    recov_raw = bytearray(dict(sky_recs[SKY_MGEF_RECOV_TMPL][2])["DATA"])
+    assert len(recov_raw) == 152
+    assert struct.unpack_from("<I", recov_raw, 0)[0] == 0x00200802
+    assert struct.unpack_from("<II", recov_raw, 64) == (34, 157)
+
+    dmgr_raw = bytearray(dict(sky_recs[SKY_MGEF_DMGR_TMPL][2])["DATA"])
+    assert len(dmgr_raw) == 152
+    assert struct.unpack_from("<I", dmgr_raw, 0)[0] == 0x00208806
+    assert struct.unpack_from("<II", dmgr_raw, 64) == (0, 156)
+
+    def make_av_mgef(fid: int, edid: str, full: str, dnam: str, tmpl: bytearray, av: int, detrimental: bool) -> bytes:
+        d = bytearray(tmpl)
+        flags = struct.unpack_from("<I", d, 0)[0]
+        flags &= ~0x00008000  # clear HideInUI so player sees hunger state in Active Effects
+        if detrimental:
+            flags |= 0x00000004
+        else:
+            flags &= ~0x00000004
+        struct.pack_into("<I", d, 0, flags)
+        struct.pack_into("<I", d, 68, av)
+        struct.pack_into("<I", d, 32, 0)  # no hit shader
+        struct.pack_into("<I", d, 92, 0)  # no hit effect art
+        return rec(
+            "MGEF",
+            fid,
+            sub("EDID", cstr(edid))
+            + sub("FULL", cstr(full))
+            + sub("MDOB", struct.pack("<I", 0x000435A5))
+            + sub("DATA", bytes(d))
+            + sub("DNAM", cstr(dnam)),
+        )
+
+    mgef_body += make_av_mgef(
+        FID_MGEF_HMAG_BUFF, "AcaQ_HungerMagRegenBuffMGEF", "Satiated (Magicka)",
+        "Well fed. Magicka regenerates <mag>% faster.", recov_raw, 156, False,
+    )
+    mgef_body += make_av_mgef(
+        FID_MGEF_HSTM_BUFF, "AcaQ_HungerStamRegenBuffMGEF", "Satiated (Stamina)",
+        "Well fed. Stamina regenerates <mag>% faster.", recov_raw, 157, False,
+    )
+    mgef_body += make_av_mgef(
+        FID_MGEF_HMAG_DEBF, "AcaQ_HungerMagRegenDebuffMGEF", "Hunger (Magicka)",
+        "Hunger slows Magicka regeneration by <mag>%.", dmgr_raw, 156, True,
+    )
+    mgef_body += make_av_mgef(
+        FID_MGEF_HSTM_DEBF, "AcaQ_HungerStamRegenDebuffMGEF", "Hunger (Stamina)",
+        "Hunger slows Stamina regeneration by <mag>%.", dmgr_raw, 157, True,
+    )
+    mgef_body = bytes(mgef_body)
+
+    # SPEL overrides (3 Mod 3 spells gated by AcaQ_IsWitchForm == 1.0) + Lesser Powers + Hunger Abilities
     spel_body = bytearray()
     _, _, lp_tmpl = sky_recs[SKY_SPEL_LP_TMPL]
     lp_dict = dict(lp_tmpl)
@@ -469,6 +610,93 @@ def build_esp() -> bytes:
         + sub("EFIT", struct.pack("<fII", 0.0, 0, 0))
     )
     spel_body += rec("SPEL", FID_SPEL_TOGGLE, lp_pay)
+
+    dev_pay = (
+        sub("EDID", cstr("AcaQ_DevourSoulGem"))
+        + sub("OBND", lp_dict["OBND"])
+        + sub("FULL", cstr("Devour Soul Gem"))
+        + sub("MDOB", lp_dict["MDOB"])
+        + sub("ETYP", struct.pack("<I", SKY_VOICE_EQUP))
+        + sub("DESC", cstr("Consume a filled Soul Gem to sate your hunger and draw arcane energy. Works for Witches and Vampire-Witches alike."))
+        + sub("SPIT", bytes(lp_spit))
+        + sub("EFID", struct.pack("<I", FID_MGEF_DEVOUR))
+        + sub("EFIT", struct.pack("<fII", 0.0, 0, 0))
+    )
+    spel_body += rec("SPEL", FID_SPEL_DEVOUR, dev_pay)
+
+    # Hunger Ability spells (type=4 Ability, castType=0 ConstantEffect, delivery=0 Self)
+    _, _, ab_tmpl = sky_recs[SKY_SPEL_AB_TMPL]
+    ab_dict = dict(ab_tmpl)
+    ab_spit = bytearray(ab_dict["SPIT"])
+    assert len(ab_spit) == 36
+    assert struct.unpack_from("<I", ab_spit, 8)[0] == 4, "Expected Ability type=4"
+    struct.pack_into("<IIIfIIIII", ab_spit, 0, 0, 0, 4, 0.0, 0, 0, 0, 0, 0)
+
+    def make_hunger_ab(fid: int, edid: str, full: str, desc: str, mgef_mag: int, mgef_stm: int, mag: float) -> bytes:
+        return rec(
+            "SPEL",
+            fid,
+            sub("EDID", cstr(edid))
+            + sub("OBND", ab_dict["OBND"])
+            + sub("FULL", cstr(full))
+            + sub("MDOB", ab_dict["MDOB"])
+            + sub("ETYP", ab_dict["ETYP"])
+            + sub("DESC", cstr(desc))
+            + sub("SPIT", bytes(ab_spit))
+            + sub("EFID", struct.pack("<I", mgef_mag))
+            + sub("EFIT", struct.pack("<fII", mag, 0, 0))
+            + sub("EFID", struct.pack("<I", mgef_stm))
+            + sub("EFIT", struct.pack("<fII", mag, 0, 0)),
+        )
+
+    spel_body += make_hunger_ab(
+        FID_SPEL_HUNGER_0, "AcaQ_HungerStage0_Ab", "Satiated",
+        "Your hunger is sated. Magicka and Stamina regenerate faster.",
+        FID_MGEF_HMAG_BUFF, FID_MGEF_HSTM_BUFF, 10.0,
+    )
+    spel_body += make_hunger_ab(
+        FID_SPEL_HUNGER_2, "AcaQ_HungerStage2_Ab", "Hungry",
+        "You are hungry. Devour a filled Soul Gem or feed on blood.",
+        FID_MGEF_HMAG_DEBF, FID_MGEF_HSTM_DEBF, 15.0,
+    )
+    spel_body += make_hunger_ab(
+        FID_SPEL_HUNGER_3, "AcaQ_HungerStage3_Ab", "Famished",
+        "You are famished. Your reserves recover much more slowly.",
+        FID_MGEF_HMAG_DEBF, FID_MGEF_HSTM_DEBF, 30.0,
+    )
+    spel_body += make_hunger_ab(
+        FID_SPEL_HUNGER_4, "AcaQ_HungerStage4_Ab", "Starving",
+        "You are starving! Feed on blood or devour a filled Soul Gem soon.",
+        FID_MGEF_HMAG_DEBF, FID_MGEF_HSTM_DEBF, 50.0,
+    )
+
+    # MESG: Devour Soul Gem interactive menu
+    mesg_desc = (
+        "Hunger: %.0f / 100\n\n"
+        "Filled Soul Gems in pack:\n"
+        "Petty: %.0f  |  Lesser: %.0f  |  Common: %.0f\n"
+        "Greater: %.0f  |  Grand: %.0f  |  Black: %.0f\n\n"
+        "Choose a filled Soul Gem to devour:"
+    )
+    mesg_buttons = (
+        "Petty Soul Gem (-15 Hunger)",
+        "Lesser Soul Gem (-25 Hunger)",
+        "Common Soul Gem (-40 Hunger)",
+        "Greater Soul Gem (-60 Hunger)",
+        "Grand Soul Gem (-85 Hunger)",
+        "Black Soul Gem (-100 Hunger)",
+        "Cancel",
+    )
+    mesg_body = rec(
+        "MESG",
+        FID_MESG_DEVOUR,
+        sub("EDID", cstr("AcaQ_DevourSoulGem_MESG"))
+        + sub("DESC", cstr(mesg_desc))
+        + sub("FULL", cstr("Devour Soul Gem"))
+        + sub("INAM", struct.pack("<I", 0))
+        + sub("DNAM", struct.pack("<I", 1))
+        + b"".join(sub("ITXT", cstr(btn)) for btn in mesg_buttons),
+    )
 
     gate_cond = ctda_get_global(FID_GLOB_ISWITCH, 0x00, 1.0)
     for src_fid in (0x0300C8C5, 0x0300F099, 0x03011836):
@@ -634,6 +862,16 @@ def build_esp() -> bytes:
         vmad_prop_obj("WitchHairColor", FID_CLFM_WITCHHAIR),
         vmad_prop_obj("WitchSkinColor", FID_CLFM_WITCHSKIN),
         vmad_prop_obj("SavedOrigSkinColor", FID_CLFM_ORIGSKIN),
+        vmad_prop_obj("VampirePaleColor", FID_CLFM_VAMPPALE),
+        vmad_prop_obj("VampireEyesRedF", FID_HDPT_VAMPEYE_F),
+        vmad_prop_obj("VampireEyesRedM", FID_HDPT_VAMPEYE_M),
+        vmad_prop_obj("AcaQ_HungerValue", FID_GLOB_HUNGER),
+        vmad_prop_obj("DevourSoulGemSpell", FID_SPEL_DEVOUR),
+        vmad_prop_obj("DevourSoulGemMenu", FID_MESG_DEVOUR),
+        vmad_prop_obj("HungerAbStage0", FID_SPEL_HUNGER_0),
+        vmad_prop_obj("HungerAbStage2", FID_SPEL_HUNGER_2),
+        vmad_prop_obj("HungerAbStage3", FID_SPEL_HUNGER_3),
+        vmad_prop_obj("HungerAbStage4", FID_SPEL_HUNGER_4),
         vmad_prop_obj("AspectToggleSpell", FID_SPEL_TOGGLE),
         vmad_prop_obj("WitchArmorsList", FID_FLST_ARMORS),
         vmad_prop_obj("WitchSpellsList", FID_FLST_SPELLS),
@@ -787,6 +1025,7 @@ def build_esp() -> bytes:
     print("[4/4] Assembling TES4 header and top-level GRUPs...")
     top_groups = [
         (b"GLOB", glob_body),
+        (b"TXST", txst_body),
         (b"MGEF", mgef_body),
         (b"SPEL", bytes(spel_body)),
         (b"ACTI", acti_body),
@@ -799,6 +1038,7 @@ def build_esp() -> bytes:
         (b"COBJ", bytes(cobj_body)),
         (b"FLST", flst_body),
         (b"CLFM", clfm_body),
+        (b"MESG", mesg_body),
     ]
     groups_bytes = b"".join(grup(lbl, body, gtype=0) for lbl, body in top_groups)
 
@@ -820,9 +1060,9 @@ def build_esp() -> bytes:
     total_entries = count_entries(groups_bytes)
     masters_bytes = b"".join(sub("MAST", cstr(m)) + sub("DATA", bytes(8)) for m in MASTERS)
     header = (
-        sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000860))
+        sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000900))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.5.9-husband | Human presets (Witch - Human & Witch Human Fixed) unlocked pre-quest; Witch Form, glowing eyes, Mod 2 outfits & Mod 3 spells quest-gated."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.0-husband | Vampirism/Sacrosanct coexistence (Eye 128 + pale skin), Werewolf/VL safe, Hunger system + Devour Soul Gem, vampire food block, Survival Mode bridge."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes

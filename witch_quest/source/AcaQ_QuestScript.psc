@@ -2,6 +2,7 @@ Scriptname AcaQ_QuestScript extends Quest
 
 GlobalVariable Property AcaQ_UnlockTier Auto
 GlobalVariable Property AcaQ_IsWitchForm Auto
+GlobalVariable Property AcaQ_HungerValue Auto
 
 Armor Property WitchSkin Auto
 Race Property WitchRace Auto
@@ -16,8 +17,18 @@ TextureSet Property WitchHeadTex Auto
 ColorForm Property WitchHairColor Auto
 ColorForm Property WitchSkinColor Auto
 ColorForm Property SavedOrigSkinColor Auto
+ColorForm Property VampirePaleColor Auto
+HeadPart Property VampireEyesRedF Auto
+HeadPart Property VampireEyesRedM Auto
 
 Spell Property AspectToggleSpell Auto
+Spell Property DevourSoulGemSpell Auto
+Message Property DevourSoulGemMenu Auto
+Spell Property HungerAbStage0 Auto
+Spell Property HungerAbStage2 Auto
+Spell Property HungerAbStage3 Auto
+Spell Property HungerAbStage4 Auto
+
 FormList Property WitchArmorsList Auto
 FormList Property WitchSpellsList Auto
 FormList Property WitchWeaponsList Auto
@@ -43,8 +54,13 @@ bool bSavedRaceSex = false
 bool bSavedFaceDetails = false
 bool bSavedSkinTint0 = false
 bool bBusy = false
+bool bWasVampire = false
+bool bClearedSkinForThirdPartyBeast = false
+bool bInitHungerTime = false
+bool bInitNecks = false
 
 Race OrigRace
+Race OrigMortalRace
 int OrigSex = 1
 float OrigWeight = 0.0
 Armor OrigSkin
@@ -63,6 +79,15 @@ int OrigHeadPartCount = 0
 float[] OrigMorphs
 int[] OrigPresets
 
+float LastHungerGameDays = 0.0
+int LastNecksBitten = 0
+int LastHungerStage = -1
+float LastFoodMsgRealTime = -100.0
+float LastSurvHunger = -1.0
+
+; ---------------------------------------------------------------------------
+; Form hydration & safe fallbacks (ensures existing saves always work)
+; ---------------------------------------------------------------------------
 Function EnsureForms()
     if WitchRace == None
         WitchRace = Game.GetFormFromFile(0x00013746, "Skyrim.esm") as Race
@@ -114,6 +139,233 @@ Function EnsureForms()
     if SavedOrigSkinColor == None
         SavedOrigSkinColor = Game.GetFormFromFile(0x000807, "AcalyphaWitchQuest.esp") as ColorForm
     endif
+    if VampirePaleColor == None
+        VampirePaleColor = Game.GetFormFromFile(0x000809, "AcalyphaWitchQuest.esp") as ColorForm
+    endif
+    if VampireEyesRedF == None
+        VampireEyesRedF = Game.GetFormFromFile(0x000861, "AcalyphaWitchQuest.esp") as HeadPart
+    endif
+    if VampireEyesRedM == None
+        VampireEyesRedM = Game.GetFormFromFile(0x000862, "AcalyphaWitchQuest.esp") as HeadPart
+    endif
+    if AcaQ_HungerValue == None
+        AcaQ_HungerValue = Game.GetFormFromFile(0x00080A, "AcalyphaWitchQuest.esp") as GlobalVariable
+    endif
+    if DevourSoulGemSpell == None
+        DevourSoulGemSpell = Game.GetFormFromFile(0x000813, "AcalyphaWitchQuest.esp") as Spell
+    endif
+    if DevourSoulGemMenu == None
+        DevourSoulGemMenu = Game.GetFormFromFile(0x000870, "AcalyphaWitchQuest.esp") as Message
+    endif
+    if HungerAbStage0 == None
+        HungerAbStage0 = Game.GetFormFromFile(0x000818, "AcalyphaWitchQuest.esp") as Spell
+    endif
+    if HungerAbStage2 == None
+        HungerAbStage2 = Game.GetFormFromFile(0x000819, "AcalyphaWitchQuest.esp") as Spell
+    endif
+    if HungerAbStage3 == None
+        HungerAbStage3 = Game.GetFormFromFile(0x00081A, "AcalyphaWitchQuest.esp") as Spell
+    endif
+    if HungerAbStage4 == None
+        HungerAbStage4 = Game.GetFormFromFile(0x00081B, "AcalyphaWitchQuest.esp") as Spell
+    endif
+EndFunction
+
+; ---------------------------------------------------------------------------
+; Vampire / Race / Beast-Form Helpers
+; ---------------------------------------------------------------------------
+bool Function IsBeastOrNonNPCRace(Actor akPlayer)
+    if akPlayer == None
+        return false
+    endif
+    Race r = akPlayer.GetRace()
+    if r == None
+        return false
+    endif
+    Race ww = Game.GetFormFromFile(0x000CDD84, "Skyrim.esm") as Race
+    Race vl = Game.GetFormFromFile(0x0200283A, "Dawnguard.esm") as Race
+    if r == ww || r == vl
+        return true
+    endif
+    Keyword kwNpc = Game.GetFormFromFile(0x00013794, "Skyrim.esm") as Keyword ; ActorTypeNPC
+    if kwNpc != None && !r.HasKeyword(kwNpc)
+        return true
+    endif
+    return false
+EndFunction
+
+bool Function IsPlayerVampire(Actor akPlayer)
+    if akPlayer == None
+        return false
+    endif
+    GlobalVariable gvVamp = Game.GetFormFromFile(0x000ED06D, "Skyrim.esm") as GlobalVariable ; PlayerIsVampire
+    if gvVamp != None && gvVamp.GetValue() >= 1.0
+        return true
+    endif
+    Keyword kwVamp = Game.GetFormFromFile(0x000A82BB, "Skyrim.esm") as Keyword ; Vampire
+    if kwVamp != None
+        if akPlayer.HasKeyword(kwVamp)
+            return true
+        endif
+        Race r = akPlayer.GetRace()
+        if r != None && r.HasKeyword(kwVamp)
+            return true
+        endif
+    endif
+    return false
+EndFunction
+
+bool Function IsVampireEyeHeadPart(HeadPart akEye)
+    if akEye == None
+        return false
+    endif
+    if akEye == VampireEyesRedF || akEye == VampireEyesRedM || akEye == WitchEyes
+        return true
+    endif
+    if akEye == (Game.GetFormFromFile(0x0007291E, "Skyrim.esm") as HeadPart) ; FemaleEyesHumanVampire
+        return true
+    endif
+    if akEye == (Game.GetFormFromFile(0x000E7AEB, "Skyrim.esm") as HeadPart) ; MaleEyesHumanVampire
+        return true
+    endif
+    if akEye == (Game.GetFormFromFile(0x00006F90, "Dawnguard.esm") as HeadPart) ; FemaleEyesHumanVampire01
+        return true
+    endif
+    if akEye == (Game.GetFormFromFile(0x00006F88, "Dawnguard.esm") as HeadPart) ; MaleEyesHumanVampire01
+        return true
+    endif
+    if akEye == (Game.GetFormFromFile(0x0000D6D4, "Dawnguard.esm") as HeadPart) ; FemaleEyesHumanVampire01Nord
+        return true
+    endif
+    if akEye == (Game.GetFormFromFile(0x0000D6D3, "Dawnguard.esm") as HeadPart) ; FemaleEyesHumanVampireNord
+        return true
+    endif
+    if akEye == (Game.GetFormFromFile(0x0000D6D6, "Dawnguard.esm") as HeadPart) ; MaleEyesHumanVampire01Nord
+        return true
+    endif
+    if akEye == (Game.GetFormFromFile(0x0000D6D5, "Dawnguard.esm") as HeadPart) ; MaleEyesHumanVampireNord
+        return true
+    endif
+    return false
+EndFunction
+
+Race Function GetVampireRaceFor(Race akRace)
+    if akRace == None
+        return Game.GetFormFromFile(0x00088794, "Skyrim.esm") as Race ; NordRaceVampire
+    endif
+    Keyword kwVamp = Game.GetFormFromFile(0x000A82BB, "Skyrim.esm") as Keyword
+    if kwVamp != None && akRace.HasKeyword(kwVamp)
+        return akRace
+    endif
+    if akRace == (Game.GetFormFromFile(0x00013746, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00088794, "Skyrim.esm") as Race ; Nord
+    elseif akRace == (Game.GetFormFromFile(0x00013741, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x0008883C, "Skyrim.esm") as Race ; Breton
+    elseif akRace == (Game.GetFormFromFile(0x00013742, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x0008883D, "Skyrim.esm") as Race ; DarkElf
+    elseif akRace == (Game.GetFormFromFile(0x00013743, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00088840, "Skyrim.esm") as Race ; HighElf
+    elseif akRace == (Game.GetFormFromFile(0x00013744, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00088844, "Skyrim.esm") as Race ; Imperial
+    elseif akRace == (Game.GetFormFromFile(0x00013745, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00088845, "Skyrim.esm") as Race ; Khajiit
+    elseif akRace == (Game.GetFormFromFile(0x00013747, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x000A82B9, "Skyrim.esm") as Race ; Orc
+    elseif akRace == (Game.GetFormFromFile(0x00013748, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00088846, "Skyrim.esm") as Race ; Redguard
+    elseif akRace == (Game.GetFormFromFile(0x00013749, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00088884, "Skyrim.esm") as Race ; WoodElf
+    elseif akRace == (Game.GetFormFromFile(0x00013740, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x0008883A, "Skyrim.esm") as Race ; Argonian
+    endif
+    return Game.GetFormFromFile(0x00088794, "Skyrim.esm") as Race
+EndFunction
+
+Race Function GetMortalRaceFor(Race akRace)
+    if akRace == None
+        return Game.GetFormFromFile(0x00013746, "Skyrim.esm") as Race
+    endif
+    if akRace == (Game.GetFormFromFile(0x00088794, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00013746, "Skyrim.esm") as Race ; Nord
+    elseif akRace == (Game.GetFormFromFile(0x0008883C, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00013741, "Skyrim.esm") as Race ; Breton
+    elseif akRace == (Game.GetFormFromFile(0x0008883D, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00013742, "Skyrim.esm") as Race ; DarkElf
+    elseif akRace == (Game.GetFormFromFile(0x00088840, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00013743, "Skyrim.esm") as Race ; HighElf
+    elseif akRace == (Game.GetFormFromFile(0x00088844, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00013744, "Skyrim.esm") as Race ; Imperial
+    elseif akRace == (Game.GetFormFromFile(0x00088845, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00013745, "Skyrim.esm") as Race ; Khajiit
+    elseif akRace == (Game.GetFormFromFile(0x000A82B9, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00013747, "Skyrim.esm") as Race ; Orc
+    elseif akRace == (Game.GetFormFromFile(0x00088846, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00013748, "Skyrim.esm") as Race ; Redguard
+    elseif akRace == (Game.GetFormFromFile(0x00088884, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00013749, "Skyrim.esm") as Race ; WoodElf
+    elseif akRace == (Game.GetFormFromFile(0x0008883A, "Skyrim.esm") as Race)
+        return Game.GetFormFromFile(0x00013740, "Skyrim.esm") as Race ; Argonian
+    endif
+    return akRace
+EndFunction
+
+Function ComputeAndApplyVampirePaleSkin(Actor akPlayer)
+    if akPlayer == None || VampirePaleColor == None
+        return
+    endif
+    int r = 218
+    int g = 222
+    int b = 228
+    if OrigSkinRGBInt >= 0
+        int origR = (OrigSkinRGBInt / 65536) % 256
+        int origG = (OrigSkinRGBInt / 256) % 256
+        int origB = OrigSkinRGBInt % 256
+        ; Blend 35% toward cool alabaster (235, 238, 244) so character keeps own tone but reads visibly paler
+        r = (origR * 65 + 235 * 35) / 100
+        g = (origG * 65 + 238 * 35) / 100
+        b = (origB * 65 + 244 * 35) / 100
+    endif
+    int packed = (r * 65536) + (g * 256) + b
+    VampirePaleColor.SetColor(packed)
+    PO3_SKSEFunctions.SetSkinColor(akPlayer, VampirePaleColor)
+EndFunction
+
+Function ReplaceVanillaVampireEyes(Actor akPlayer, HeadPart akNewEyes)
+    if akPlayer == None || akNewEyes == None
+        return
+    endif
+    HeadPart oldHp = Game.GetFormFromFile(0x0007291E, "Skyrim.esm") as HeadPart ; FemaleEyesHumanVampire
+    if oldHp != None && oldHp != akNewEyes
+        akPlayer.ReplaceHeadPart(oldHp, akNewEyes)
+    endif
+    oldHp = Game.GetFormFromFile(0x000E7AEB, "Skyrim.esm") as HeadPart ; MaleEyesHumanVampire
+    if oldHp != None && oldHp != akNewEyes
+        akPlayer.ReplaceHeadPart(oldHp, akNewEyes)
+    endif
+    oldHp = Game.GetFormFromFile(0x00006F90, "Dawnguard.esm") as HeadPart ; FemaleEyesHumanVampire01
+    if oldHp != None && oldHp != akNewEyes
+        akPlayer.ReplaceHeadPart(oldHp, akNewEyes)
+    endif
+    oldHp = Game.GetFormFromFile(0x00006F88, "Dawnguard.esm") as HeadPart ; MaleEyesHumanVampire01
+    if oldHp != None && oldHp != akNewEyes
+        akPlayer.ReplaceHeadPart(oldHp, akNewEyes)
+    endif
+    oldHp = Game.GetFormFromFile(0x0000D6D4, "Dawnguard.esm") as HeadPart ; FemaleEyesHumanVampire01Nord
+    if oldHp != None && oldHp != akNewEyes
+        akPlayer.ReplaceHeadPart(oldHp, akNewEyes)
+    endif
+    oldHp = Game.GetFormFromFile(0x0000D6D3, "Dawnguard.esm") as HeadPart ; FemaleEyesHumanVampireNord
+    if oldHp != None && oldHp != akNewEyes
+        akPlayer.ReplaceHeadPart(oldHp, akNewEyes)
+    endif
+    oldHp = Game.GetFormFromFile(0x0000D6D6, "Dawnguard.esm") as HeadPart ; MaleEyesHumanVampire01Nord
+    if oldHp != None && oldHp != akNewEyes
+        akPlayer.ReplaceHeadPart(oldHp, akNewEyes)
+    endif
+    oldHp = Game.GetFormFromFile(0x0000D6D5, "Dawnguard.esm") as HeadPart ; MaleEyesHumanVampireNord
+    if oldHp != None && oldHp != akNewEyes
+        akPlayer.ReplaceHeadPart(oldHp, akNewEyes)
+    endif
 EndFunction
 
 Function ReplaceBeastAndDefaultMouths(Actor akPlayer, HeadPart akNewMouth)
@@ -155,25 +407,35 @@ Function ReplaceBeastAndDefaultMouths(Actor akPlayer, HeadPart akNewMouth)
     endif
 EndFunction
 
-Function SaveOriginalAppearance(Actor akPlayer)
+; ---------------------------------------------------------------------------
+; Appearance Snapshot & Restoration
+; ---------------------------------------------------------------------------
+Function SaveOriginalAppearance(Actor akPlayer, bool abForceRefresh = false)
     if akPlayer == None
         return
     endif
     EnsureForms()
+
+    if AcaQ_IsWitchForm.GetValue() >= 1.0 || IsBeastOrNonNPCRace(akPlayer)
+        return
+    endif
 
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase == None
         return
     endif
 
-    if !bSavedRaceSex && AcaQ_IsWitchForm.GetValue() < 1.0
+    bool isVamp = IsPlayerVampire(akPlayer)
+
+    if !bSavedRaceSex || abForceRefresh
         OrigRace = akPlayer.GetRace()
+        OrigMortalRace = GetMortalRaceFor(OrigRace)
         OrigSex = kBase.GetSex()
         OrigWeight = kBase.GetWeight()
         bSavedRaceSex = true
     endif
 
-    if !bSavedFaceDetails && AcaQ_IsWitchForm.GetValue() < 1.0
+    if !bSavedFaceDetails || abForceRefresh
         OrigHeadTex = kBase.GetFaceTextureSet()
         OrigMorphs = new float[18]
         int m = 0
@@ -189,26 +451,28 @@ Function SaveOriginalAppearance(Actor akPlayer)
             pr += 1
         endwhile
 
-        int[] rgb = PO3_SKSEFunctions.GetSkinRGB(akPlayer)
-        if rgb.Length >= 3
-            OrigSkinRGBInt = (rgb[0] * 65536) + (rgb[1] * 256) + rgb[2]
+        if !isVamp
+            int[] rgb = PO3_SKSEFunctions.GetSkinRGB(akPlayer)
+            if rgb.Length >= 3
+                OrigSkinRGBInt = (rgb[0] * 65536) + (rgb[1] * 256) + rgb[2]
+            endif
         endif
-        if !bSavedSkinTint0 && Game.GetNumTintMasks() > 0
+        if (!bSavedSkinTint0 || (abForceRefresh && !isVamp)) && Game.GetNumTintMasks() > 0
             OrigSkinTint0 = Game.GetNthTintMaskColor(0)
             bSavedSkinTint0 = true
         endif
         bSavedFaceDetails = true
     endif
 
-    if bSavedOriginal
+    if bSavedOriginal && !abForceRefresh
         return
     endif
 
     Armor curSkin = kBase.GetSkin()
-    if curSkin != WitchSkin
+    if curSkin != None && curSkin != WitchSkin
         OrigSkin = curSkin
-    else
-        OrigSkin = None
+    elseif !bSavedOriginal
+        OrigSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
     endif
 
     OrigHairColor = kBase.GetHairColor()
@@ -233,7 +497,9 @@ Function SaveOriginalAppearance(Actor akPlayer)
             elseif hpType == 1
                 OrigFace = hp
             elseif hpType == 2
-                OrigEyes = hp
+                if !IsVampireEyeHeadPart(hp)
+                    OrigEyes = hp
+                endif
             elseif hpType == 3
                 OrigHair = hp
             elseif hpType == 5
@@ -248,6 +514,224 @@ Function SaveOriginalAppearance(Actor akPlayer)
     bSavedOriginal = true
 EndFunction
 
+Function RestoreMortalHeadAndMorphs(Actor akPlayer, ActorBase akBase)
+    if akPlayer == None || akBase == None
+        return
+    endif
+    if bSavedRaceSex
+        akBase.SetWeight(OrigWeight)
+    endif
+    if bSavedFaceDetails
+        if OrigHeadTex != None
+            akBase.SetFaceTextureSet(OrigHeadTex)
+        endif
+        int m = 0
+        while m < 18
+            akBase.SetFaceMorph(OrigMorphs[m], m)
+            m += 1
+        endwhile
+        int pr = 0
+        while pr < 4
+            akBase.SetFacePreset(OrigPresets[pr], pr)
+            pr += 1
+        endwhile
+    endif
+    if OrigHeadPartCount > 0
+        int curCount = akBase.GetNumHeadParts()
+        int hi = 0
+        while hi < OrigHeadPartCount && hi < curCount
+            if OrigHeadParts[hi] != None
+                int ht = OrigHeadParts[hi].GetType()
+                if ht != 2
+                    akBase.SetNthHeadPart(OrigHeadParts[hi], hi)
+                    if ht == 0
+                        if WitchMouth != None && OrigHeadParts[hi] != WitchMouth
+                            akPlayer.ReplaceHeadPart(WitchMouth, OrigHeadParts[hi])
+                        endif
+                    else
+                        akPlayer.ChangeHeadPart(OrigHeadParts[hi])
+                    endif
+                endif
+            endif
+            hi += 1
+        endwhile
+    endif
+    if OrigFace != None
+        akPlayer.ChangeHeadPart(OrigFace)
+    endif
+    if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
+        akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
+    endif
+    if OrigBrows != None
+        akPlayer.ChangeHeadPart(OrigBrows)
+    endif
+    if OrigHair != None
+        akPlayer.ChangeHeadPart(OrigHair)
+    endif
+    if OrigScar != None
+        akPlayer.ChangeHeadPart(OrigScar)
+    endif
+    if OrigHairColor != None
+        akBase.SetHairColor(OrigHairColor)
+    endif
+EndFunction
+
+Function ApplyVampireNormalAppearance(Actor akPlayer)
+    if akPlayer == None || bBusy
+        return
+    endif
+    if IsBeastOrNonNPCRace(akPlayer) || AcaQ_IsWitchForm.GetValue() >= 1.0 || !IsPlayerVampire(akPlayer)
+        return
+    endif
+    bBusy = true
+    EnsureForms()
+
+    ActorBase kBase = akPlayer.GetActorBase()
+    if kBase != None
+        Armor targetSkin = OrigSkin
+        if targetSkin == None || targetSkin == WitchSkin
+            targetSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
+        endif
+        kBase.SetSkin(targetSkin)
+
+        RestoreMortalHeadAndMorphs(akPlayer, kBase)
+
+        HeadPart vampEyes = VampireEyesRedF
+        if kBase.GetSex() == 0 && VampireEyesRedM != None
+            vampEyes = VampireEyesRedM
+        endif
+        if vampEyes != None
+            int hpCount = kBase.GetNumHeadParts()
+            int hi = 0
+            while hi < hpCount
+                HeadPart curHp = kBase.GetNthHeadPart(hi)
+                if curHp != None && curHp.GetType() == 2
+                    kBase.SetNthHeadPart(vampEyes, hi)
+                    if curHp != vampEyes
+                        akPlayer.ReplaceHeadPart(curHp, vampEyes)
+                    endif
+                endif
+                hi += 1
+            endwhile
+            akPlayer.ChangeHeadPart(vampEyes)
+            ReplaceVanillaVampireEyes(akPlayer, vampEyes)
+        endif
+
+        Game.UpdateHairColor()
+        ComputeAndApplyVampirePaleSkin(akPlayer)
+        akPlayer.QueueNiNodeUpdate()
+
+        Utility.Wait(0.35)
+        if vampEyes != None
+            ReplaceVanillaVampireEyes(akPlayer, vampEyes)
+        endif
+        ComputeAndApplyVampirePaleSkin(akPlayer)
+    endif
+
+    bWasVampire = true
+    bBusy = false
+EndFunction
+
+Function HandleRaceSwitchComplete(Actor akPlayer)
+    if akPlayer == None || bBusy
+        return
+    endif
+    EnsureForms()
+
+    if IsBeastOrNonNPCRace(akPlayer)
+        Race ww = Game.GetFormFromFile(0x000CDD84, "Skyrim.esm") as Race
+        Race vl = Game.GetFormFromFile(0x0200283A, "Dawnguard.esm") as Race
+        Race r = akPlayer.GetRace()
+        if r != ww && r != vl
+            ; Third-party beast race (e.g. Undeath Lich): temporarily clear WNAM skin override so form is visible
+            ActorBase kb = akPlayer.GetActorBase()
+            if kb != None
+                kb.SetSkin(None)
+                bClearedSkinForThirdPartyBeast = true
+                akPlayer.QueueNiNodeUpdate()
+            endif
+        endif
+        return
+    endif
+
+    if bClearedSkinForThirdPartyBeast
+        ActorBase kbRest = akPlayer.GetActorBase()
+        if kbRest != None
+            if AcaQ_IsWitchForm.GetValue() >= 1.0 && WitchSkin != None
+                kbRest.SetSkin(WitchSkin)
+            elseif OrigSkin != None && OrigSkin != WitchSkin
+                kbRest.SetSkin(OrigSkin)
+            else
+                Armor humanSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor
+                kbRest.SetSkin(humanSkin)
+            endif
+        endif
+        bClearedSkinForThirdPartyBeast = false
+    endif
+
+    if AcaQ_IsWitchForm.GetValue() >= 1.0
+        ; Returning from Werewolf/VL or becoming Vampire while in Witch Form:
+        ; Keep Witch appearance overriding vampire visuals, and keep NordRaceVampire if Vampire for Sacrosanct.
+        ApplyWitchForm(akPlayer, false)
+    else
+        bool isVamp = IsPlayerVampire(akPlayer)
+        if isVamp
+            ApplyVampireNormalAppearance(akPlayer)
+            RefreshHungerEffects(akPlayer)
+        elseif bWasVampire
+            ; Cured of vampirism: restore mortal eyes & strip pale tint
+            bBusy = true
+            ActorBase kBase = akPlayer.GetActorBase()
+            if kBase != None
+                if OrigEyes != None
+                    int hpCount = kBase.GetNumHeadParts()
+                    int hi = 0
+                    while hi < hpCount
+                        HeadPart curHp = kBase.GetNthHeadPart(hi)
+                        if curHp != None && curHp.GetType() == 2
+                            kBase.SetNthHeadPart(OrigEyes, hi)
+                            if curHp != OrigEyes
+                                akPlayer.ReplaceHeadPart(curHp, OrigEyes)
+                            endif
+                        endif
+                        hi += 1
+                    endwhile
+                    akPlayer.ChangeHeadPart(OrigEyes)
+                endif
+                PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
+                akPlayer.QueueNiNodeUpdate()
+            endif
+            bWasVampire = false
+            RefreshHungerEffects(akPlayer)
+            bBusy = false
+        endif
+    endif
+EndFunction
+
+Function HandleRaceMenuClosed(Actor akPlayer)
+    if akPlayer == None || bBusy
+        return
+    endif
+    EnsureForms()
+
+    if IsBeastOrNonNPCRace(akPlayer)
+        return
+    endif
+
+    if AcaQ_IsWitchForm.GetValue() >= 1.0
+        ApplyWitchForm(akPlayer, false)
+    else
+        ; Re-snapshot any player edits made inside RaceMenu
+        SaveOriginalAppearance(akPlayer, true)
+        if IsPlayerVampire(akPlayer)
+            ApplyVampireNormalAppearance(akPlayer)
+        endif
+    endif
+EndFunction
+
+; ---------------------------------------------------------------------------
+; Witch Gear Gating & Transformations
+; ---------------------------------------------------------------------------
 Function UnequipAllWitchGear(Actor akPlayer)
     if akPlayer == None
         return
@@ -298,7 +782,9 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
     bBusy = true
     EnsureForms()
 
-    SaveOriginalAppearance(akPlayer)
+    if !IsBeastOrNonNPCRace(akPlayer)
+        SaveOriginalAppearance(akPlayer, false)
+    endif
 
     if BurstExplosion != None
         akPlayer.PlaceAtMe(BurstExplosion, 1, false, false)
@@ -316,8 +802,14 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         Utility.Wait(0.5)
     endif
 
-    if WitchRace != None && akPlayer.GetRace() != WitchRace
-        akPlayer.SetRace(WitchRace)
+    bool bIsVamp = IsPlayerVampire(akPlayer)
+    Race targetRace = WitchRace
+    if bIsVamp
+        targetRace = GetVampireRaceFor(WitchRace) ; NordRaceVampire so Sacrosanct stays fully functional
+    endif
+
+    if targetRace != None && akPlayer.GetRace() != targetRace
+        akPlayer.SetRace(targetRace)
         Utility.Wait(0.35)
     endif
 
@@ -337,7 +829,7 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
             kBase.SetFaceTextureSet(WitchHeadTex)
         endif
 
-        ; Reset all 18 race face morph sliders and presets to Acalypha 4.jslot exact values
+        ; Reset all 18 race face morph sliders and presets to Witch.jslot exact values
         int m = 0
         while m < 18
             kBase.SetFaceMorph(0.0, m)
@@ -348,7 +840,7 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         kBase.SetFacePreset(0, 2)
         kBase.SetFacePreset(0, 3)
 
-        ; Replace EVERY existing HeadPart slot directly to wipe leftover Argonian/Khajiit horns, snouts, and crests
+        ; Replace EVERY existing HeadPart slot (overrides vampire eyes, Argonian/Khajiit horns/snouts)
         int hpCount = kBase.GetNumHeadParts()
         int hi = 0
         while hi < hpCount
@@ -364,6 +856,9 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
                     kBase.SetNthHeadPart(WitchFace, hi)
                 elseif ht == 2 && WitchEyes != None
                     kBase.SetNthHeadPart(WitchEyes, hi)
+                    if curHp != WitchEyes
+                        akPlayer.ReplaceHeadPart(curHp, WitchEyes)
+                    endif
                 elseif ht == 3 && WitchHair != None
                     kBase.SetNthHeadPart(WitchHair, hi)
                 elseif ht == 4 && WitchNoBeard != None
@@ -392,6 +887,13 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         endif
         if WitchEyes != None
             akPlayer.ChangeHeadPart(WitchEyes)
+            ReplaceVanillaVampireEyes(akPlayer, WitchEyes)
+            if VampireEyesRedF != None
+                akPlayer.ReplaceHeadPart(VampireEyesRedF, WitchEyes)
+            endif
+            if VampireEyesRedM != None
+                akPlayer.ReplaceHeadPart(VampireEyesRedM, WitchEyes)
+            endif
         endif
         if WitchBrows != None
             akPlayer.ChangeHeadPart(WitchBrows)
@@ -409,12 +911,11 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         if WitchHairColor != None
             kBase.SetHairColor(WitchHairColor)
         endif
-        ; Update tint slot 0 in RAM only (do NOT call Game.UpdateTintMaskColors, which CTDs on kFaceGenRGBTint)
+        ; Update tint slot 0 in RAM only (NEVER call Game.UpdateTintMaskColors)
         if Game.GetNumTintMasks() > 0
-            Game.SetNthTintMaskColor(0, -7030063)    ; 0xFF94BAD1 exact Acalypha porcelain SkinTone
+            Game.SetNthTintMaskColor(0, -7030063) ; 0xFF94BAD1 exact Acalypha porcelain SkinTone
         endif
         Game.UpdateHairColor()
-        ; Apply PO3 skin color both BEFORE QueueNiNodeUpdate (so bodyTintColor is #94BAD1 during rebuild) and AFTER
         if WitchSkinColor != None
             PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)
         endif
@@ -422,11 +923,15 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
 
         Utility.Wait(0.35)
         ReplaceBeastAndDefaultMouths(akPlayer, WitchMouth)
+        if WitchEyes != None
+            ReplaceVanillaVampireEyes(akPlayer, WitchEyes)
+        endif
         if WitchSkinColor != None
             PO3_SKSEFunctions.SetSkinColor(akPlayer, WitchSkinColor)
         endif
     endif
 
+    bWasVampire = bIsVamp
     AcaQ_IsWitchForm.SetValue(1.0)
     bBusy = false
 EndFunction
@@ -448,8 +953,18 @@ Function ApplyNormalForm(Actor akPlayer)
     ; Strip PO3_SKINTINT before race revert so kFaceGenRGBTint is never stuck on Normal Form
     PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
 
-    if OrigRace != None && akPlayer.GetRace() != OrigRace
-        akPlayer.SetRace(OrigRace)
+    bool bIsVamp = IsPlayerVampire(akPlayer)
+    Race baseMortal = OrigMortalRace
+    if baseMortal == None
+        baseMortal = GetMortalRaceFor(OrigRace)
+    endif
+    Race targetRace = baseMortal
+    if bIsVamp
+        targetRace = GetVampireRaceFor(baseMortal)
+    endif
+
+    if targetRace != None && akPlayer.GetRace() != targetRace
+        akPlayer.SetRace(targetRace)
         Utility.Wait(0.35)
     endif
 
@@ -461,77 +976,80 @@ Function ApplyNormalForm(Actor akPlayer)
 
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase != None
-        if bSavedRaceSex
-            kBase.SetWeight(OrigWeight)
+        Armor targetSkin = OrigSkin
+        if targetSkin == None || targetSkin == WitchSkin
+            targetSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
         endif
-        kBase.SetSkin(OrigSkin)
-        if bSavedFaceDetails
-            kBase.SetFaceTextureSet(OrigHeadTex)
-            int m = 0
-            while m < 18
-                kBase.SetFaceMorph(OrigMorphs[m], m)
-                m += 1
-            endwhile
-            int pr = 0
-            while pr < 4
-                kBase.SetFacePreset(OrigPresets[pr], pr)
-                pr += 1
-            endwhile
-        endif
-        if OrigHeadPartCount > 0
-            int curCount = kBase.GetNumHeadParts()
-            int hi = 0
-            while hi < OrigHeadPartCount && hi < curCount
-                if OrigHeadParts[hi] != None
-                    kBase.SetNthHeadPart(OrigHeadParts[hi], hi)
-                    if OrigHeadParts[hi].GetType() == 0
-                        if WitchMouth != None && OrigHeadParts[hi] != WitchMouth
-                            akPlayer.ReplaceHeadPart(WitchMouth, OrigHeadParts[hi])
-                        endif
-                    else
-                        akPlayer.ChangeHeadPart(OrigHeadParts[hi])
-                    endif
-                endif
-                hi += 1
-            endwhile
-        endif
-        if OrigFace != None
-            akPlayer.ChangeHeadPart(OrigFace)
-        endif
-        if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
-            akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
-        endif
-        if OrigEyes != None
-            akPlayer.ChangeHeadPart(OrigEyes)
-        endif
-        if OrigBrows != None
-            akPlayer.ChangeHeadPart(OrigBrows)
-        endif
-        if OrigHair != None
-            akPlayer.ChangeHeadPart(OrigHair)
-        endif
-        if OrigScar != None
-            akPlayer.ChangeHeadPart(OrigScar)
-        endif
-        if OrigHairColor != None
-            kBase.SetHairColor(OrigHairColor)
-        endif
-        ; Restore tint slot 0 in RAM only (do NOT call Game.UpdateTintMaskColors)
-        if bSavedSkinTint0 && Game.GetNumTintMasks() > 0
-            Game.SetNthTintMaskColor(0, OrigSkinTint0)
-        endif
-        Game.UpdateHairColor()
-        ; Strip PO3_SKINTINT (never re-apply SetSkinColor on Normal Form so RaceSexMenu / showracemenu won't CTD)
-        PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
-        akPlayer.QueueNiNodeUpdate()
+        kBase.SetSkin(targetSkin)
 
-        Utility.Wait(0.35)
-        if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
-            akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
+        RestoreMortalHeadAndMorphs(akPlayer, kBase)
+
+        if bIsVamp
+            HeadPart vampEyes = VampireEyesRedF
+            if kBase.GetSex() == 0 && VampireEyesRedM != None
+                vampEyes = VampireEyesRedM
+            endif
+            if vampEyes != None
+                int hpCount = kBase.GetNumHeadParts()
+                int hi = 0
+                while hi < hpCount
+                    HeadPart curHp = kBase.GetNthHeadPart(hi)
+                    if curHp != None && curHp.GetType() == 2
+                        kBase.SetNthHeadPart(vampEyes, hi)
+                        if curHp != vampEyes
+                            akPlayer.ReplaceHeadPart(curHp, vampEyes)
+                        endif
+                    endif
+                    hi += 1
+                endwhile
+                akPlayer.ChangeHeadPart(vampEyes)
+                ReplaceVanillaVampireEyes(akPlayer, vampEyes)
+            endif
+            Game.UpdateHairColor()
+            ComputeAndApplyVampirePaleSkin(akPlayer)
+            akPlayer.QueueNiNodeUpdate()
+
+            Utility.Wait(0.35)
+            if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
+                akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
+            endif
+            if vampEyes != None
+                ReplaceVanillaVampireEyes(akPlayer, vampEyes)
+            endif
+            ComputeAndApplyVampirePaleSkin(akPlayer)
+        else
+            if OrigEyes != None
+                int hpCount = kBase.GetNumHeadParts()
+                int hi = 0
+                while hi < hpCount
+                    HeadPart curHp = kBase.GetNthHeadPart(hi)
+                    if curHp != None && curHp.GetType() == 2
+                        kBase.SetNthHeadPart(OrigEyes, hi)
+                        if curHp != OrigEyes
+                            akPlayer.ReplaceHeadPart(curHp, OrigEyes)
+                        endif
+                    endif
+                    hi += 1
+                endwhile
+                akPlayer.ChangeHeadPart(OrigEyes)
+            endif
+            ; Restore tint slot 0 in RAM only (NEVER call Game.UpdateTintMaskColors)
+            if bSavedSkinTint0 && Game.GetNumTintMasks() > 0
+                Game.SetNthTintMaskColor(0, OrigSkinTint0)
+            endif
+            Game.UpdateHairColor()
+            PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
+            akPlayer.QueueNiNodeUpdate()
+
+            Utility.Wait(0.35)
+            if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
+                akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
+            endif
+            PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
         endif
-        PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
     endif
 
+    bWasVampire = bIsVamp
     AcaQ_IsWitchForm.SetValue(0.0)
     Debug.Notification("Your mortal form returns. The Covenant's relics fall dormant.")
     bBusy = false
@@ -557,18 +1075,404 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
         return
     endif
     EnsureForms()
-    if AcaQ_IsWitchForm.GetValue() < 1.0
-        ActorBase kBase = akPlayer.GetActorBase()
-        if kBase != None && WitchSkin != None && kBase.GetSkin() == WitchSkin
-            Armor humanSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
-            kBase.SetSkin(humanSkin)
-            akPlayer.QueueNiNodeUpdate()
+
+    ; Ensure existing Witch saves immediately receive Devour Soul Gem power
+    if AcaQ_UnlockTier.GetValue() >= 1.0 && DevourSoulGemSpell != None && !akPlayer.HasSpell(DevourSoulGemSpell)
+        akPlayer.AddSpell(DevourSoulGemSpell, true)
+    endif
+
+    if !IsBeastOrNonNPCRace(akPlayer)
+        if AcaQ_IsWitchForm.GetValue() < 1.0
+            ActorBase kBase = akPlayer.GetActorBase()
+            if kBase != None && WitchSkin != None && kBase.GetSkin() == WitchSkin
+                Armor humanSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
+                kBase.SetSkin(humanSkin)
+                akPlayer.QueueNiNodeUpdate()
+            endif
+            if !bSavedOriginal
+                SaveOriginalAppearance(akPlayer, false)
+            endif
+            if IsPlayerVampire(akPlayer)
+                ApplyVampireNormalAppearance(akPlayer)
+            else
+                PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
+            endif
+            UnequipAllWitchGear(akPlayer)
+        else
+            ; In Witch Form on load: ensure vampire status is tracked cleanly
+            bWasVampire = IsPlayerVampire(akPlayer)
         endif
-        PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
-        UnequipAllWitchGear(akPlayer)
+    endif
+
+    ; Initialize hunger tracking timestamps cleanly without spurious spikes
+    if !bInitHungerTime
+        LastHungerGameDays = Utility.GetCurrentGameTime()
+        bInitHungerTime = true
+    endif
+    if !bInitNecks
+        LastNecksBitten = Game.QueryStat("Necks Bitten")
+        bInitNecks = true
+    endif
+    SnapshotSurvivalHunger(akPlayer)
+    RefreshHungerEffects(akPlayer)
+EndFunction
+
+; ---------------------------------------------------------------------------
+; Hunger System, Blood Feeding, Vampire Food Block & Devour Soul Gem
+; ---------------------------------------------------------------------------
+bool Function IsHungerSystemActive(Actor akPlayer)
+    if akPlayer == None
+        return false
+    endif
+    if AcaQ_UnlockTier.GetValue() >= 1.0 || IsPlayerVampire(akPlayer)
+        return true
+    endif
+    return false
+EndFunction
+
+Function SnapshotSurvivalHunger(Actor akPlayer)
+    GlobalVariable svEn = Game.GetFormFromFile(0x00000826, "ccQDRSSE001-SurvivalMode.esl") as GlobalVariable
+    if svEn != None && svEn.GetValue() >= 1.0
+        GlobalVariable svHung = Game.GetFormFromFile(0x00000816, "ccQDRSSE001-SurvivalMode.esl") as GlobalVariable
+        if svHung != None
+            LastSurvHunger = svHung.GetValue()
+        endif
     endif
 EndFunction
 
+Function AdjustSurvivalHunger(float afDelta)
+    GlobalVariable svEn = Game.GetFormFromFile(0x00000826, "ccQDRSSE001-SurvivalMode.esl") as GlobalVariable
+    if svEn == None || svEn.GetValue() < 1.0
+        return
+    endif
+    GlobalVariable svHung = Game.GetFormFromFile(0x00000816, "ccQDRSSE001-SurvivalMode.esl") as GlobalVariable
+    if svHung == None
+        return
+    endif
+    float v = svHung.GetValue() + afDelta
+    if v < 0.0
+        v = 0.0
+    elseif v > 960.0
+        v = 960.0
+    endif
+    svHung.SetValue(v)
+    LastSurvHunger = v
+EndFunction
+
+Function RefreshHungerEffects(Actor akPlayer)
+    if akPlayer == None || AcaQ_HungerValue == None
+        return
+    endif
+    EnsureForms()
+
+    if !IsHungerSystemActive(akPlayer)
+        if HungerAbStage0 != None && akPlayer.HasSpell(HungerAbStage0)
+            akPlayer.RemoveSpell(HungerAbStage0)
+        endif
+        if HungerAbStage2 != None && akPlayer.HasSpell(HungerAbStage2)
+            akPlayer.RemoveSpell(HungerAbStage2)
+        endif
+        if HungerAbStage3 != None && akPlayer.HasSpell(HungerAbStage3)
+            akPlayer.RemoveSpell(HungerAbStage3)
+        endif
+        if HungerAbStage4 != None && akPlayer.HasSpell(HungerAbStage4)
+            akPlayer.RemoveSpell(HungerAbStage4)
+        endif
+        LastHungerStage = -1
+        return
+    endif
+
+    float h = AcaQ_HungerValue.GetValue()
+    if h < 0.0
+        h = 0.0
+        AcaQ_HungerValue.SetValue(0.0)
+    elseif h > 100.0
+        h = 100.0
+        AcaQ_HungerValue.SetValue(100.0)
+    endif
+
+    int stage = 1
+    if h < 25.0
+        stage = 0
+    elseif h < 50.0
+        stage = 1
+    elseif h < 75.0
+        stage = 2
+    elseif h < 90.0
+        stage = 3
+    else
+        stage = 4
+    endif
+
+    if stage == 0
+        if HungerAbStage0 != None && !akPlayer.HasSpell(HungerAbStage0)
+            akPlayer.AddSpell(HungerAbStage0, false)
+        endif
+    elseif HungerAbStage0 != None && akPlayer.HasSpell(HungerAbStage0)
+        akPlayer.RemoveSpell(HungerAbStage0)
+    endif
+
+    if stage == 2
+        if HungerAbStage2 != None && !akPlayer.HasSpell(HungerAbStage2)
+            akPlayer.AddSpell(HungerAbStage2, false)
+        endif
+    elseif HungerAbStage2 != None && akPlayer.HasSpell(HungerAbStage2)
+        akPlayer.RemoveSpell(HungerAbStage2)
+    endif
+
+    if stage == 3
+        if HungerAbStage3 != None && !akPlayer.HasSpell(HungerAbStage3)
+            akPlayer.AddSpell(HungerAbStage3, false)
+        endif
+    elseif HungerAbStage3 != None && akPlayer.HasSpell(HungerAbStage3)
+        akPlayer.RemoveSpell(HungerAbStage3)
+    endif
+
+    if stage == 4
+        if HungerAbStage4 != None && !akPlayer.HasSpell(HungerAbStage4)
+            akPlayer.AddSpell(HungerAbStage4, false)
+        endif
+    elseif HungerAbStage4 != None && akPlayer.HasSpell(HungerAbStage4)
+        akPlayer.RemoveSpell(HungerAbStage4)
+    endif
+
+    if LastHungerStage >= 0 && stage > LastHungerStage
+        if stage == 2
+            Debug.Notification("You grow hungry. Feed on blood or devour a Soul Gem.")
+        elseif stage == 3
+            Debug.Notification("You are famished! Your reserves recover slowly.")
+        elseif stage == 4
+            Debug.Notification("You are starving! Sate your hunger immediately.")
+        endif
+    endif
+    LastHungerStage = stage
+EndFunction
+
+Function TickHunger(Actor akPlayer)
+    if akPlayer == None || AcaQ_HungerValue == None
+        return
+    endif
+    EnsureForms()
+
+    float now = Utility.GetCurrentGameTime()
+    if !bInitHungerTime
+        LastHungerGameDays = now
+        bInitHungerTime = true
+        return
+    endif
+
+    CheckSacrosanctBloodFeed(akPlayer)
+
+    if IsHungerSystemActive(akPlayer) && !IsBeastOrNonNPCRace(akPlayer)
+        float hours = (now - LastHungerGameDays) * 24.0
+        if hours > 0.0
+            if hours > 10.0
+                hours = 10.0 ; cap per tick so long fast-travel doesn't instant-starve
+            endif
+            float cur = AcaQ_HungerValue.GetValue() + (hours * 4.0)
+            if cur > 100.0
+                cur = 100.0
+            endif
+            AcaQ_HungerValue.SetValue(cur)
+            RefreshHungerEffects(akPlayer)
+        endif
+    endif
+    LastHungerGameDays = now
+EndFunction
+
+Function CheckSacrosanctBloodFeed(Actor akPlayer)
+    if akPlayer == None || AcaQ_HungerValue == None
+        return
+    endif
+    int curNecks = Game.QueryStat("Necks Bitten")
+    if !bInitNecks
+        LastNecksBitten = curNecks
+        bInitNecks = true
+        return
+    endif
+    if curNecks > LastNecksBitten
+        LastNecksBitten = curNecks
+        float h = AcaQ_HungerValue.GetValue() - 60.0
+        if h < 0.0
+            h = 0.0
+        endif
+        AcaQ_HungerValue.SetValue(h)
+        AdjustSurvivalHunger(-200.0)
+        RefreshHungerEffects(akPlayer)
+        Debug.Notification("Warm blood sates your hunger.")
+    endif
+EndFunction
+
+Function HandleFoodConsumed(Actor akPlayer, Form akFood)
+    if akPlayer == None || akFood == None || AcaQ_HungerValue == None
+        return
+    endif
+    EnsureForms()
+
+    if IsPlayerVampire(akPlayer)
+        ; Vampires (and Vampire-Witches) may still eat mortal food, but it does NOT satisfy hunger
+        float nowReal = Utility.GetCurrentRealTime()
+        if (nowReal - LastFoodMsgRealTime) >= 5.0
+            LastFoodMsgRealTime = nowReal
+            Debug.Notification("Mortal food cannot sate your vampiric hunger.")
+        endif
+        ; Bridge: if CC Survival Mode is active, undo any hunger reduction caused by this food
+        float prevSurv = LastSurvHunger
+        if prevSurv >= 0.0
+            Utility.Wait(0.25)
+            GlobalVariable svEn = Game.GetFormFromFile(0x00000826, "ccQDRSSE001-SurvivalMode.esl") as GlobalVariable
+            if svEn != None && svEn.GetValue() >= 1.0
+                GlobalVariable svHung = Game.GetFormFromFile(0x00000816, "ccQDRSSE001-SurvivalMode.esl") as GlobalVariable
+                if svHung != None && svHung.GetValue() < prevSurv
+                    svHung.SetValue(prevSurv)
+                endif
+            endif
+        endif
+    elseif IsHungerSystemActive(akPlayer)
+        ; Pure Witch: food gives minor satiety (Soul Gems give major satiety + Magicka)
+        float h = AcaQ_HungerValue.GetValue() - 15.0
+        if h < 0.0
+            h = 0.0
+        endif
+        AcaQ_HungerValue.SetValue(h)
+        RefreshHungerEffects(akPlayer)
+    endif
+EndFunction
+
+bool Function TryConsumeFilledGem(Actor akPlayer, int aiFilledFid, int aiEmptyFid, bool abIsBlack, float afHungerAmt, float afSurvAmt)
+    Form filledForm = Game.GetFormFromFile(aiFilledFid, "Skyrim.esm")
+    Form emptyForm = Game.GetFormFromFile(aiEmptyFid, "Skyrim.esm")
+    bool consumed = false
+    float restoreAmt = afHungerAmt
+    float survAmt = afSurvAmt
+
+    if filledForm != None && akPlayer.GetItemCount(filledForm) > 0
+        akPlayer.RemoveItem(filledForm, 1, true)
+        consumed = true
+    elseif emptyForm != None && akPlayer.GetItemCount(emptyForm) > 0
+        ; Player-soul-trapped gems share the empty base FormID and store soul size in ExtraSoul
+        ObjectReference dropped = akPlayer.DropObject(emptyForm, 1)
+        if dropped != None
+            int soulSz = PO3_SKSEFunctions.GetStoredSoulSize(dropped)
+            if soulSz > 0
+                dropped.Disable()
+                dropped.Delete()
+                consumed = true
+                if !abIsBlack
+                    if soulSz == 1
+                        restoreAmt = 15.0
+                        survAmt = 50.0
+                    elseif soulSz == 2
+                        restoreAmt = 25.0
+                        survAmt = 85.0
+                    elseif soulSz == 3
+                        restoreAmt = 40.0
+                        survAmt = 140.0
+                    elseif soulSz == 4
+                        restoreAmt = 60.0
+                        survAmt = 210.0
+                    else
+                        restoreAmt = 85.0
+                        survAmt = 300.0
+                    endif
+                endif
+            else
+                akPlayer.AddItem(dropped, 1, true)
+            endif
+        endif
+    endif
+
+    if !consumed
+        Debug.Notification("No filled Soul Gem of that tier found (empty gems cannot be devoured).")
+        return false
+    endif
+
+    Sound sfx = Game.GetFormFromFile(0x00056AC6, "Skyrim.esm") as Sound ; MAGMysticismSoulTrapCapture
+    if sfx != None
+        sfx.Play(akPlayer)
+    endif
+    EffectShader fx = Game.GetFormFromFile(0x000506D7, "Skyrim.esm") as EffectShader ; SoulTrapFXShader
+    if fx != None
+        fx.Play(akPlayer, 1.8)
+    endif
+
+    float h = AcaQ_HungerValue.GetValue() - restoreAmt
+    if h < 0.0
+        h = 0.0
+    endif
+    AcaQ_HungerValue.SetValue(h)
+    akPlayer.RestoreActorValue("Magicka", restoreAmt)
+    AdjustSurvivalHunger(-survAmt)
+    RefreshHungerEffects(akPlayer)
+    Debug.Notification("You devour the trapped soul. Hunger sated (-" + (restoreAmt as int) + ").")
+    return true
+EndFunction
+
+Function OpenDevourSoulGemMenu(Actor akPlayer)
+    if akPlayer == None
+        return
+    endif
+    EnsureForms()
+    if AcaQ_UnlockTier.GetValue() < 1.0
+        Debug.Notification("Only a Witch can devour Soul Gems.")
+        return
+    endif
+    if DevourSoulGemMenu == None || AcaQ_HungerValue == None
+        return
+    endif
+
+    int nPetty = 0
+    int nLesser = 0
+    int nCommon = 0
+    int nGreater = 0
+    int nGrand = 0
+    int nBlack = 0
+
+    Form fPetty = Game.GetFormFromFile(0x0002E4E3, "Skyrim.esm")
+    Form fLesser = Game.GetFormFromFile(0x0002E4E5, "Skyrim.esm")
+    Form fCommon = Game.GetFormFromFile(0x0002E4F3, "Skyrim.esm")
+    Form fGreater = Game.GetFormFromFile(0x0002E4FB, "Skyrim.esm")
+    Form fGrand = Game.GetFormFromFile(0x0002E4FF, "Skyrim.esm")
+    Form fBlack = Game.GetFormFromFile(0x0002E504, "Skyrim.esm")
+
+    if fPetty != None
+        nPetty = akPlayer.GetItemCount(fPetty)
+    endif
+    if fLesser != None
+        nLesser = akPlayer.GetItemCount(fLesser)
+    endif
+    if fCommon != None
+        nCommon = akPlayer.GetItemCount(fCommon)
+    endif
+    if fGreater != None
+        nGreater = akPlayer.GetItemCount(fGreater)
+    endif
+    if fGrand != None
+        nGrand = akPlayer.GetItemCount(fGrand)
+    endif
+    if fBlack != None
+        nBlack = akPlayer.GetItemCount(fBlack)
+    endif
+
+    int choice = DevourSoulGemMenu.Show(AcaQ_HungerValue.GetValue(), nPetty as float, nLesser as float, nCommon as float, nGreater as float, nGrand as float, nBlack as float)
+    if choice == 0
+        TryConsumeFilledGem(akPlayer, 0x0002E4E3, 0x0002E4E2, false, 15.0, 50.0)
+    elseif choice == 1
+        TryConsumeFilledGem(akPlayer, 0x0002E4E5, 0x0002E4E4, false, 25.0, 85.0)
+    elseif choice == 2
+        TryConsumeFilledGem(akPlayer, 0x0002E4F3, 0x0002E4E6, false, 40.0, 140.0)
+    elseif choice == 3
+        TryConsumeFilledGem(akPlayer, 0x0002E4FB, 0x0002E4F4, false, 60.0, 210.0)
+    elseif choice == 4
+        TryConsumeFilledGem(akPlayer, 0x0002E4FF, 0x0002E4FC, false, 85.0, 300.0)
+    elseif choice == 5
+        TryConsumeFilledGem(akPlayer, 0x0002E504, 0x0002E500, true, 100.0, 380.0)
+    endif
+EndFunction
+
+; ---------------------------------------------------------------------------
+; Quest Acts
+; ---------------------------------------------------------------------------
 Function TriggerAct1Ritual(Actor akPlayer)
     if akPlayer == None
         return
@@ -588,6 +1492,9 @@ Function TriggerAct1Ritual(Actor akPlayer)
     if AspectToggleSpell != None && !akPlayer.HasSpell(AspectToggleSpell)
         akPlayer.AddSpell(AspectToggleSpell, true)
     endif
+    if DevourSoulGemSpell != None && !akPlayer.HasSpell(DevourSoulGemSpell)
+        akPlayer.AddSpell(DevourSoulGemSpell, true)
+    endif
     if SpellStranglehold != None && !akPlayer.HasSpell(SpellStranglehold)
         akPlayer.AddSpell(SpellStranglehold, true)
     endif
@@ -598,6 +1505,7 @@ Function TriggerAct1Ritual(Actor akPlayer)
         akPlayer.AddItem(Book1Grimoire, 1, false)
     endif
 
+    RefreshHungerEffects(akPlayer)
     Debug.Notification("The incomplete seal binds to your blood! You have become a Witch.")
 EndFunction
 

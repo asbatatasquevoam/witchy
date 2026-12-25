@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.6.0-husband (Lobisomem/Vampire Lord Visíveis + Coexistência Vampirismo/Sacrosanct + Fome & Devour Soul Gem)
+- **Mod 1 (`appearance/`): Correção de Lobisomem e Vampire Lord invisíveis (`AcalyphaAppearance.esp` nas 3 variantes `01_PlayerBody`, `02_CoopMode`, `03_HumanBody`):**
+  - Adicionados os `ARMA`s `NakedTorsoWerewolfBeast` (`0x000CDD87`, `Skyrim.esm`) e `DLC1NakedVampireLord` (`0x020023F4`, `Dawnguard.esm`) em `AcaPl_NakedSkin_ARMO` (`0x03000823`) e `AcaPl_HumanSkin_ARMO` (`0x030008B6`), pois o `NPC_ 0x07 WNAM` sobrescreve o `RACE.WNAM` durante transformações.
+  - Atualizados `SNAM` e FOMOD (`info.xml` e `ModuleConfig.xml`) para **`0.6.0-husband`**.
+- **Mod 4 (`witch_quest/`): Coexistência Vampirismo/Sacrosanct + Aparência Pálida + Eye 128 (`Quirk_Eyes_Red`):**
+  - Adicionados `CLFM 0x06000809` (`AcaQ_VampirePaleColor`), `TXST 0x06000860` (`Quirk\Eyes\32_Red.dds` sem hard-master no `Quirk Eyes.esp`), `HDPT 0x06000861`/`0x06000862` (não jogáveis no RaceMenu, `RNAM=0x000A803F`).
+  - **`AcaQ_QuestScript` & `AcaQ_PlayerAliasScript`:**
+    - `OnRaceSwitchComplete()`: protege raças bestiais/não-NPC (limpeza temporária de `WNAM` se for raça bestial de terceiros como Lich).
+    - Em **Forma Normal + Vampiro/Sacrosanct:** preserva rosto, corpo, cabelo, morphs, presets e peso do personagem; aplica **pele mais pálida** (blend 35% para alabastro `RGB 235, 238, 244`) e **Olho 128 (`Quirk_Eyes_Red`)**, substituindo os 8 olhos vampiros vanilla de `Skyrim.esm`/`Dawnguard.esm`.
+    - Em **Forma de Bruxa + Vampiro/Sacrosanct:** mantém `NordRaceVampire` para todas as mecânicas do Sacrosanct continuarem funcionando normalmente, mas **aplica 100% da aparência de Bruxa** (`#94BAD1`, olhos rúnicos azuis, rosto/cabelo Witch), ignorando o visual vampírico.
+    - Ao ser curado do vampirismo: restaura olhos originais e limpa `PO3_SKINTINT`.
+    - Ao fechar `RaceSexMenu` (`OnMenuClose`): atualiza snapshot mortal em Forma Normal e reaplica visual correto (Bruxa ou Vampiro).
+- **Mod 4 (`witch_quest/`): Sistema de Fome + `Devour Soul Gem` + Sangue Sacrosanct + Bloqueio de Comida para Vampiros + Ponte CC Survival Mode:**
+  - Adicionados `GLOB 0x0600080A` (`AcaQ_HungerValue` `0–100`), `MGEF 0x06000812` + `SPEL 0x06000813` (`Devour Soul Gem`, Lesser Power), `MESG 0x06000870` (menu `Petty → Grand/Black`) e 4 Abilities visíveis em *Active Effects* (`Satiated`, `Hungry`, `Famished`, `Starving` — `MGEF 0x06000814..0x06000817`, `SPEL 0x06000818..0x0600081B`).
+  - **Soul Gems (apenas cheias):** `Devour Soul Gem` (novo script `AcaQ_DevourSoulGemScript.psc`) consome gemas pré-preenchidas ou preenchidas pelo jogador (via `DropObject` + `PO3_SKSEFunctions.GetStoredSoulSize`), escala de `-15` (Petty) a `-100` (Black), restaura Magicka e toca VFX/som `SoulTrap`.
+  - **Sacrosanct / Sangue:** detecta alimentação de sangue via `Game.QueryStat("Necks Bitten")` (inclui poções de sangue do Sacrosanct/Dawnguard), reduzindo `-60` de fome.
+  - **Comida mortal:** vampiros (e vampiro-bruxas) ainda podem comer, mas **não sacia a fome** (mostra notificação e desfaz redução de fome no CC Survival Mode caso ativo).
+  - **Ponte automática CC Survival Mode:** se `ccQDRSSE001-SurvivalMode.esl` estiver ativo, sincroniza reduções de sangue e Soul Gems em `Survival_HungerNeedValue` (sem dependência obrigatória de master).
+  - FOMOD (`info.xml` / `ModuleConfig.xml`) e `SNAM` atualizados para **`0.6.0-husband`**.
+
 ## v0.5.9-husband (Mod 4: Presets Humanos Liberados Sem Quest)
 - **`witch_quest/build.py`:**
   - `M1_HIDE_HDPTS` agora oculta **apenas os 2 olhos brilhantes sobrenaturais da bruxa** (`0x03000812` e `0x03000813`) antes da quest, liberando `AcaPl_Head_HP`, `AcaPl_HeadHuman_HP`, `AcaPl_EyesHuman_HP`, `AcaPl_Mouth_HP`, `AcaPl_Brows_HP` e `Hair 1/2/3` para os presets **`Witch - Human`** e **`Witch Human Fixed`** funcionarem imediatamente no RaceMenu sem precisar fazer a quest.

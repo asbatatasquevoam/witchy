@@ -19,3 +19,6 @@ EndEvent
 
 Event OnObjectUnequipped(Form akBaseObject, ObjectReference akReference)
 EndEvent
+
+Event OnRaceSwitchComplete()
+EndEvent

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fomod>
-  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.5.9-husband</Name>
+  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.0-husband</Name>
   <Author>asbatatasquevoam</Author>
-  <Version>0.5.9-husband</Version>
+  <Version>0.6.0-husband</Version>
   <Website>https://github.com/asbatatasquevoam/witchy/tree/husband</Website>
-  <Description>Mod 4 (Requires Mods 1, 2 &amp; 3): Short environmental Witch transformation questline with zero custom NPCs (English). Human presets (Witch - Human &amp; Witch Human Fixed, Hair 1/2/3, clean 4K human body without black arms/claws) are unlocked immediately in RaceMenu without needing the quest. Supernatural Witch Form (glowing eyes, black-arm/clawed witch body), Mod 2 outfits, and Mod 3 spells/staff remain gated behind the quest. Cleans PO3_SKINTINT safely for RaceSexMenu.</Description>
+  <Description>Mod 4 (Requires Mods 1, 2 &amp; 3): Short environmental Witch transformation questline with zero custom NPCs (English). Full Vampirism/Sacrosanct coexistence (keeps character face/body, applies pale skin + Eye 128 Quirk_Eyes_Red; Witch Form overrides vampire visuals). Adds Hunger system with Active Effects, Devour Soul Gem power (Petty to Grand/Black filled gems), Sacrosanct blood feeding support, vampire mortal-food block, and CC Survival Mode bridge. Human presets unlocked pre-quest; Witch Form, glowing eyes, Mod 2 outfits, and Mod 3 spells remain quest-gated.</Description>
 </fomod>
