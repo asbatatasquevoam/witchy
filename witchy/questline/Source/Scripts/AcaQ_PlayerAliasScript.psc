@@ -8,7 +8,11 @@ FormList Property WitchWeaponsList Auto
 
 Function RegisterListeners()
     AcaGemRegister()
+    PO3_Events_Alias.RegisterForSpellLearned(self)
+    RegisterForMenu("MagicMenu")
+    RegisterForMenu("FavoritesMenu")
     RegisterForMenu("RaceSexMenu")
+    RegisterForMenu("RaceSex Menu")
     RegisterForUpdate(1.5)
     UnregisterForUpdateGameTime()
     AcqWatchOutfits()
@@ -28,6 +32,7 @@ Event OnInit()
     Actor p = GetActorReference()
     if MainQuest != None && p != None
         MainQuest.EnforceNormalFormLoadCheck(p)
+        MainQuest.AcqSyncSpells(p)
         MainQuest.AcqSyncOutfits(p)
     endif
 EndEvent
@@ -37,6 +42,7 @@ Event OnPlayerLoadGame()
     Actor p = GetActorReference()
     if MainQuest != None && p != None
         MainQuest.EnforceNormalFormLoadCheck(p)
+        MainQuest.AcqSyncSpells(p)
         MainQuest.AcqSyncOutfits(p)
     endif
 EndEvent
@@ -44,6 +50,7 @@ EndEvent
 Event OnUpdate()
     Actor p = GetActorReference()
     if MainQuest != None && p != None
+        MainQuest.AcqSyncSpells(p)
         MainQuest.PollPlayerState(p)
         MainQuest.AcqSyncOutfits(p)
     endif
@@ -63,8 +70,11 @@ Event OnItemAdded(Form akBaseItem, int aiItemCount, ObjectReference akItemRefere
 EndEvent
 
 Event OnMenuOpen(string MenuName)
+    if MainQuest != None && (MenuName == "MagicMenu" || MenuName == "FavoritesMenu")
+        MainQuest.AcqSyncSpells(GetActorReference())
+    endif
     AcaGemMenu(MenuName)
-    if MenuName == "RaceSexMenu"
+    if MenuName == "RaceSexMenu" || MenuName == "RaceSex Menu"
         Actor p = GetActorReference()
         if p != None
             PO3_SKSEFunctions.ResetActor3D(p, "PO3_SKINTINT")
@@ -74,7 +84,10 @@ EndEvent
 
 Event OnMenuClose(string MenuName)
     AcaGemClose(MenuName)
-    if MenuName == "RaceSexMenu"
+    if MainQuest != None && MenuName == "InventoryMenu"
+        MainQuest.AcqSyncSpells(GetActorReference())
+    endif
+    if MenuName == "RaceSexMenu" || MenuName == "RaceSex Menu"
         Actor p = GetActorReference()
         if MainQuest != None && p != None
             MainQuest.HandleRaceMenuClosed(p)
@@ -96,6 +109,9 @@ Event OnObjectEquipped(Form akBaseObject, ObjectReference akReference)
         return
     endif
 
+    if MainQuest != None && akBaseObject == MainQuest.RewardRoyalOutfit
+        MainQuest.AcqRoyalBack(p)
+    endif
     if WitchArmorsList != None && MainQuest != None && MainQuest.AcqRejectArmor(p, akBaseObject, WitchArmorsList)
         p.UnequipItem(akBaseObject, false, true)
         MainQuest.AcqExplainRestriction(akBaseObject)
@@ -107,6 +123,9 @@ Event OnObjectEquipped(Form akBaseObject, ObjectReference akReference)
         if sp != None
             p.UnequipSpell(sp, 0)
             p.UnequipSpell(sp, 1)
+            if MainQuest != None
+                MainQuest.AcqSyncSpells(p)
+            endif
         endif
         Debug.Notification("The dark art refuses your mortal form. Invoke Aspect of the Witch first.")
     endif
@@ -270,3 +289,10 @@ Function AcaGemDraw(Int award)
         UI.SetBool(gemMenu, gemHint + "._visible", True)
     EndIf
 EndFunction
+
+; Catch a tome read in either form, even before the first quest reward.
+Event OnSpellLearned(Spell akSpell)
+    if MainQuest != None && akSpell != None && WitchSpellsList != None && WitchSpellsList.HasForm(akSpell)
+        MainQuest.AcqSyncSpells(GetActorReference())
+    endif
+EndEvent

@@ -45,6 +45,10 @@ Spell Property SpellStranglehold Auto
 Spell Property SpellUmbralMass Auto
 Spell Property SpellPrismaticBeam Auto
 
+bool acqLearnedOminousness = false
+bool acqLearnedRagnarok = false
+bool acqLearnedUmbral = false
+
 Book Property Book1Grimoire Auto
 Book Property Book2Ledger Auto
 Book Property Book3Chronicle Auto
@@ -88,6 +92,8 @@ float LastFoodMsgRealTime = -100.0
 float LastSurvHunger = -1.0
 
 bool acqWardrobeBusy = false
+int acqDressPending = 0
+bool acqEyeFollowup = false
 bool acqRoyalGranted = false
 bool acqWitchPairGranted = false
 
@@ -95,6 +101,18 @@ bool acqWitchPairGranted = false
 ; Form hydration & safe fallbacks (ensures existing saves always work)
 ; ---------------------------------------------------------------------------
 Function EnsureForms()
+    if AspectToggleSpell == None
+        AspectToggleSpell = Game.GetFormFromFile(0x000811, "AcalyphaWitchQuest.esp") as Spell
+    endif
+    if SpellStranglehold == None
+        SpellStranglehold = Game.GetFormFromFile(0x011836, "AcalyphaSpells.esp") as Spell
+    endif
+    if SpellUmbralMass == None
+        SpellUmbralMass = Game.GetFormFromFile(0x00F099, "AcalyphaSpells.esp") as Spell
+    endif
+    if SpellPrismaticBeam == None
+        SpellPrismaticBeam = Game.GetFormFromFile(0x00C8C5, "AcalyphaSpells.esp") as Spell
+    endif
     if WitchRace == None
         WitchRace = Game.GetFormFromFile(0x00013746, "Skyrim.esm") as Race
     endif
@@ -415,6 +433,65 @@ Function ReplaceAllVampireAndVanillaHeads(Actor akPlayer, HeadPart akNewFace)
     ReplaceOneHead(akPlayer, 0x00051624, "Skyrim.esm", akNewFace)
 EndFunction
 
+; The Z power controls the human back even on older saves and after a cure.
+; Leave external skins, the viewer, and the actual Witch skin alone.
+Armor Function AcqHumanSkin(Actor p, Armor current)
+    if current == None || AspectToggleSpell == None
+        return current
+    endif
+    Armor marked = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor
+    Armor plain = Game.GetFormFromFile(0x0008BA, "AcalyphaAppearance.esp") as Armor
+    if marked == None || plain == None || (current != marked && current != plain)
+        return current
+    endif
+    if p.HasSpell(AspectToggleSpell)
+        return marked
+    endif
+    return plain
+EndFunction
+
+Function AcqSyncHumanBack(Actor p)
+    if p == None || AcaQ_IsWitchForm.GetValue() >= 1.0 || IsBeastOrNonNPCRace(p)
+        return
+    endif
+    ActorBase baseNPC = p.GetActorBase()
+    if baseNPC == None
+        return
+    endif
+    Armor current = baseNPC.GetSkin()
+    Armor wanted = AcqHumanSkin(p, current)
+    if current != wanted
+        OrigSkin = wanted
+        baseNPC.SetSkin(wanted)
+        p.QueueNiNodeUpdate()
+        AcqRoyalBack(p)
+    endif
+EndFunction
+
+; A pre-ritual vampire can already wear Royal. Its bodice has its own
+; skin material. Change only its normal on this player after the mesh loads.
+Function AcqRoyalBack(Actor p)
+    if p == None || RewardRoyalOutfit == None || !p.IsEquipped(RewardRoyalOutfit) || !IsPlayerVampire(p)
+        return
+    endif
+    if AspectToggleSpell == None || p.HasSpell(AspectToggleSpell)
+        return
+    endif
+    Utility.Wait(0.25)
+    if AcaQ_IsWitchForm.GetValue() >= 1.0 || !p.IsEquipped(RewardRoyalOutfit) || IsBeastOrNonNPCRace(p)
+        return
+    endif
+    ActorBase baseNPC = p.GetActorBase()
+    Armor plain = Game.GetFormFromFile(0x0008BA, "AcalyphaAppearance.esp") as Armor
+    if baseNPC != None && plain != None && baseNPC.GetSkin() == plain
+        TextureSet sourceTex = Game.GetFormFromFile(0x001001, "AcalyphaItems.esp") as TextureSet
+        TextureSet targetTex = Game.GetFormFromFile(0x0008B8, "AcalyphaAppearance.esp") as TextureSet
+        if sourceTex != None && targetTex != None
+            PO3_SKSEFunctions.ReplaceArmorTextureSet(p, RewardRoyalOutfit, sourceTex, targetTex, 1)
+        endif
+    endif
+EndFunction
+
 Function EnsureHumanSkinIfHumanPreset(Actor akPlayer)
     if akPlayer == None || AcaQ_IsWitchForm.GetValue() >= 1.0 || IsBeastOrNonNPCRace(akPlayer)
         return
@@ -439,10 +516,13 @@ Function EnsureHumanSkinIfHumanPreset(Actor akPlayer)
     if isHumanFace && WitchSkin != None && kBase.GetSkin() == WitchSkin
         Armor humanSkin = Game.GetFormFromFile(0x0008B6, "AcalyphaAppearance.esp") as Armor ; AcaPl_HumanSkin_ARMO
         if humanSkin != None
+            humanSkin = AcqHumanSkin(akPlayer, humanSkin)
             kBase.SetSkin(humanSkin)
             OrigSkin = humanSkin
+            akPlayer.QueueNiNodeUpdate()
         endif
     endif
+    AcqSyncHumanBack(akPlayer)
 EndFunction
 
 Function ReplaceVanillaVampireEyes(Actor akPlayer, HeadPart akNewEyes)
@@ -525,6 +605,25 @@ EndFunction
 ; ---------------------------------------------------------------------------
 ; Appearance Snapshot & Restoration
 ; ---------------------------------------------------------------------------
+; Only read hair from a player choice, never a transient beast or race swap.
+; Updating the human face snapshot while transformed would bake in the witch face.
+Function AcqRememberPlayerHair(Actor akPlayer)
+    ActorBase hairBase = akPlayer.GetActorBase()
+    if hairBase == None || IsBeastOrNonNPCRace(akPlayer)
+        return
+    endif
+    int idx = hairBase.GetNumHeadParts()
+    while idx > 0
+        idx -= 1
+        HeadPart part = hairBase.GetNthHeadPart(idx)
+        if part != None && !part.IsExtraPart() && part.GetType() == 3
+            OrigHair = part
+            OrigHairColor = hairBase.GetHairColor()
+            return
+        endif
+    endwhile
+EndFunction
+
 Function SaveOriginalAppearance(Actor akPlayer, bool abForceRefresh = false)
     if akPlayer == None
         return
@@ -585,6 +684,7 @@ Function SaveOriginalAppearance(Actor akPlayer, bool abForceRefresh = false)
     endif
 
     if bSavedOriginal && !abForceRefresh
+        AcqRememberPlayerHair(akPlayer)
         return
     endif
 
@@ -877,12 +977,100 @@ Function ReplaceOverlayHeadParts(Actor akPlayer, ActorBase akBase, HeadPart akNe
                 akPlayer.ReplaceHeadPart(ovHp, akNewMouth)
             elseif ot == 1 && akNewFace != None && ovHp != akNewFace
                 akPlayer.ReplaceHeadPart(ovHp, akNewFace)
-            elseif ot == 2 && akNewEyes != None && ovHp != akNewEyes
+            elseif ot == 2 && akNewEyes != None && ovHp != akNewEyes && !ovHp.IsExtraPart()
                 akPlayer.ReplaceHeadPart(ovHp, akNewEyes)
             endif
         endif
         oi += 1
     endwhile
+EndFunction
+
+; The saved eye slot and the eye mesh can disagree after a race overlay or
+; a weight rebuild. Update only the player's eyes after the last rebuild.
+HeadPart Function AcqRedEyes(ActorBase baseNPC)
+    if baseNPC.GetSex() == 0 && VampireEyesRedM != None
+        return VampireEyesRedM
+    endif
+    return VampireEyesRedF
+EndFunction
+
+bool Function AcqCanRefreshEyes(Actor p, bool witch)
+    if p == None || bBusy || AcaQ_IsWitchForm == None || witch != (AcaQ_IsWitchForm.GetValue() >= 1.0)
+        return false
+    endif
+    if !p.Is3DLoaded() || p.IsDead() || IsBeastOrNonNPCRace(p) || !IsPlayerVampire(p)
+        return false
+    endif
+    return !UI.IsMenuOpen("RaceSex Menu") && !UI.IsMenuOpen("RaceSexMenu")
+EndFunction
+
+Function AcqFinishEyes(Actor p, bool witch)
+    if !AcqCanRefreshEyes(p, witch)
+        return
+    endif
+    ActorBase baseNPC = p.GetActorBase()
+    if baseNPC == None
+        return
+    endif
+    HeadPart red = AcqRedEyes(baseNPC)
+    HeadPart target = red
+    TextureSet eyeTex = None
+    if witch
+        target = WitchEyes
+        eyeTex = Game.GetFormFromFile(0x000804, "AcalyphaAppearance.esp") as TextureSet
+    else
+        eyeTex = Game.GetFormFromFile(0x000860, "AcalyphaWitchQuest.esp") as TextureSet
+    endif
+    if target == None
+        return
+    endif
+    if !HasSingleExpectedHeadPart(baseNPC, 2, target)
+        SetSingleHeadPartByType(p, baseNPC, 2, target)
+    endif
+
+    ; ReplaceHeadPart affects the loaded mesh even if the base is already right.
+    if witch
+        if red != None && red != target
+            p.ReplaceHeadPart(red, target)
+        endif
+    else
+        if WitchEyes != None && WitchEyes != target
+            p.ReplaceHeadPart(WitchEyes, target)
+        endif
+        HeadPart white = Game.GetFormFromFile(0x000813, "AcalyphaAppearance.esp") as HeadPart
+        if white != None && white != target
+            p.ReplaceHeadPart(white, target)
+        endif
+    endif
+    ReplaceOverlayHeadParts(p, baseNPC, None, None, target)
+
+    ; SKSE queues the mesh change. Recheck the form before touching its texture.
+    Utility.Wait(0.10)
+    if eyeTex != None && AcqCanRefreshEyes(p, witch)
+        p.SetEyeTexture(eyeTex)
+        ; Some FaceGen overlays keep the source shape name after the swap.
+        ; SetNodeTextureSet ignores missing shapes and only edits the loaded 3D.
+        if !witch && baseNPC.GetSex() == 1
+            NetImmerse.SetNodeTextureSet(p, "DawnEyesFemaleV2", eyeTex, false)
+            NetImmerse.SetNodeTextureSet(p, "AcaPl_EyesBlue_HP", eyeTex, false)
+            NetImmerse.SetNodeTextureSet(p, "AcaPl_EyesWhite_HP", eyeTex, false)
+            NetImmerse.SetNodeTextureSet(p, "AcaQ_VampireEyesRedF_HP", eyeTex, false)
+        endif
+    endif
+EndFunction
+
+Function AcqAfterEyeRebuild(Actor p, bool witch)
+    if !IsPlayerVampire(p)
+        return
+    endif
+    ; Wait until the outfit and face have both finished switching.
+    Utility.Wait(0.30)
+    if bBusy || witch != (AcaQ_IsWitchForm.GetValue() >= 1.0)
+        return
+    endif
+    AcqFinishEyes(p, witch)
+    ; One follow-up on the existing player-alias update handles late 3D loads.
+    acqEyeFollowup = true
 EndFunction
 
 Function PollPlayerState(Actor akPlayer)
@@ -910,30 +1098,23 @@ Function PollPlayerState(Actor akPlayer)
         return
     endif
 
-    ; Self-heal Normal-Form vampire eyes (e.g. if Sacrosanct switched race / PlayerIsVampire asynchronously)
+    AcqSyncHumanBack(akPlayer)
+
+    if acqEyeFollowup && akPlayer.Is3DLoaded()
+        acqEyeFollowup = false
+        AcqFinishEyes(akPlayer, AcaQ_IsWitchForm.GetValue() >= 1.0)
+        return
+    endif
+
+    ; A later Sacrosanct conversion can also change the base eye slot.
     if !IsBeastOrNonNPCRace(akPlayer) && AcaQ_IsWitchForm.GetValue() < 1.0 && IsPlayerVampire(akPlayer)
         EnsureForms()
         ActorBase kvb = akPlayer.GetActorBase()
         if kvb != None
-            HeadPart wantEyes = VampireEyesRedF
-            if kvb.GetSex() == 0 && VampireEyesRedM != None
-                wantEyes = VampireEyesRedM
-            endif
-            if wantEyes != None
-                HeadPart curEyes = None
-                int ec = kvb.GetNumHeadParts()
-                int ei = 0
-                while ei < ec
-                    HeadPart ehp = kvb.GetNthHeadPart(ei)
-                    if ehp != None && !ehp.IsExtraPart() && ehp.GetType() == 2
-                        curEyes = ehp
-                    endif
-                    ei += 1
-                endwhile
-                if curEyes != wantEyes
-                    ApplyVampireNormalAppearance(akPlayer)
-                    return
-                endif
+            HeadPart wantEyes = AcqRedEyes(kvb)
+            if wantEyes != None && !HasSingleExpectedHeadPart(kvb, 2, wantEyes)
+                ApplyVampireNormalAppearance(akPlayer)
+                return
             endif
         endif
     endif
@@ -976,6 +1157,7 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
         return
     endif
     bBusy = true
+    acqEyeFollowup = false
     EnsureForms()
     DumpHeadDebug("ApplyVamp_IN", akPlayer)
 
@@ -1011,9 +1193,6 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
             targetBrows = WitchBrows
         endif
         HeadPart targetHair = OrigHair
-        if targetHair == None && targetFace == humanHead
-            targetHair = WitchHair
-        endif
 
         ; Check whether kBase already has a clean single face slot (no Dawnguard vampire head, no duplicate face)
         int faceCount = 0
@@ -1053,10 +1232,7 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
         endif
 
         HeadPart acaHumanEyes = Game.GetFormFromFile(0x0008B1, "AcalyphaAppearance.esp") as HeadPart
-        HeadPart vampEyes = VampireEyesRedF
-        if kBase.GetSex() == 0 && VampireEyesRedM != None
-            vampEyes = VampireEyesRedM
-        endif
+        HeadPart vampEyes = AcqRedEyes(kBase)
         if vampEyes != None
             SetSingleHeadPartByType(akPlayer, kBase, 2, vampEyes)
             ReplaceVanillaVampireEyes(akPlayer, vampEyes)
@@ -1134,11 +1310,13 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
         endif
     endif
 
+    AcqRoyalBack(akPlayer)
     DumpHeadDebug("ApplyVamp_OUT", akPlayer)
     LastObservedRace = akPlayer.GetRace()
     bInitObservedRace = true
     bWasVampire = true
     bBusy = false
+    AcqAfterEyeRebuild(akPlayer, false)
 EndFunction
 
 Function HandleRaceSwitchComplete(Actor akPlayer)
@@ -1226,6 +1404,7 @@ Function HandleRaceMenuClosed(Actor akPlayer)
     endif
 
     if AcaQ_IsWitchForm.GetValue() >= 1.0
+        AcqRememberPlayerHair(akPlayer)
         ApplyWitchForm(akPlayer, false)
     else
         ; Re-snapshot any player edits made inside RaceMenu
@@ -1288,6 +1467,7 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         return
     endif
     bBusy = true
+    acqEyeFollowup = false
     EnsureForms()
 
     if !IsBeastOrNonNPCRace(akPlayer)
@@ -1352,7 +1532,9 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         SetSingleHeadPartByType(akPlayer, kBase, 0, WitchMouth)
         SetSingleHeadPartByType(akPlayer, kBase, 1, WitchFace)
         SetSingleHeadPartByType(akPlayer, kBase, 2, WitchEyes)
-        SetSingleHeadPartByType(akPlayer, kBase, 3, WitchHair)
+        if OrigHair != None && !HasSingleExpectedHeadPart(kBase, 3, OrigHair)
+            SetSingleHeadPartByType(akPlayer, kBase, 3, OrigHair)
+        endif
         SetSingleHeadPartByType(akPlayer, kBase, 4, WitchNoBeard)
         SetSingleHeadPartByType(akPlayer, kBase, 5, WitchNoScar)
         SetSingleHeadPartByType(akPlayer, kBase, 6, WitchBrows)
@@ -1372,8 +1554,8 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
             endif
         endif
         ReplaceBeastAndDefaultMouths(akPlayer, WitchMouth)
-        if WitchHairColor != None
-            kBase.SetHairColor(WitchHairColor)
+        if OrigHairColor != None
+            kBase.SetHairColor(OrigHairColor)
         endif
         ; Native SkinTone tinting (NEVER call PO3_SKSEFunctions.SetSkinColor — causes RaceSexMenu CTD)
         ApplyNativeSkinTone(akPlayer, -7030063) ; 0xFF94BAD1 exact Acalypha porcelain SkinTone
@@ -1401,8 +1583,8 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
             ReplaceVanillaVampireEyes(akPlayer, WitchEyes)
             repairedW = true
         endif
-        if WitchHair != None && !HasSingleExpectedHeadPart(kBase, 3, WitchHair)
-            SetSingleHeadPartByType(akPlayer, kBase, 3, WitchHair)
+        if OrigHair != None && !HasSingleExpectedHeadPart(kBase, 3, OrigHair)
+            SetSingleHeadPartByType(akPlayer, kBase, 3, OrigHair)
             repairedW = true
         endif
         if WitchBrows != None && !HasSingleExpectedHeadPart(kBase, 6, WitchBrows)
@@ -1429,9 +1611,14 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
     LastObservedRace = akPlayer.GetRace()
     bInitObservedRace = true
     bWasVampire = bIsVamp
+    if AcaQ_IsWitchForm.GetValue() < 1.0
+        acqDressPending = 1
+    endif
     AcaQ_IsWitchForm.SetValue(1.0)
+    AcqSyncSpells(akPlayer)
     bBusy = false
     AcqSyncOutfits(akPlayer)
+    AcqAfterEyeRebuild(akPlayer, true)
 EndFunction
 
 Function ApplyNormalForm(Actor akPlayer)
@@ -1439,6 +1626,7 @@ Function ApplyNormalForm(Actor akPlayer)
         return
     endif
     bBusy = true
+    acqEyeFollowup = false
     EnsureForms()
 
     UnequipAllWitchGear(akPlayer)
@@ -1475,6 +1663,7 @@ Function ApplyNormalForm(Actor akPlayer)
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase != None
         if bSavedOriginal
+            OrigSkin = AcqHumanSkin(akPlayer, OrigSkin)
             kBase.SetSkin(OrigSkin)
         endif
 
@@ -1491,10 +1680,7 @@ Function ApplyNormalForm(Actor akPlayer)
         endif
 
         if bIsVamp
-            HeadPart vampEyes = VampireEyesRedF
-            if kBase.GetSex() == 0 && VampireEyesRedM != None
-                vampEyes = VampireEyesRedM
-            endif
+            HeadPart vampEyes = AcqRedEyes(kBase)
             if vampEyes != None
                 SetSingleHeadPartByType(akPlayer, kBase, 2, vampEyes)
                 ReplaceVanillaVampireEyes(akPlayer, vampEyes)
@@ -1616,16 +1802,21 @@ Function ApplyNormalForm(Actor akPlayer)
             endif
         endif
     endif
-    EnsureHumanSkinIfHumanPreset(akPlayer)
 
     DumpHeadDebug("ApplyNormal_OUT", akPlayer)
     LastObservedRace = akPlayer.GetRace()
     bInitObservedRace = true
     bWasVampire = bIsVamp
+    if AcaQ_IsWitchForm.GetValue() >= 1.0
+        acqDressPending = 2
+    endif
     AcaQ_IsWitchForm.SetValue(0.0)
+    EnsureHumanSkinIfHumanPreset(akPlayer)
+    AcqSyncSpells(akPlayer)
     Debug.Notification("Your mortal form returns. The Covenant's relics fall dormant.")
     bBusy = false
     AcqSyncOutfits(akPlayer)
+    AcqAfterEyeRebuild(akPlayer, false)
 EndFunction
 
 Function ToggleWitchForm(Actor akPlayer)
@@ -1662,6 +1853,8 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
             EnsureHumanSkinIfHumanPreset(akPlayer)
             if !bSavedOriginal
                 SaveOriginalAppearance(akPlayer, false)
+            else
+                AcqRememberPlayerHair(akPlayer)
             endif
             if IsPlayerVampire(akPlayer)
                 ApplyVampireNormalAppearance(akPlayer)
@@ -1670,11 +1863,22 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
         else
             ; In Witch Form on load: ensure native porcelain tinting is active (zero PO3_SKINTINT)
             bWasVampire = IsPlayerVampire(akPlayer)
+            ActorBase hairBase = akPlayer.GetActorBase()
+            if hairBase != None
+                if OrigHair != None && !HasSingleExpectedHeadPart(hairBase, 3, OrigHair)
+                    SetSingleHeadPartByType(akPlayer, hairBase, 3, OrigHair)
+                endif
+                if OrigHairColor != None && hairBase.GetHairColor() != OrigHairColor
+                    hairBase.SetHairColor(OrigHairColor)
+                    Game.UpdateHairColor()
+                endif
+            endif
             ApplyNativeSkinTone(akPlayer, -7030063)
             Game.UpdateTintMaskColors()
             akPlayer.QueueNiNodeUpdate()
             Utility.Wait(0.35)
             Game.UpdateTintMaskColors()
+            AcqAfterEyeRebuild(akPlayer, true)
         endif
     endif
 
@@ -1789,6 +1993,34 @@ Function AcqMoveOutfit(Actor p, ObjectReference wardrobe, Armor piece, bool witc
     endif
 EndFunction
 
+; Run once, after both pieces have moved out of (or into) the wardrobe.
+; A maintenance pass or RaceMenu repair must not undo a manual outfit change.
+Function AcqDressAfterChange(Actor p, bool witch, bool vampire)
+    if acqDressPending == 0 || bBusy || witch != (AcaQ_IsWitchForm.GetValue() >= 1.0)
+        return
+    endif
+    int request = acqDressPending
+    acqDressPending = 0
+    Armor piece = None
+    if request == 1 && witch
+        piece = RewardWitchOutfit
+    elseif request == 2 && !witch && vampire
+        piece = RewardRoyalOutfit
+    endif
+    if piece == None || IsBeastOrNonNPCRace(p)
+        return
+    endif
+    ; Allow a delayed inventory transfer to finish, without creating a duplicate.
+    int tries = 0
+    while p.GetItemCount(piece) < 1 && tries < 3
+        Utility.Wait(0.10)
+        tries += 1
+    endwhile
+    if !bBusy && witch == (AcaQ_IsWitchForm.GetValue() >= 1.0) && p.GetItemCount(piece) > 0 && !p.IsEquipped(piece)
+        p.EquipItem(piece, false, true)
+    endif
+EndFunction
+
 Function AcqSyncOutfits(Actor p)
     if p == None || bBusy || acqWardrobeBusy || AcaQ_IsWitchForm == None
         return
@@ -1809,6 +2041,7 @@ Function AcqSyncOutfits(Actor p)
     if witch && wardrobe != None && unshod != None && RewardWitchOutfit != None
         acqWitchPairGranted = true
     endif
+    AcqDressAfterChange(p, witch, vampire)
     acqWardrobeBusy = false
 EndFunction
 
@@ -1837,6 +2070,7 @@ Function TriggerAct1Ritual(Actor akPlayer)
     if SpellStranglehold != None && !akPlayer.HasSpell(SpellStranglehold)
         akPlayer.AddSpell(SpellStranglehold, true)
     endif
+    AcqSyncSpells(akPlayer)
     if RewardWitchOutfit != None
         AcqSyncOutfits(akPlayer)
     endif
@@ -1882,6 +2116,7 @@ Function TriggerAct2Reliquary(Actor akPlayer)
     if SpellUmbralMass != None && !akPlayer.HasSpell(SpellUmbralMass)
         akPlayer.AddSpell(SpellUmbralMass, true)
     endif
+    AcqSyncSpells(akPlayer)
     if Book2Ledger != None
         akPlayer.AddItem(Book2Ledger, 1, false)
     endif
@@ -1925,6 +2160,7 @@ Function TriggerAct3Altar(Actor akPlayer)
     if SpellPrismaticBeam != None && !akPlayer.HasSpell(SpellPrismaticBeam)
         akPlayer.AddSpell(SpellPrismaticBeam, true)
     endif
+    AcqSyncSpells(akPlayer)
     if Book3Chronicle != None
         akPlayer.AddItem(Book3Chronicle, 1, false)
     endif
@@ -1932,4 +2168,37 @@ Function TriggerAct3Altar(Actor akPlayer)
     SetObjectiveCompleted(30, true)
     SetStage(100)
     Debug.Notification("The Incomplete Ritual is sealed. The Skull of the Ominous King is yours.")
+EndFunction
+
+; Remember each learned spell before hiding it. This also migrates existing saves
+; and handles tomes read out of order. Aspect of the Witch remains usable.
+Function AcqSyncSpells(Actor akPlayer)
+    if akPlayer == None || AcaQ_IsWitchForm == None
+        return
+    endif
+    bool visible = AcaQ_IsWitchForm.GetValue() >= 1.0 && !IsBeastOrNonNPCRace(akPlayer)
+    if SpellStranglehold != None && (acqLearnedOminousness || akPlayer.HasSpell(SpellStranglehold))
+        acqLearnedOminousness = true
+        AcqSetSpellVisible(akPlayer, SpellStranglehold, visible)
+    endif
+    if SpellUmbralMass != None && (acqLearnedRagnarok || akPlayer.HasSpell(SpellUmbralMass))
+        acqLearnedRagnarok = true
+        AcqSetSpellVisible(akPlayer, SpellUmbralMass, visible)
+    endif
+    if SpellPrismaticBeam != None && (acqLearnedUmbral || akPlayer.HasSpell(SpellPrismaticBeam))
+        acqLearnedUmbral = true
+        AcqSetSpellVisible(akPlayer, SpellPrismaticBeam, visible)
+    endif
+EndFunction
+
+Function AcqSetSpellVisible(Actor akPlayer, Spell akArt, bool abShow)
+    if abShow
+        if !akPlayer.HasSpell(akArt)
+            akPlayer.AddSpell(akArt, false)
+        endif
+    elseif akPlayer.HasSpell(akArt)
+        akPlayer.UnequipSpell(akArt, 0)
+        akPlayer.UnequipSpell(akArt, 1)
+        akPlayer.RemoveSpell(akArt)
+    endif
 EndFunction

@@ -2,7 +2,7 @@
 <fomod>
   <Name>Witchy - Acalypha All in One</Name>
   <Author>asbatatasquevoam</Author>
-  <Version>0.7.1-husband</Version>
-  <Website>https://github.com/asbatatasquevoam/witchy/tree/husband</Website>
-  <Description>Pacote único Witchy v0.7.1-husband (All-in-One). Reúne Human/Witch Appearance, Gear &amp; Outfits, Spells &amp; Staff (Ominousness, Ragnarök, Umbral), The Incomplete Ritual (com traje Royal para vampiros, guarda-roupa privado da bruxa e AcaGemMeals [E] Eat opcional) e suporte Multiplayer (AcalyphaPeer168 opcional). O mod Hunger agora é standalone (instalado separadamente). Inclui correção do pescoço invisível ao alternar Forma de Bruxa/Normal várias vezes e todos os fixes da linha v0.6.x (Werewolf/Vampire Lord visíveis, 8 raças *RaceVampire limpas, TRIs com VampireMorph neutralizado, Eye 128 Quirk_Eyes_Red automático e zero CTD no showracemenu). Desative os quatro pacotes separados anteriores antes de instalar. Mantenha AcalyphaWitchQuest.esp depois dos outros três ESPs da Acalypha.</Description>
+  <Version>0.7.4-local</Version>
+  <Website>https://github.com/asbatatasquevoam/witchy/tree/main/witchy</Website>
+  <Description>Pacote completo de Witchy v0.7.4-local. Inclui as cores de pele e os pelos pretos da atualização 1.0.1. Na opção Human, a cicatriz nas costas aparece ao aprender Aspect of the Witch. A transformação mantém o cabelo escolhido e equipa o traje de bruxa com botas. Ao voltar à forma normal, vampiros recuperam os olhos vermelhos de Pocky's Quirk Eyes e equipam o traje Royal. As três versões do traje Royal ficam sem chifres. A forma de bruxa mantém os olhos azuis rúnicos. As três magias aprendidas aparecem apenas na forma de bruxa. O instalador mantém as opções de multijogador e de consumo de gemas de alma. Instale Hunger separadamente. Desative o pacote de cores 1.0.1 e as versões anteriores de Witchy. Mantenha AcalyphaWitchQuest.esp depois dos outros três ESPs da Acalypha.</Description>
 </fomod>

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>Witchy - Acalypha All in One (v0.7.1-husband)</moduleName>
+  <moduleName>Witchy - Acalypha All in One (v0.7.4-local)</moduleName>
   <moduleImage path="fomod\images\main.png"/>
   <requiredInstallFiles>
     <folder source="items" destination="" priority="0"/>
@@ -18,12 +18,12 @@
     <file source="docs\Acalypha Items.txt" destination="Docs\Acalypha Items.txt" priority="0"/>
   </requiredInstallFiles>
   <installSteps order="Explicit">
-    <installStep name="Witchy v0.7.1-husband">
+    <installStep name="Witchy v0.7.4-local">
       <optionalFileGroups order="Explicit">
         <group name="Escolha o corpo inicial neste computador" type="SelectExactlyOne">
           <plugins order="Explicit">
             <plugin name="Human / Humano">
-              <description>Recomendado para The Incomplete Ritual. Comece com o preset Witch - Human e o corpo humano UNP 4K. O ritual aplica a forma de bruxa. Inclui os dois presets, as roupas, as magias, o cajado, a missão e todos os fixes de vampiro/werewolf/showracemenu/pescoço. O mod Hunger é instalado separadamente (standalone).</description>
+              <description>Recomendado para The Incomplete Ritual. Comece com o preset Witch - Human e o corpo humano UNP 4K. Mantenha Pocky's Quirk Eyes ativo para os olhos vermelhos de vampiro. As costas ficam lisas até aprender Aspect of the Witch. O ritual mantém o cabelo escolhido e equipa o traje de bruxa com botas. Inclui os dois presets, as roupas, as magias, o cajado, a missão e todos os fixes de vampiro/werewolf/showracemenu/pescoço. O mod Hunger é instalado separadamente (standalone).</description>
               <image path="fomod\images\eyes1.png"/>
               <files>
                 <file source="human_appearance\AcalyphaAppearance.esp" destination="AcalyphaAppearance.esp" priority="1"/>

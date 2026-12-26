@@ -1,8 +1,25 @@
 # Acalypha · Folder guide
 
-This folder is the source for one Mod Organizer 2 installer (**Witchy v0.7.1-husband**). To rebuild the ZIP, select the eight top-level folders together. The ZIP should open directly to those folders, including `fomod/`. Install through MO2 and use only one copy of the mod at a time.
+This folder is the source for one Mod Organizer 2 installer (**Witchy v0.7.4-local**). To rebuild the ZIP, select the eight top-level folders together. The ZIP should open directly to those folders, including `fomod/`. Install through MO2 and use only one copy of the mod at a time.
 
 > **Standalone Hunger:** The `Hunger` mod is distributed separately as a standalone mod and is **not** bundled inside Witchy (`v0.7.1-husband+`). Witchy still keeps legacy hunger stubs and strips the four obsolete Witchy hunger abilities and old Devour power on load for save compatibility.
+
+## Upgrading to v0.7.4-local
+
+This full installer includes the eye and outfit changes. Disable any separate Vampire Eyes Fix when installing it.
+
+- **Vampire eyes.** Leave Pocky's Quirk Eyes enabled. Vampires, including Sacrosanct characters, use `Quirk\Eyes\32_Red.dds` outside Witch Form. The female vampire eye mesh has no rune glow. Witch Form uses its original glowing blue eyes. The quest refreshes the visible eyes after a transformation and when loading a save.
+- **Royal outfits.** Standard, capeless and peltless Royal outfits now leave slot 51 free and have no horns. If you saved with a Royal outfit equipped, unequip it and put it back on once to refresh the model. Witch and Shearling outfits retain their horns.
+
+Install the full archive once in MO2. Replace the previous all-in-one installation and disable the separate **Peach Tones and Black Body Hair** patch. Keep a save from before the upgrade. Choose **Human** for the smooth back before the ritual. The **Witch** starting option deliberately keeps its original marked body.
+
+- **Appearance.** The 1.0.1 colors, black body hair and restored original pink tips are included. The human body texture belongs under `human_appearance/assets`, the transformed body under `witch_appearance/assets` and the body built into outfits under `items`. All three are already installed by the FOMOD.
+- **Back.** The human skin uses `BodySmooth_1_msn.dds` until the player knows **Aspect of the Witch**. Learning the Z power restores the original scar on the human back. The Witch skin keeps its original normal map. All three appearance plugins define the additional human skin so their record IDs agree.
+- **Hair.** Choose a hairstyle and color in RaceMenu. Transforming uses that choice. Keep any mod supplying the hairstyle enabled.
+- **Spells.** Learned **Ominousness**, **Ragnarök** and **Umbral** appear in Witch Form. The quest remembers them while human, including spells from earlier saves and tomes. The Z power remains accessible. Skyrim may clear favorites or hotkeys when spells leave the list.
+- **Outfits.** Entering Witch Form equips the booted Witch's outfit once. You can then change clothes freely. Returning to normal equips the base Royal outfit for a vampire, including Sacrosanct vampires. Other characters keep the previous return behavior. Keep the reward outfits in your inventory so they are available to equip.
+
+The form rules live in the quest and player alias scripts under `questline/Source/Scripts`. Package the matching compiled files under `questline/scripts`. The spell records and tome links in `spells` are unchanged. Use the existing SKSE and powerofthree's Papyrus Extender requirements.
 
 ## Where to make changes
 
@@ -53,7 +70,7 @@ The three spell tomes now teach **Ominousness**, **Ragnarök** and **Umbral**. E
 
 The base Royal outfit can be worn as a vampire or in Witch form. The first confirmed vampire conversion grants it if needed. Act II checks the same reward flag to avoid duplicates. Curing vampirism removes the outfit from the equipped slot if the player is human. It stays in inventory. The capeless and peltless variants keep their existing restrictions.
 
-The ritual grants Witch's outfit and Witch's outfit unshod. On an older save, entering Witch form supplies a missing version on the first check. Both variants move to a private container outside Witch form. They return unequipped. Their crafting recipes are also hidden outside Witch form.
+The ritual grants Witch's outfit and Witch's outfit unshod. On an older save, entering Witch form supplies a missing version on the first check. Both variants move to a private container outside Witch form. When the player transforms again, both variants return and the booted version equips automatically. Their crafting recipes are also hidden outside Witch form.
 
 ## Eating filled soul gems
 
