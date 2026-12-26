@@ -506,7 +506,7 @@ def build_esp() -> bytes:
         + sub("FULL", cstr("Vampire Red Eyes"))
         + sub("MODL", cstr("Actors\\Character\\Character Assets\\EyesFemale.nif"))
         + sub("MODT", eye_modt)
-        + sub("DATA", b"\x04")  # Female, NOT playable in RaceMenu (applied automatically for vampirism)
+        + sub("DATA", b"\x05")  # Playable | Female (matches Quirk_Eyes_Red & FemaleEyesHumanVampire01)
         + sub("PNAM", struct.pack("<I", 2))
         + sub("NAM0", struct.pack("<I", 1))
         + sub("NAM1", cstr("Actors\\Character\\Character Assets\\EyesFemale.tri"))
@@ -523,7 +523,9 @@ def build_esp() -> bytes:
         replaced_tnam = False
         replaced_modl = False
         for t, v in subs:
-            if t == "MODL":
+            if t == "FULL":
+                v = cstr("Vampire Red Eyes")
+            elif t == "MODL":
                 v = cstr(new_modl)
                 replaced_modl = True
             elif t == "MODT":
@@ -560,7 +562,7 @@ def build_esp() -> bytes:
         + sub("FULL", cstr("Vampire Red Eyes"))
         + sub("MODL", cstr("Actors\\Character\\Character Assets\\EyesMale.nif"))
         + sub("MODT", eye_modt)
-        + sub("DATA", b"\x02")  # Male, NOT playable in RaceMenu
+        + sub("DATA", b"\x03")  # Playable | Male (matches Quirk_MaleEyes_RED & MaleEyesHumanVampire01)
         + sub("PNAM", struct.pack("<I", 2))
         + sub("NAM0", struct.pack("<I", 1))
         + sub("NAM1", cstr("Actors\\Character\\Character Assets\\EyesMale.tri"))
@@ -1241,7 +1243,7 @@ def build_esp() -> bytes:
     header = (
         sub("HEDR", struct.pack("<fII", 1.7, total_entries, 0x000900))
         + sub("CNAM", cstr("asbatatasquevoam"))
-        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.6-husband | Neutralizes VampireMorph in FemaleHeadCharGen.tri & MaleHeadCustomizations.tri, fixes plain UTF-8 FULL/DESC + TINL/HCLF on all 8 humanoid *RaceVampire races (Overlay Head Part List 0x04000000 cleared), surgical eye-only vampire transition, exact presets [0,-1,0,0], Hair ExtraPart safe, HeadDebug telemetry."))
+        + sub("SNAM", cstr("Acalypha - 4. The Incomplete Ritual v0.6.7-husband | Playable Eye 128 (Quirk_Eyes_Red) HDPT flags + clean FULL names, immediate & self-healing vampire eye swap, neutral VampireMorph TRIs, clean humanoid *RaceVampire records, zero-CTD native SkinTone, Hunger + Devour Soul Gem."))
         + masters_bytes
     )
     esp_bytes = rec("TES4", 0, header) + groups_bytes

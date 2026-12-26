@@ -873,6 +873,34 @@ Function PollPlayerState(Actor akPlayer)
         return
     endif
 
+    ; Self-heal Normal-Form vampire eyes (e.g. if Sacrosanct switched race / PlayerIsVampire asynchronously)
+    if !IsBeastOrNonNPCRace(akPlayer) && AcaQ_IsWitchForm.GetValue() < 1.0 && IsPlayerVampire(akPlayer)
+        EnsureForms()
+        ActorBase kvb = akPlayer.GetActorBase()
+        if kvb != None
+            HeadPart wantEyes = VampireEyesRedF
+            if kvb.GetSex() == 0 && VampireEyesRedM != None
+                wantEyes = VampireEyesRedM
+            endif
+            if wantEyes != None
+                HeadPart curEyes = None
+                int ec = kvb.GetNumHeadParts()
+                int ei = 0
+                while ei < ec
+                    HeadPart ehp = kvb.GetNthHeadPart(ei)
+                    if ehp != None && !ehp.IsExtraPart() && ehp.GetType() == 2
+                        curEyes = ehp
+                    endif
+                    ei += 1
+                endwhile
+                if curEyes != wantEyes
+                    ApplyVampireNormalAppearance(akPlayer)
+                    return
+                endif
+            endif
+        endif
+    endif
+
     ; Auto-sync mortal RaceMenu preset changes while NOT vampire and NOT Witch Form
     if !IsBeastOrNonNPCRace(akPlayer) && AcaQ_IsWitchForm.GetValue() < 1.0 && !IsPlayerVampire(akPlayer)
         ActorBase kb = akPlayer.GetActorBase()
@@ -987,6 +1015,7 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
             endif
         endif
 
+        HeadPart acaHumanEyes = Game.GetFormFromFile(0x0008B1, "AcalyphaAppearance.esp") as HeadPart
         HeadPart vampEyes = VampireEyesRedF
         if kBase.GetSex() == 0 && VampireEyesRedM != None
             vampEyes = VampireEyesRedM
@@ -994,6 +1023,12 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
         if vampEyes != None
             SetSingleHeadPartByType(akPlayer, kBase, 2, vampEyes)
             ReplaceVanillaVampireEyes(akPlayer, vampEyes)
+            if OrigEyes != None && OrigEyes != vampEyes
+                akPlayer.ReplaceHeadPart(OrigEyes, vampEyes)
+            endif
+            if acaHumanEyes != None && acaHumanEyes != vampEyes
+                akPlayer.ReplaceHeadPart(acaHumanEyes, vampEyes)
+            endif
         endif
 
         if needFaceFix
@@ -1023,7 +1058,14 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
             ReplaceBeastAndDefaultMouths(akPlayer, targetMouth)
         endif
         if vampEyes != None
+            akPlayer.ChangeHeadPart(vampEyes)
             ReplaceVanillaVampireEyes(akPlayer, vampEyes)
+            if OrigEyes != None && OrigEyes != vampEyes
+                akPlayer.ReplaceHeadPart(OrigEyes, vampEyes)
+            endif
+            if acaHumanEyes != None && acaHumanEyes != vampEyes
+                akPlayer.ReplaceHeadPart(acaHumanEyes, vampEyes)
+            endif
         endif
         Game.UpdateTintMaskColors()
     endif
@@ -1084,21 +1126,22 @@ Function HandleRaceSwitchComplete(Actor akPlayer)
             ActorBase kBase = akPlayer.GetActorBase()
             if kBase != None
                 if OrigEyes != None
-                    int hpCount = kBase.GetNumHeadParts()
-                    int hi = 0
-                    while hi < hpCount
-                        HeadPart curHp = kBase.GetNthHeadPart(hi)
-                        if curHp != None && curHp.GetType() == 2
-                            kBase.SetNthHeadPart(OrigEyes, hi)
-                            if curHp != OrigEyes
-                                akPlayer.ReplaceHeadPart(curHp, OrigEyes)
-                            endif
-                        endif
-                        hi += 1
-                    endwhile
+                    SetSingleHeadPartByType(akPlayer, kBase, 2, OrigEyes)
+                    if VampireEyesRedF != None && VampireEyesRedF != OrigEyes
+                        akPlayer.ReplaceHeadPart(VampireEyesRedF, OrigEyes)
+                    endif
+                    if VampireEyesRedM != None && VampireEyesRedM != OrigEyes
+                        akPlayer.ReplaceHeadPart(VampireEyesRedM, OrigEyes)
+                    endif
+                    ReplaceVanillaVampireEyes(akPlayer, OrigEyes)
                     akPlayer.ChangeHeadPart(OrigEyes)
                 endif
-                PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
+                if bSavedSkinTint0
+                    ApplyNativeSkinTone(akPlayer, OrigSkinTint0)
+                    Game.UpdateTintMaskColors()
+                else
+                    PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
+                endif
                 akPlayer.QueueNiNodeUpdate()
             endif
             bWasVampire = false
