@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<fomod>
+  <Name>Witchy - Acalypha All in One</Name>
+  <Author>asbatatasquevoam</Author>
+  <Version>0.7.0-husband</Version>
+  <Website>https://github.com/asbatatasquevoam/witchy/tree/husband</Website>
+  <Description>Pacote único Witchy v0.7.0-husband (All-in-One). Reúne Human/Witch Appearance, Gear &amp; Outfits, Spells &amp; Staff (Ominousness, Ragnarök, Umbral), The Incomplete Ritual (com AcaGemMeals [E] Eat para gemas de alma cheias, traje Royal para vampiros e guarda-roupa privado da bruxa), Multiplayer e o novo sistema Hunger 1.1.2 (Hunger.esp ESL). Inclui todos os fixes da linha v0.6.x: Werewolf/Vampire Lord visíveis, 8 raças *RaceVampire limpas (Overlay Head Part List desativado), TRIs com VampireMorph neutralizado, Eye 128 (Quirk_Eyes_Red) automático e auto-corrigido, e zero CTD no showracemenu. Desative os quatro pacotes separados anteriores antes de instalar. Mantenha AcalyphaWitchQuest.esp depois dos outros três ESPs da Acalypha e mantenha Hunger.esp ativo.</Description>
+</fomod>
