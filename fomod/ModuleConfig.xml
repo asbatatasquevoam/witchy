@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>Witchy - Acalypha All in One (v0.7.0-husband)</moduleName>
+  <moduleName>Witchy - Acalypha All in One (v0.7.1-husband)</moduleName>
   <moduleImage path="fomod\images\main.png"/>
   <requiredInstallFiles>
     <folder source="items" destination="" priority="0"/>
@@ -8,19 +8,22 @@
     <folder source="witch_appearance\assets" destination="" priority="0"/>
     <folder source="witch_appearance\shared" destination="" priority="0"/>
     <folder source="spells" destination="" priority="0"/>
-    <folder source="questline" destination="" priority="0"/>
-    <folder source="hunger" destination="" priority="0"/>
-    <folder source="multiplayer\runtime" destination="" priority="0"/>
+    <file source="questline\AcalyphaWitchQuest.esp" destination="AcalyphaWitchQuest.esp" priority="0"/>
+    <folder source="questline\meshes" destination="meshes" priority="0"/>
+    <folder source="questline\scripts" destination="scripts" priority="0"/>
+    <folder source="questline\Source" destination="Source" priority="0"/>
+    <folder source="multiplayer\runtime\scripts" destination="scripts" priority="0"/>
+    <folder source="multiplayer\runtime\Source" destination="Source" priority="0"/>
     <folder source="docs\AcalyphaPeer168" destination="Docs\AcalyphaPeer168" priority="0"/>
     <file source="docs\Acalypha Items.txt" destination="Docs\Acalypha Items.txt" priority="0"/>
   </requiredInstallFiles>
   <installSteps order="Explicit">
-    <installStep name="Witchy v0.7.0-husband">
+    <installStep name="Witchy v0.7.1-husband">
       <optionalFileGroups order="Explicit">
         <group name="Escolha o corpo inicial neste computador" type="SelectExactlyOne">
           <plugins order="Explicit">
             <plugin name="Human / Humano">
-              <description>Recomendado para The Incomplete Ritual. Comece com o preset Witch - Human e o corpo humano UNP 4K. O ritual aplica a forma de bruxa. Inclui os dois presets, as roupas, as magias, o cajado, a missão, o sistema Hunger 1.1.2 e todos os fixes de vampiro/werewolf/showracemenu.</description>
+              <description>Recomendado para The Incomplete Ritual. Comece com o preset Witch - Human e o corpo humano UNP 4K. O ritual aplica a forma de bruxa. Inclui os dois presets, as roupas, as magias, o cajado, a missão e todos os fixes de vampiro/werewolf/showracemenu/pescoço. O mod Hunger é instalado separadamente (standalone).</description>
               <image path="fomod\images\eyes1.png"/>
               <files>
                 <file source="human_appearance\AcalyphaAppearance.esp" destination="AcalyphaAppearance.esp" priority="1"/>
@@ -30,7 +33,7 @@
               </typeDescriptor>
             </plugin>
             <plugin name="Witch / Bruxa">
-              <description>Comece com o corpo de bruxa da Acalypha, com mãos escuras, cicatriz e garras. Use o preset Witch. A missão e o sistema Hunger 1.1.2 também estão instalados. Para começar a história na forma humana, escolha Human.</description>
+              <description>Comece com o corpo de bruxa da Acalypha, com mãos escuras, cicatriz e garras. Use o preset Witch. A missão também está instalada. Para começar a história na forma humana, escolha Human. O mod Hunger é instalado separadamente (standalone).</description>
               <image path="fomod\images\hair3.png"/>
               <files>
                 <file source="witch_appearance\AcalyphaAppearance.esp" destination="AcalyphaAppearance.esp" priority="1"/>
@@ -40,10 +43,34 @@
               </typeDescriptor>
             </plugin>
             <plugin name="Co-op Viewer / Outro personagem">
-              <description>Mantenha a aparência do seu personagem e veja a Acalypha de outro jogador no Skyrim Together Reborn. Esta opção também instala as roupas, as magias, o cajado, a missão e o sistema Hunger 1.1.2.</description>
+              <description>Mantenha a aparência do seu personagem e veja a Acalypha de outro jogador no Skyrim Together Reborn. Esta opção também instala as roupas, as magias, o cajado e a missão. O mod Hunger é instalado separadamente (standalone).</description>
               <image path="fomod\images\main.png"/>
               <files>
                 <file source="multiplayer\AcalyphaAppearance.esp" destination="AcalyphaAppearance.esp" priority="1"/>
+              </files>
+              <typeDescriptor>
+                <type name="Optional"/>
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+        <group name="Plugins SKSE opcionais (DLLs)" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="AcaGemMeals.dll — Comer Soul Gems no inventário ([E] Eat)">
+              <description>Opcional (exclusiva para Steam Skyrim SE 1.7.104 + SKSE64 2.3.1). Permite comer gemas de alma cheias com [E] Eat no inventário SkyUI para restaurar Magicka (e saciedade se o mod standalone Hunger estiver instalado). Se o Controle Inteligente de Aplicativos (Smart App Control) do Windows 11 bloquear DLLs sem assinatura (erro 000011C7), desmarque esta opção.</description>
+              <image path="fomod\images\main.png"/>
+              <files>
+                <file source="questline\SKSE\Plugins\AcaGemMeals.dll" destination="SKSE\Plugins\AcaGemMeals.dll" priority="1"/>
+              </files>
+              <typeDescriptor>
+                <type name="Recommended"/>
+              </typeDescriptor>
+            </plugin>
+            <plugin name="AcalyphaPeer168.dll — Visualizador Co-op (Skyrim Together Reborn)">
+              <description>Opcional (exclusiva para Steam Skyrim SE 1.7.104 + SKSE64 2.3.1). Necessária apenas no computador Co-op Viewer para aplicar a pele da Acalypha em outro jogador no Skyrim Together Reborn. NÃO é necessária no PC da própria Acalypha. Se o Controle Inteligente de Aplicativos (Smart App Control) do Windows 11 bloquear DLLs sem assinatura (erro 000011C7), desmarque esta opção.</description>
+              <image path="fomod\images\main.png"/>
+              <files>
+                <file source="multiplayer\runtime\SKSE\Plugins\AcalyphaPeer168.dll" destination="SKSE\Plugins\AcalyphaPeer168.dll" priority="1"/>
               </files>
               <typeDescriptor>
                 <type name="Optional"/>

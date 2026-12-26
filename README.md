@@ -1,13 +1,13 @@
-# Witchy — Acalypha All-in-One (`v0.7.0-husband`)
+# Witchy — Acalypha All-in-One (`v0.7.1-husband`)
 
-Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / Anniversary Edition** (`1.7.104` Steam / `SKSE64 2.3.1`), reorganizada em **um único mod AIO com instalador FOMOD** e corpo **UNP / BHUNP 4K nativo** (sem dependência de CBBE), incluindo o novo sistema standalone **`Hunger 1.1.2`**.
+Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / Anniversary Edition** (`1.7.104` Steam / `SKSE64 2.3.1`), reorganizada em **um único mod AIO com instalador FOMOD** e corpo **UNP / BHUNP 4K nativo** (sem dependência de CBBE). O mod **`Hunger`** é mantido e instalado separadamente como mod standalone.
 
-> **Release da branch `husband`:** [**Witchy v0.7.0-husband (All-in-One)**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.7.0-husband)  
-> Asset único pronto para Mod Organizer 2: **`Witchy v0.7.0-husband.zip`**
+> **Release da branch `husband`:** [**Witchy v0.7.1-husband (All-in-One)**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.7.1-husband)  
+> Asset único pronto para Mod Organizer 2: **`Witchy v0.7.1-husband.zip`**
 
 ---
 
-## Estrutura do Pacote Único (`v0.7.0-husband`)
+## Estrutura do Pacote Único (`v0.7.1-husband`)
 
 | Pasta | Conteúdo |
 | --- | --- |
@@ -15,28 +15,26 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 | `witch_appearance/` | Corpo de bruxa (mãos escuras, cicatriz, garras), olhos rúnicos, preset `Witch`, `AcalyphaAppearance.esp` + `shared/` (3 cabelos com física Faster HDT-SMP, sobrancelhas, boca, pés, texturas compartilhadas e `AcalyphaHairSwitch`) |
 | `items/` | Outfits estáticos limpos (`AcalyphaItems.esp`) — *Royal outfit* (liberado para vampiros e Forma de Bruxa), *Shearling outfit*, *Witch's outfit* (+ *unshod*, guardado automaticamente no guarda-roupa privado fora da Forma de Bruxa) |
 | `spells/` | `AcalyphaSpells.esp` + scripts de gravidade e cajado com os nomes atualizados: **Ominousness** (*Stranglehold*), **Ragnarök** (*Umbral Mass* com singularidade 3D e fade-out suave) e **Umbral** (*Prismatic Beam*) |
-| `questline/` | *The Incomplete Ritual* (`AcalyphaWitchQuest.esp`), 8 scripts + `Source/Scripts`, `AcaGemMeals.dll` (**`[E] Eat`** em gemas de alma cheias no inventário), TRIs com `VampireMorph` neutralizado e todos os fixes da linha `v0.6.x` |
-| `hunger/` | Novo sistema standalone **`Hunger 1.1.2`** (`Hunger.esp` **ESL**, barra HUD `Fullness.swf`, `GrHungerPlayer.pex`/`psc`, `Hunger.seq`, `Docs/Hunger.md`) — substitui 100% a mecânica de fome anterior |
-| `multiplayer/` | `AcalyphaAppearance.esp` modo **Co-op Viewer** + `runtime/` (`AcalyphaPeer168.dll`, `AcalyphaPeerAppearance.pex`/`.psc`) |
-| `fomod/` | Instalador FOMOD com escolha do corpo inicial (**Human**, **Witch** ou **Co-op Viewer**) |
+| `questline/` | *The Incomplete Ritual* (`AcalyphaWitchQuest.esp`), 8 scripts + `Source/Scripts`, `AcaGemMeals.dll` (**opcional** no FOMOD — **`[E] Eat`** em gemas de alma cheias no inventário), TRIs com `VampireMorph` neutralizado e todos os fixes da linha `v0.6.x`/`v0.7.x` |
+| `multiplayer/` | `AcalyphaAppearance.esp` modo **Co-op Viewer** + `runtime/` (`AcalyphaPeer168.dll` **opcional** no FOMOD, `AcalyphaPeerAppearance.pex`/`.psc`) |
+| `fomod/` | Instalador FOMOD com escolha do corpo inicial (**Human**, **Witch** ou **Co-op Viewer**) e checkboxes opcionais para as DLLs SKSE |
 | `docs/` | Guia de pastas, notas originais de itens e referências de build (`AcalyphaPeer168`, `AcaGemMeals`) |
 
 ---
 
-## Principais Novidades e Fixes (`v0.7.0-husband`)
+## Principais Novidades e Fixes (`v0.7.1-husband`)
 
-- **Mod único All-in-One:** basta instalar um único ZIP no MO2 (desative antes os 4 pacotes separados antigos da Acalypha).
-- **Novo sistema `Hunger 1.1.2` (`Hunger.esp` ESL):** barra fina cinza acima da Stamina, drenagem realista em 24h acordado (sprint `1.75x`, combate `2.25x`, sprint+combate `3x`, dormir não gasta fome), comida restaura `+30`/`+15` apenas para não-vampiros, sangue restaura 100% via `Necks Bitten` (compatível com **Sacrosanct**), **`F8`** esvazia a barra para teste (`Shift+F8` mantido para o multiplayer). A fome antiga do Mod 4 foi **completamente descartada** e suas 4 abilities obsoletas são removidas ao carregar o save.
-- **`AcaGemMeals` (`[E] Eat` em gemas de alma cheias):** após o Ato I, destaque qualquer gema de alma cheia no inventário SkyUI e pressione **`E`** para consumir (restaura Magicka e a mesma quantidade de saciedade no `Hunger 1.1.2`; remove o antigo poder *Devour Soul Gem* ao carregar o save).
-- **Magias renomeadas:** *Stranglehold* → **Ominousness**, *Umbral Mass* → **Ragnarök**, *Prismatic Beam* → **Umbral** (atualizado em `spells/`, `questline/` e nos livros da quest).
-- **Outfits da quest atualizados:** *Royal outfit* base agora pode ser usado por **vampiros** ou em Forma de Bruxa; *Witch's outfit* (+ *unshod*) são guardados automaticamente no guarda-roupa privado (`0x06000900`) fora da Forma de Bruxa.
-- **Todos os fixes da linha `v0.6.0`–`v0.6.7` incluídos:**
-  - **Werewolf & Vampire Lord visíveis** nos 3 `AcalyphaAppearance.esp`.
-  - **8 raças `*RaceVampire` humanoides corrigidas:** `Overlay Head Part List` (`0x04000000`) desativado, `FULL`/`DESC` em UTF-8 limpo, `TINL`/`HCLF`/`HEAD`/`MPAV`/`DFTF` alinhados com as raças mortais, mantendo `NAM8` e keyword `Vampire` (`0x000A82BB`).
-  - **`VampireMorph` neutralizado** em `femaleheadchargen.tri` e `maleheadcustomizations.tri`.
-  - **Eye 128 (`Quirk_Eyes_Red` / `32_Red.dds`) automático e auto-corrigido** (flags Playable `0x05`/`0x03`, 10 `HDPT`s únicos sem brilho amarelo, troca explícita de `AcaPl_EyesHuman_HP`/`OrigEyes` e polling `OnUpdate(1.5)` substituindo o `OnRaceSwitchComplete` inexistente em `ReferenceAlias`).
-  - **Zero CTD no `showracemenu` (`RaceSexMenu`):** 100% livre de `PO3_SKSEFunctions.SetSkinColor()`, usando tinting nativo seguro + `ResetActor3D("PO3_SKINTINT")`.
-  - **Hair ExtraParts preservados** (`!hp.IsExtraPart()`) e presets exatos `[0, -1, 0, 0]`.
+- **`hunger/` removido do Witchy AIO:** o mod **Hunger** permanece 100% standalone (instalado separadamente no MO2). Witchy mantém os stubs de compatibilidade e remove as 4 abilities antigas + poder *Devour Soul Gem* ao carregar o save.
+- **Fix do pescoço invisível ao alternar Forma de Bruxa ↔ Normal várias vezes:**
+  - `AcaQ_QuestScript`: `SetSingleHeadPartByType()` e `ScrubDuplicateFaceAndEyeSlots()` agora ignoram `!curHp.IsExtraPart()` (evitando sobrescrever `AcaPl_Hair3Scalp_HP`/`AcaPl_Hair3HL_HP` que reportam `type=0, extra=TRUE` e apagavam a boca na Normal Form).
+  - Adicionado `ApplyWeightSafe()` com `Actor.UpdateWeight(neckDelta)` em toda troca de peso e `HasSingleExpectedHeadPart()` após `Utility.Wait(0.35)` para nunca deixar `ChangeHeadPart()` cru após `QueueNiNodeUpdate()`.
+  - `femalehead.nif` e `femalehead_human.nif`: partição 0 de `BSDismemberSkinInstance` alterada de `230` (`SBP_230_NECK`) para `130` (`SBP_130_HEAD`).
+- **DLLs SKSE opcionais no FOMOD (`000011C7` — Windows 11 Smart App Control):**
+  - `AcaGemMeals.dll` (`Recommended`) e `AcalyphaPeer168.dll` (`Optional`, necessária **apenas** no PC **Co-op Viewer**, não no PC da própria Acalypha) agora são opções independentes no instalador.
+  - Se o Windows 11 exibir **`couldn't load plugin (000011C7)`** (`4551` = política de Controle de Aplicativos bloqueando DLL sem assinatura), desmarque a DLL no FOMOD ou desbloqueie o `.zip` em *Propriedades → Desbloquear* (ou ajuste *Controle Inteligente de Aplicativos* nas Configurações de Segurança do Windows).
+
+### Herdado da `v0.7.0-husband` / `v0.6.x`
+- **Mod único All-in-One**, **`AcaGemMeals` (`[E] Eat` em gemas de alma cheias)**, magias renomeadas (**Ominousness**, **Ragnarök**, **Umbral**), *Royal outfit* para vampiros, guarda-roupa privado para *Witch's outfit*, **Werewolf & Vampire Lord visíveis**, **8 raças `*RaceVampire` limpas**, **`VampireMorph` neutralizado**, **Eye 128 (`Quirk_Eyes_Red`) automático**, e **zero CTD no `showracemenu`**.
 
 ---
 
@@ -66,16 +64,17 @@ Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / An
 
 1. Faça um **save separado** antes de atualizar.
 2. **Desative** os 4 pacotes antigos separados da Acalypha (e qualquer mod CBBE antigo).
-3. Instale **`Witchy v0.7.0-husband.zip`** pelo MO2 e escolha o corpo inicial no FOMOD:
+3. Instale **`Witchy v0.7.1-husband.zip`** pelo MO2 e escolha o corpo inicial no FOMOD:
    - **Human / Humano** *(Recomendado)* — começa com `Witch - Human` e corpo humano UNP 4K.
    - **Witch / Bruxa** — começa já com o corpo de bruxa (mãos escuras, cicatriz e garras).
    - **Co-op Viewer** — para outros jogadores verem a Acalypha no Skyrim Together Reborn.
+   - No segundo grupo do FOMOD, marque as DLLs SKSE desejadas (`AcaGemMeals.dll` recomendada; `AcalyphaPeer168.dll` apenas no PC **Co-op Viewer**). Se o Windows 11 Smart App Control bloquear (`000011C7`), deixe a DLL desmarcada.
 4. **Ordem de carga (lado direito do MO2):**
    - `AcalyphaAppearance.esp`
    - `AcalyphaItems.esp`
    - `AcalyphaSpells.esp`
    - `AcalyphaWitchQuest.esp` *(sempre depois dos três acima)*
-   - `Hunger.esp` *(ESL light plugin — deixe ativo)*
+   - *(Opcional/separado)* `Hunger.esp` (standalone)
 
 ---
 

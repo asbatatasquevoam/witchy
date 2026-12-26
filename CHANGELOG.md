@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.7.1-husband (Hunger Standalone + Fix Pescoço Invisível + DLLs Opcionais no FOMOD)
+- **`hunger/` removido do pacote AIO:** o mod **Hunger** volta a ser distribuído separadamente como mod standalone. Os stubs no-op de fome legada e a remoção das 4 abilities antigas + poder *Devour Soul Gem* permanecem no `AcaQ_QuestScript` para compatibilidade com saves antigos.
+- **Fix do pescoço invisível após alternar Forma de Bruxa ↔ Normal várias vezes:**
+  - `AcaQ_QuestScript.psc`/`.pex` (`56,057 B`, EOF exato, `object.size` corrigido, zero `SetSkinColor`): `SetSingleHeadPartByType()` e `ScrubDuplicateFaceAndEyeSlots()` agora ignoram `!curHp.IsExtraPart()` (preservando `AcaPl_Hair3Scalp_HP`/`AcaPl_Hair3HL_HP` que reportam `type=0, extra=TRUE` e evitando remoção de `AcaPl_Mouth_HP`); adicionado `ApplyWeightSafe()` chamando `Actor.UpdateWeight(neckDelta)` em `ApplyWitchForm()` e `RestoreMortalHeadAndMorphs()`; adicionado `HasSingleExpectedHeadPart()` pós-`Utility.Wait(0.35)` evitando deixar `ChangeHeadPart()` cru após `QueueNiNodeUpdate()`.
+  - `femalehead.nif` e `femalehead_human.nif`: partição 0 de `BSDismemberSkinInstance` alterada de `230` (`SBP_230_NECK`) para `130` (`SBP_130_HEAD`).
+- **DLLs SKSE opcionais no FOMOD (`000011C7` — Windows 11 Smart App Control):**
+  - `fomod/ModuleConfig.xml` agora oferece um segundo grupo (`SelectAny`) para **`AcaGemMeals.dll`** (`Recommended`) e **`AcalyphaPeer168.dll`** (`Optional` — necessária apenas no PC **Co-op Viewer**), evitando bloquear o jogo em PCs onde o Controle Inteligente de Aplicativos bloqueia DLLs sem assinatura (`4551`).
+  - Documentado erro `000011C7` e passos legítimos em `docs/README.md`, `README.md` e `fomod/info.xml`.
+
 ## v0.7.0-husband (Mod Único All-in-One + Hunger 1.1.2 + AcaGemMeals + Todos os Fixes v0.6.x)
 - **Reestruturação completa em mod único (`Witchy`):** pastas reorganizadas exatamente conforme o pacote unificado (`docs/`, `fomod/`, `human_appearance/`, `hunger/`, `items/`, `multiplayer/`, `questline/`, `spells/`, `witch_appearance/`), com um único instalador FOMOD (`fomod/ModuleConfig.xml` corrigido para caminhos com `_` e incluindo `hunger/`).
 - **Novo sistema `Hunger 1.1.2` (`hunger/Hunger.esp` ESL):**

@@ -651,7 +651,7 @@ Function SetSingleHeadPartByType(Actor akPlayer, ActorBase akBase, int aiType, H
     int i = 0
     while i < curCount
         HeadPart curHp = akBase.GetNthHeadPart(i)
-        if curHp != None && curHp.GetType() == aiType
+        if curHp != None && !curHp.IsExtraPart() && curHp.GetType() == aiType
             if !foundFirst
                 foundFirst = true
                 if akPart != None
@@ -688,7 +688,7 @@ Function ScrubDuplicateFaceAndEyeSlots(Actor akPlayer, ActorBase akBase, HeadPar
     int i = 0
     while i < curCount
         HeadPart curHp = akBase.GetNthHeadPart(i)
-        if curHp != None
+        if curHp != None && !curHp.IsExtraPart()
             int ht = curHp.GetType()
             if ht == 1
                 if !seenFace && akKeepFace != None
@@ -732,6 +732,11 @@ Function ScrubDuplicateFaceAndEyeSlots(Actor akPlayer, ActorBase akBase, HeadPar
                     akPlayer.ReplaceHeadPart(curHp, WitchNoScar)
                 endif
             endif
+        elseif curHp != None && IsDawnguardVampireHead(curHp)
+            if WitchNoScar != None
+                akBase.SetNthHeadPart(WitchNoScar, i)
+                akPlayer.ReplaceHeadPart(curHp, WitchNoScar)
+            endif
         endif
         i += 1
     endwhile
@@ -770,12 +775,43 @@ Function DumpHeadDebug(string asTag, Actor akPlayer)
     endwhile
 EndFunction
 
+Function ApplyWeightSafe(Actor akPlayer, ActorBase akBase, float afNewWeight)
+    if akPlayer == None || akBase == None
+        return
+    endif
+    float oldWeight = akBase.GetWeight()
+    float neckDelta = (oldWeight / 100.0) - (afNewWeight / 100.0)
+    akBase.SetWeight(afNewWeight)
+    akPlayer.UpdateWeight(neckDelta)
+EndFunction
+
+bool Function HasSingleExpectedHeadPart(ActorBase akBase, int aiType, HeadPart akExpected)
+    if akBase == None || akExpected == None
+        return true
+    endif
+    int matches = 0
+    int totalOfType = 0
+    int n = akBase.GetNumHeadParts()
+    int i = 0
+    while i < n
+        HeadPart hp = akBase.GetNthHeadPart(i)
+        if hp != None && !hp.IsExtraPart() && hp.GetType() == aiType
+            totalOfType += 1
+            if hp == akExpected
+                matches += 1
+            endif
+        endif
+        i += 1
+    endwhile
+    return (totalOfType == 1 && matches == 1)
+EndFunction
+
 Function RestoreMortalHeadAndMorphs(Actor akPlayer, ActorBase akBase)
     if akPlayer == None || akBase == None
         return
     endif
     if bSavedRaceSex
-        akBase.SetWeight(OrigWeight)
+        ApplyWeightSafe(akPlayer, akBase, OrigWeight)
     endif
     if bSavedFaceDetails
         if OrigHeadTex != None
@@ -1052,14 +1088,19 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
         if OrigHeadTex != None
             kBase.SetFaceTextureSet(OrigHeadTex)
         endif
-        if needFaceFix && targetFace != None
+        bool repairedV = false
+        if needFaceFix && targetFace != None && !HasSingleExpectedHeadPart(kBase, 1, targetFace)
+            SetSingleHeadPartByType(akPlayer, kBase, 1, targetFace)
             ReplaceAllVampireAndVanillaHeads(akPlayer, targetFace)
+            repairedV = true
         endif
-        if needFaceFix && targetMouth != None
+        if needFaceFix && targetMouth != None && !HasSingleExpectedHeadPart(kBase, 0, targetMouth)
+            SetSingleHeadPartByType(akPlayer, kBase, 0, targetMouth)
             ReplaceBeastAndDefaultMouths(akPlayer, targetMouth)
+            repairedV = true
         endif
-        if vampEyes != None
-            akPlayer.ChangeHeadPart(vampEyes)
+        if vampEyes != None && !HasSingleExpectedHeadPart(kBase, 2, vampEyes)
+            SetSingleHeadPartByType(akPlayer, kBase, 2, vampEyes)
             ReplaceVanillaVampireEyes(akPlayer, vampEyes)
             if OrigEyes != None && OrigEyes != vampEyes
                 akPlayer.ReplaceHeadPart(OrigEyes, vampEyes)
@@ -1067,8 +1108,30 @@ Function ApplyVampireNormalAppearance(Actor akPlayer)
             if acaHumanEyes != None && acaHumanEyes != vampEyes
                 akPlayer.ReplaceHeadPart(acaHumanEyes, vampEyes)
             endif
+            repairedV = true
         endif
-        Game.UpdateTintMaskColors()
+        if kBase.GetNumOverlayHeadParts() > 0
+            if needFaceFix
+                ReplaceOverlayHeadParts(akPlayer, kBase, targetMouth, targetFace, vampEyes)
+            else
+                ReplaceOverlayHeadParts(akPlayer, kBase, None, None, vampEyes)
+            endif
+            repairedV = true
+        endif
+        if repairedV
+            if needFaceFix
+                ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, targetFace, vampEyes)
+            else
+                ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, None, vampEyes)
+            endif
+            akPlayer.UpdateWeight(0.0)
+            akPlayer.QueueNiNodeUpdate()
+            Utility.Wait(0.2)
+            Game.UpdateTintMaskColors()
+        else
+            akPlayer.UpdateWeight(0.0)
+            Game.UpdateTintMaskColors()
+        endif
     endif
 
     DumpHeadDebug("ApplyVamp_OUT", akPlayer)
@@ -1266,7 +1329,7 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
 
     ActorBase kBase = akPlayer.GetActorBase()
     if kBase != None
-        kBase.SetWeight(0.0)
+        ApplyWeightSafe(akPlayer, kBase, 0.0)
         if WitchSkin != None
             kBase.SetSkin(WitchSkin)
         endif
@@ -1322,24 +1385,44 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
         if WitchHeadTex != None
             kBase.SetFaceTextureSet(WitchHeadTex)
         endif
-        if WitchFace != None
-            akPlayer.ChangeHeadPart(WitchFace)
+        bool repairedW = false
+        if WitchMouth != None && !HasSingleExpectedHeadPart(kBase, 0, WitchMouth)
+            SetSingleHeadPartByType(akPlayer, kBase, 0, WitchMouth)
+            ReplaceBeastAndDefaultMouths(akPlayer, WitchMouth)
+            repairedW = true
+        endif
+        if WitchFace != None && !HasSingleExpectedHeadPart(kBase, 1, WitchFace)
+            SetSingleHeadPartByType(akPlayer, kBase, 1, WitchFace)
             ReplaceAllVampireAndVanillaHeads(akPlayer, WitchFace)
+            repairedW = true
         endif
-        if WitchHair != None
-            akPlayer.ChangeHeadPart(WitchHair)
-        endif
-        if WitchBrows != None
-            akPlayer.ChangeHeadPart(WitchBrows)
-        endif
-        ReplaceBeastAndDefaultMouths(akPlayer, WitchMouth)
-        if WitchEyes != None
-            akPlayer.ChangeHeadPart(WitchEyes)
+        if WitchEyes != None && !HasSingleExpectedHeadPart(kBase, 2, WitchEyes)
+            SetSingleHeadPartByType(akPlayer, kBase, 2, WitchEyes)
             ReplaceVanillaVampireEyes(akPlayer, WitchEyes)
+            repairedW = true
         endif
-        ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, WitchFace, WitchEyes)
-        ReplaceOverlayHeadParts(akPlayer, kBase, WitchMouth, WitchFace, WitchEyes)
-        Game.UpdateTintMaskColors()
+        if WitchHair != None && !HasSingleExpectedHeadPart(kBase, 3, WitchHair)
+            SetSingleHeadPartByType(akPlayer, kBase, 3, WitchHair)
+            repairedW = true
+        endif
+        if WitchBrows != None && !HasSingleExpectedHeadPart(kBase, 6, WitchBrows)
+            SetSingleHeadPartByType(akPlayer, kBase, 6, WitchBrows)
+            repairedW = true
+        endif
+        if kBase.GetNumOverlayHeadParts() > 0
+            ReplaceOverlayHeadParts(akPlayer, kBase, WitchMouth, WitchFace, WitchEyes)
+            repairedW = true
+        endif
+        if repairedW
+            ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, WitchFace, WitchEyes)
+            akPlayer.UpdateWeight(0.0)
+            akPlayer.QueueNiNodeUpdate()
+            Utility.Wait(0.2)
+            Game.UpdateTintMaskColors()
+        else
+            akPlayer.UpdateWeight(0.0)
+            Game.UpdateTintMaskColors()
+        endif
     endif
 
     DumpHeadDebug("ApplyWitch_OUT", akPlayer)
@@ -1427,24 +1510,47 @@ Function ApplyNormalForm(Actor akPlayer)
             if OrigHeadTex != None
                 kBase.SetFaceTextureSet(OrigHeadTex)
             endif
-            if OrigFace != None
-                ReplaceAllVampireAndVanillaHeads(akPlayer, OrigFace)
-            endif
-            if OrigMouth != None
+            bool repairedNV = false
+            if OrigMouth != None && !HasSingleExpectedHeadPart(kBase, 0, OrigMouth)
+                SetSingleHeadPartByType(akPlayer, kBase, 0, OrigMouth)
                 ReplaceBeastAndDefaultMouths(akPlayer, OrigMouth)
+                if WitchMouth != None && OrigMouth != WitchMouth
+                    akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
+                endif
+                repairedNV = true
             endif
-            if OrigHair != None
-                akPlayer.ChangeHeadPart(OrigHair)
+            if OrigFace != None && !HasSingleExpectedHeadPart(kBase, 1, OrigFace)
+                SetSingleHeadPartByType(akPlayer, kBase, 1, OrigFace)
+                ReplaceAllVampireAndVanillaHeads(akPlayer, OrigFace)
+                repairedNV = true
             endif
-            if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
-                akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
-            endif
-            if vampEyes != None
+            if vampEyes != None && !HasSingleExpectedHeadPart(kBase, 2, vampEyes)
+                SetSingleHeadPartByType(akPlayer, kBase, 2, vampEyes)
                 ReplaceVanillaVampireEyes(akPlayer, vampEyes)
+                repairedNV = true
             endif
-            ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, OrigFace, vampEyes)
-            ReplaceOverlayHeadParts(akPlayer, kBase, OrigMouth, OrigFace, vampEyes)
-            Game.UpdateTintMaskColors()
+            if OrigHair != None && !HasSingleExpectedHeadPart(kBase, 3, OrigHair)
+                SetSingleHeadPartByType(akPlayer, kBase, 3, OrigHair)
+                repairedNV = true
+            endif
+            if OrigBrows != None && !HasSingleExpectedHeadPart(kBase, 6, OrigBrows)
+                SetSingleHeadPartByType(akPlayer, kBase, 6, OrigBrows)
+                repairedNV = true
+            endif
+            if kBase.GetNumOverlayHeadParts() > 0
+                ReplaceOverlayHeadParts(akPlayer, kBase, OrigMouth, OrigFace, vampEyes)
+                repairedNV = true
+            endif
+            if repairedNV
+                ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, OrigFace, vampEyes)
+                akPlayer.UpdateWeight(0.0)
+                akPlayer.QueueNiNodeUpdate()
+                Utility.Wait(0.2)
+                Game.UpdateTintMaskColors()
+            else
+                akPlayer.UpdateWeight(0.0)
+                Game.UpdateTintMaskColors()
+            endif
         else
             if OrigEyes != None
                 SetSingleHeadPartByType(akPlayer, kBase, 2, OrigEyes)
@@ -1464,22 +1570,49 @@ Function ApplyNormalForm(Actor akPlayer)
             if OrigHeadTex != None
                 kBase.SetFaceTextureSet(OrigHeadTex)
             endif
-            if OrigFace != None
-                ReplaceAllVampireAndVanillaHeads(akPlayer, OrigFace)
-            endif
-            if OrigMouth != None
+            bool repairedNM = false
+            if OrigMouth != None && !HasSingleExpectedHeadPart(kBase, 0, OrigMouth)
+                SetSingleHeadPartByType(akPlayer, kBase, 0, OrigMouth)
                 ReplaceBeastAndDefaultMouths(akPlayer, OrigMouth)
+                if WitchMouth != None && OrigMouth != WitchMouth
+                    akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
+                endif
+                repairedNM = true
             endif
-            if OrigHair != None
-                akPlayer.ChangeHeadPart(OrigHair)
+            if OrigFace != None && !HasSingleExpectedHeadPart(kBase, 1, OrigFace)
+                SetSingleHeadPartByType(akPlayer, kBase, 1, OrigFace)
+                ReplaceAllVampireAndVanillaHeads(akPlayer, OrigFace)
+                repairedNM = true
             endif
-            if OrigMouth != None && WitchMouth != None && OrigMouth != WitchMouth
-                akPlayer.ReplaceHeadPart(WitchMouth, OrigMouth)
+            if OrigEyes != None && !HasSingleExpectedHeadPart(kBase, 2, OrigEyes)
+                SetSingleHeadPartByType(akPlayer, kBase, 2, OrigEyes)
+                repairedNM = true
             endif
-            ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, OrigFace, OrigEyes)
-            ReplaceOverlayHeadParts(akPlayer, kBase, OrigMouth, OrigFace, OrigEyes)
-            if bSavedSkinTint0
-                Game.UpdateTintMaskColors()
+            if OrigHair != None && !HasSingleExpectedHeadPart(kBase, 3, OrigHair)
+                SetSingleHeadPartByType(akPlayer, kBase, 3, OrigHair)
+                repairedNM = true
+            endif
+            if OrigBrows != None && !HasSingleExpectedHeadPart(kBase, 6, OrigBrows)
+                SetSingleHeadPartByType(akPlayer, kBase, 6, OrigBrows)
+                repairedNM = true
+            endif
+            if kBase.GetNumOverlayHeadParts() > 0
+                ReplaceOverlayHeadParts(akPlayer, kBase, OrigMouth, OrigFace, OrigEyes)
+                repairedNM = true
+            endif
+            if repairedNM
+                ScrubDuplicateFaceAndEyeSlots(akPlayer, kBase, OrigFace, OrigEyes)
+                akPlayer.UpdateWeight(0.0)
+                akPlayer.QueueNiNodeUpdate()
+                Utility.Wait(0.2)
+                if bSavedSkinTint0
+                    Game.UpdateTintMaskColors()
+                endif
+            else
+                akPlayer.UpdateWeight(0.0)
+                if bSavedSkinTint0
+                    Game.UpdateTintMaskColors()
+                endif
             endif
         endif
     endif
