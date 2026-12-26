@@ -9,7 +9,6 @@
     <folder source="witch_appearance\shared" destination="" priority="0"/>
     <folder source="spells" destination="" priority="0"/>
     <folder source="questline" destination="" priority="0"/>
-    <folder source="hunger" destination="" priority="0"/>
     <folder source="multiplayer\runtime" destination="" priority="0"/>
     <folder source="docs\AcalyphaPeer168" destination="Docs\AcalyphaPeer168" priority="0"/>
     <file source="docs\Acalypha Items.txt" destination="Docs\Acalypha Items.txt" priority="0"/>
@@ -20,7 +19,7 @@
         <group name="Escolha o corpo inicial neste computador" type="SelectExactlyOne">
           <plugins order="Explicit">
             <plugin name="Human / Humano">
-              <description>Recomendado para The Incomplete Ritual. Comece com o preset Witch - Human e o corpo humano UNP 4K. O ritual aplica a forma de bruxa. Inclui os dois presets, as roupas, as magias, o cajado, a missão, o sistema Hunger 1.1.2 e todos os fixes de vampiro/werewolf/showracemenu.</description>
+              <description>Recomendado para The Incomplete Ritual. Comece com o preset Witch - Human e o corpo humano UNP 4K. O ritual aplica a forma de bruxa. Inclui os dois presets, as roupas, as magias, o cajado, a missão e todos os fixes de vampiro/werewolf/showracemenu.</description>
               <image path="fomod\images\eyes1.png"/>
               <files>
                 <file source="human_appearance\AcalyphaAppearance.esp" destination="AcalyphaAppearance.esp" priority="1"/>
@@ -30,7 +29,7 @@
               </typeDescriptor>
             </plugin>
             <plugin name="Witch / Bruxa">
-              <description>Comece com o corpo de bruxa da Acalypha, com mãos escuras, cicatriz e garras. Use o preset Witch. A missão e o sistema Hunger 1.1.2 também estão instalados. Para começar a história na forma humana, escolha Human.</description>
+              <description>Comece com o corpo de bruxa da Acalypha, com mãos escuras, cicatriz e garras. Use o preset Witch. Esta opção também inclui a missão. Para começar a história na forma humana, escolha Human.</description>
               <image path="fomod\images\hair3.png"/>
               <files>
                 <file source="witch_appearance\AcalyphaAppearance.esp" destination="AcalyphaAppearance.esp" priority="1"/>
@@ -40,7 +39,7 @@
               </typeDescriptor>
             </plugin>
             <plugin name="Co-op Viewer / Outro personagem">
-              <description>Mantenha a aparência do seu personagem e veja a Acalypha de outro jogador no Skyrim Together Reborn. Esta opção também instala as roupas, as magias, o cajado, a missão e o sistema Hunger 1.1.2.</description>
+              <description>Mantenha a aparência do seu personagem e veja a Acalypha de outro jogador no Skyrim Together Reborn. Esta opção também instala as roupas, as magias, o cajado e a missão.</description>
               <image path="fomod\images\main.png"/>
               <files>
                 <file source="multiplayer\AcalyphaAppearance.esp" destination="AcalyphaAppearance.esp" priority="1"/>

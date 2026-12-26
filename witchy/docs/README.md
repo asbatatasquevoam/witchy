@@ -1,6 +1,6 @@
 # Acalypha · Folder guide
 
-This folder is the source for one Mod Organizer 2 installer (**Witchy v0.7.0-husband**). To rebuild the ZIP, select the nine top-level folders together. The ZIP should open directly to those folders, including `fomod/`. Install through MO2 and use only one copy of the mod at a time.
+To build the Mod Organizer 2 installer for **Witchy v0.7.0-husband**, zip the eight folders inside `witchy/` together. The ZIP should open directly to those folders, including `fomod/`. Install through MO2 and use only one copy of Witchy at a time.
 
 ## Where to make changes
 
@@ -11,7 +11,6 @@ This folder is the source for one Mod Organizer 2 installer (**Witchy v0.7.0-hus
 | `witch_appearance` | Witch body, runic eyes, face, sculpt, Witch preset and Witch starting plugin. The shared subfolder contains hair, physics, brows, mouth, feet, shared skin maps, the hair-switch script and the appearance startup file. |
 | `spells` | AcalyphaSpells.esp, spell tomes, magic effects, gravity scripts, staff meshes and textures |
 | `questline` | AcalyphaWitchQuest.esp, the eight scripts (and `Source/Scripts`) for The Incomplete Ritual, neutralized `VampireMorph` `.tri` meshes, and the `AcaGemMeals.dll` inventory helper for soul gems |
-| `hunger` | Standalone ESL plugin `Hunger.esp` (`Hunger 1.1.2`), HUD bar (`Fullness.swf`), `GrHungerPlayer.pex`/`psc`, `Hunger.seq`, and `Docs/Hunger.md` |
 | `docs` | This guide, the original item notes and multiplayer/soul-gem build references. The item notes describe an older standalone release. |
 | `multiplayer` | The co-op viewer starting plugin and the runtime folder with the peer DLL, compiled appearance script and script source |
 | `fomod` | Installer options, mod information and preview images |
@@ -44,19 +43,21 @@ The ritual grants Witch's outfit and Witch's outfit unshod. On an older save, en
 4. Enter Witch form, equip one of the two outfits, and switch back. Both should leave the inventory. Save, reload, and transform again. Confirm that the two outfits return without auto-equipping or multiplying.
 5. Before removing the updated mod or reverting to an earlier build, return to Witch form to retrieve any stored outfits. Keep a separate pre-update save for rollback.
 
-## Standalone Hunger update · 0.6.1-aio.3
+## Optional standalone Hunger
 
-Witchy no longer runs a hunger timer or modifies food, feeding, Survival hunger or regeneration. Loading an older save removes the four obsolete Witchy hunger abilities. Their IDs remain reserved so the save can identify them.
+Witchy can run without Hunger. For the gray fullness bar, food and blood refills, and starvation damage, install [Hunger](../../hungry/Docs/Hunger.md) separately on each computer. Zip the contents of `hungry/` so `Hunger.esp` sits at the root of its own archive.
 
-Install Hunger separately on each computer to get the gray fullness bar. Turn off other hunger systems, including Survival Mode, if you want only Hunger and Sacrosanct handling feeding. Sacrosanct still manages its vampire stages. Press F8 in gameplay to test starvation. Shift+F8 keeps its multiplayer function.
+If your previous Witchy installation included Hunger, make a separate save first. In MO2, choose **Replace** when reinstalling Witchy so the old Hunger files are removed. Keep your appearance choice and enable standalone Hunger and `Hunger.esp` before loading that save.
 
-Make a separate save before upgrading. Disable the four older standalone Acalypha packages and previous all-in-one versions before enabling this build. Keep your existing appearance choice and plugin order.
+Non-vampires restore fullness with food. Vampires refill the bar when the game records a successful feed. Sacrosanct continues to manage thirst, vampire stages and powers. Loading an older save still removes the four obsolete Witchy hunger abilities.
+
+Turn off other hunger systems, including Survival Mode, if you want only Hunger and Sacrosanct handling feeding. **Shift+F8** keeps its multiplayer function.
 
 ## Eating filled soul gems
 
 After the Act I ritual unlocks the Witch transformation, highlight a filled soul gem in your inventory and press **E** when the bottom action bar shows **[E] Eat** in place of **[E] Use**. The item card shows the percentage restored. The option stays available after you return to human form, including if you are a vampire. There is no need to equip a power or press Z.
 
-Each press consumes one gem, including its shell. It restores the listed percentage of maximum Magicka. With Hunger 1.1.1 enabled, it also restores the same number of fullness points. Both meters stop at their maximum. A soul gem never advances Sacrosanct's blood feeding or vampire stages.
+Each press consumes one gem, including its shell. It restores the listed percentage of maximum Magicka. With standalone Hunger enabled, it also restores the same number of fullness points. Both meters stop at their maximum. A soul gem never advances Sacrosanct's blood feeding or vampire stages.
 
 | Gem | Petty soul | Lesser soul | Common soul | Greater soul | Grand soul |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -73,7 +74,7 @@ The six ordinary gem types are supported, whether found filled or filled by the 
 
 ### Installation and first test
 
-- Make a separate save before upgrading. Use Acalypha All in One 0.6.1-aio.5 with Hunger 1.1.1, SkyUI, Steam Skyrim SE 1.7.104 and SKSE64 2.3.1. The inventory helper is specific to that game and SKSE build. It is included in Witchy under `SKSE/Plugins/AcaGemMeals.dll` after installation.
-- Keep the same appearance selection. Disable earlier all-in-one and standalone Acalypha packages. Install the same two updates on each co-op computer. The old Devour power is removed on load. Aspect of the Witch keeps working as before.
-- For the first check, carry an empty gem and a filled one of the same type. Confirm that only the filled one offers **[E] Eat** after the unlock. Spend some Magicka, then eat it. Confirm that exactly one filled gem disappears, the empty gem remains, and both meters rise. Switch forms and repeat.
-- For a test from empty, prepare a full Black Soul Gem, spend your Magicka, and press **F8** outside the menu to empty the gray meter. This starts starvation damage. Open the inventory promptly and eat the gem. Use the pre-update save if you need to roll back.
+- Make a separate save before upgrading. Use Witchy with SkyUI, Steam Skyrim SE 1.7.104 and SKSE64 2.3.1. The inventory helper is specific to that game and SKSE build. It is included in Witchy under `SKSE/Plugins/AcaGemMeals.dll` after installation.
+- Keep the same appearance selection. Disable earlier all-in-one and standalone Acalypha packages. Use matching mod versions on each co-op computer. The old Devour power is removed on load. Aspect of the Witch keeps working as before.
+- Carry an empty gem and a filled one of the same type. Confirm that only the filled one offers **[E] Eat** after the unlock. Spend some Magicka, then eat it. Confirm that exactly one filled gem disappears, the empty gem remains, and Magicka rises. Switch forms and repeat.
+- With standalone Hunger enabled, prepare a full Black Soul Gem, spend your Magicka, and press **F8** outside the menu to empty the gray meter. This starts starvation damage. Open the inventory promptly and eat the gem. Check that both meters refill. Use the pre-update save if you need to roll back.
