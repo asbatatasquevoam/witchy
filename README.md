@@ -1,90 +1,84 @@
-# Witchy — Acalypha Jogável (Skyrim SE / AE • UNP / BHUNP • Skyrim Together Reborn)
+# Witchy — Acalypha All-in-One (`v0.7.0-husband`)
 
-Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / Anniversary Edition**, dividida em **três mods 100% independentes** com corpo **UNP 4K nativo** (compatível com **BHUNP / UUNP** e **Faster HDT-SMP**), sem dependência de CBBE.
+Adaptação jogável da follower **Acalypha** para **Skyrim Special Edition / Anniversary Edition** (`1.7.104` Steam / `SKSE64 2.3.1`), reorganizada em **um único mod AIO com instalador FOMOD** e corpo **UNP / BHUNP 4K nativo** (sem dependência de CBBE), incluindo o novo sistema standalone **`Hunger 1.1.2`**.
 
-> **Pre-release da branch `husband` (checkpoint estável pronto para MO2):** [**v0.4.3-husband**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.4.3-husband)
-> - **Mod 1 (Aparência + Corpo UNP 4K):** [Acalypha.-.1.Appearance.UNP-BHUNP.v0.4.3-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.4.3-husband/Acalypha.-.1.Appearance.UNP-BHUNP.v0.4.3-husband.zip)
-> - **Mod 2 (Roupas e Gear UNP Estático — zero física/BodySlide):** [Acalypha.-.2.Gear.Outfits.UNP.Static.Clean.v0.4.3-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.4.3-husband/Acalypha.-.2.Gear.Outfits.UNP.Static.Clean.v0.4.3-husband.zip)
-> - **Mod 3 (Magias Corrigidas + Cajado — Standalone):** [Acalypha.-.3.Spells.Staff.v0.4.3-husband.zip](https://github.com/asbatatasquevoam/witchy/releases/download/v0.4.3-husband/Acalypha.-.3.Spells.Staff.v0.4.3-husband.zip)
+> **Release da branch `husband`:** [**Witchy v0.7.0-husband (All-in-One)**](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.7.0-husband)  
+> Asset único pronto para Mod Organizer 2: **`Witchy v0.7.0-husband.zip`**
+
+---
+
+## Estrutura do Pacote Único (`v0.7.0-husband`)
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `human_appearance/` | Corpo humano UNP 4K (mãos sem garras, sem cicatriz nas costas), cabeça/olhos humanos, preset `Witch - Human` e `AcalyphaAppearance.esp` (**Recomendado** para iniciar *The Incomplete Ritual*) |
+| `witch_appearance/` | Corpo de bruxa (mãos escuras, cicatriz, garras), olhos rúnicos, preset `Witch`, `AcalyphaAppearance.esp` + `shared/` (3 cabelos com física Faster HDT-SMP, sobrancelhas, boca, pés, texturas compartilhadas e `AcalyphaHairSwitch`) |
+| `items/` | Outfits estáticos limpos (`AcalyphaItems.esp`) — *Royal outfit* (liberado para vampiros e Forma de Bruxa), *Shearling outfit*, *Witch's outfit* (+ *unshod*, guardado automaticamente no guarda-roupa privado fora da Forma de Bruxa) |
+| `spells/` | `AcalyphaSpells.esp` + scripts de gravidade e cajado com os nomes atualizados: **Ominousness** (*Stranglehold*), **Ragnarök** (*Umbral Mass* com singularidade 3D e fade-out suave) e **Umbral** (*Prismatic Beam*) |
+| `questline/` | *The Incomplete Ritual* (`AcalyphaWitchQuest.esp`), 8 scripts + `Source/Scripts`, `AcaGemMeals.dll` (**`[E] Eat`** em gemas de alma cheias no inventário), TRIs com `VampireMorph` neutralizado e todos os fixes da linha `v0.6.x` |
+| `hunger/` | Novo sistema standalone **`Hunger 1.1.2`** (`Hunger.esp` **ESL**, barra HUD `Fullness.swf`, `GrHungerPlayer.pex`/`psc`, `Hunger.seq`, `Docs/Hunger.md`) — substitui 100% a mecânica de fome anterior |
+| `multiplayer/` | `AcalyphaAppearance.esp` modo **Co-op Viewer** + `runtime/` (`AcalyphaPeer168.dll`, `AcalyphaPeerAppearance.pex`/`.psc`) |
+| `fomod/` | Instalador FOMOD com escolha do corpo inicial (**Human**, **Witch** ou **Co-op Viewer**) |
+| `docs/` | Guia de pastas, notas originais de itens e referências de build (`AcalyphaPeer168`, `AcaGemMeals`) |
+
+---
+
+## Principais Novidades e Fixes (`v0.7.0-husband`)
+
+- **Mod único All-in-One:** basta instalar um único ZIP no MO2 (desative antes os 4 pacotes separados antigos da Acalypha).
+- **Novo sistema `Hunger 1.1.2` (`Hunger.esp` ESL):** barra fina cinza acima da Stamina, drenagem realista em 24h acordado (sprint `1.75x`, combate `2.25x`, sprint+combate `3x`, dormir não gasta fome), comida restaura `+30`/`+15` apenas para não-vampiros, sangue restaura 100% via `Necks Bitten` (compatível com **Sacrosanct**), **`F8`** esvazia a barra para teste (`Shift+F8` mantido para o multiplayer). A fome antiga do Mod 4 foi **completamente descartada** e suas 4 abilities obsoletas são removidas ao carregar o save.
+- **`AcaGemMeals` (`[E] Eat` em gemas de alma cheias):** após o Ato I, destaque qualquer gema de alma cheia no inventário SkyUI e pressione **`E`** para consumir (restaura Magicka e a mesma quantidade de saciedade no `Hunger 1.1.2`; remove o antigo poder *Devour Soul Gem* ao carregar o save).
+- **Magias renomeadas:** *Stranglehold* → **Ominousness**, *Umbral Mass* → **Ragnarök**, *Prismatic Beam* → **Umbral** (atualizado em `spells/`, `questline/` e nos livros da quest).
+- **Outfits da quest atualizados:** *Royal outfit* base agora pode ser usado por **vampiros** ou em Forma de Bruxa; *Witch's outfit* (+ *unshod*) são guardados automaticamente no guarda-roupa privado (`0x06000900`) fora da Forma de Bruxa.
+- **Todos os fixes da linha `v0.6.0`–`v0.6.7` incluídos:**
+  - **Werewolf & Vampire Lord visíveis** nos 3 `AcalyphaAppearance.esp`.
+  - **8 raças `*RaceVampire` humanoides corrigidas:** `Overlay Head Part List` (`0x04000000`) desativado, `FULL`/`DESC` em UTF-8 limpo, `TINL`/`HCLF`/`HEAD`/`MPAV`/`DFTF` alinhados com as raças mortais, mantendo `NAM8` e keyword `Vampire` (`0x000A82BB`).
+  - **`VampireMorph` neutralizado** em `femaleheadchargen.tri` e `maleheadcustomizations.tri`.
+  - **Eye 128 (`Quirk_Eyes_Red` / `32_Red.dds`) automático e auto-corrigido** (flags Playable `0x05`/`0x03`, 10 `HDPT`s únicos sem brilho amarelo, troca explícita de `AcaPl_EyesHuman_HP`/`OrigEyes` e polling `OnUpdate(1.5)` substituindo o `OnRaceSwitchComplete` inexistente em `ReferenceAlias`).
+  - **Zero CTD no `showracemenu` (`RaceSexMenu`):** 100% livre de `PO3_SKSEFunctions.SetSkinColor()`, usando tinting nativo seguro + `ResetActor3D("PO3_SKINTINT")`.
+  - **Hair ExtraParts preservados** (`!hp.IsExtraPart()`) e presets exatos `[0, -1, 0, 0]`.
 
 ---
 
 ## Requisitos e Links de Download (Nexus Mods)
 
-### Obrigatórios (Base)
+### Obrigatórios
 - **Skyrim Special Edition / AE** `1.7.104` (Steam)
-- [**SKSE64**](https://skse.silverlock.org/) `2.3.1` *(exigido pelo plugin `AcalyphaPeer168.dll` no co-op e pelos scripts de gravidade das magias)*
+- [**SKSE64**](https://skse.silverlock.org/) `2.3.1`
+- [**SkyUI**](https://www.nexusmods.com/skyrimspecialedition/mods/12604) *(necessário para `[E] Eat` nas gemas de alma)*
 - [**XP32 Maximum Skeleton Special Extended (XPMSSE)**](https://www.nexusmods.com/skyrimspecialedition/mods/1988)
-- [**RaceMenu**](https://www.nexusmods.com/skyrimspecialedition/mods/19080) *(para os 6 presets `.jslot`)*
-- [**FSMP - Faster HDT-SMP**](https://www.nexusmods.com/skyrimspecialedition/mods/57339) *(física dos cabelos e roupas)*
+- [**RaceMenu**](https://www.nexusmods.com/skyrimspecialedition/mods/19080)
+- [**FSMP - Faster HDT-SMP**](https://www.nexusmods.com/skyrimspecialedition/mods/57339)
 
 ### Ecossistema UNP / BHUNP + Física Corporal
-- [**BHUNP (UUNP Next Generation) SSE**](https://www.nexusmods.com/skyrimspecialedition/mods/31126) *(corpo base UNP com física 3BBB/SMP para NPCs e armaduras)*
-- [**CBPC - Physics with Collisions for SSE and VR**](https://www.nexusmods.com/skyrimspecialedition/mods/21224) *(física corporal leve e suave; opcional se escolher SMP puro no FOMOD do BHUNP)*
-- [**BodySlide and Outfit Studio**](https://www.nexusmods.com/skyrimspecialedition/mods/201) *(para dar Batch Build no BHUNP e em eventuais pacotes de armaduras BHUNP)*
+- [**BHUNP (UUNP Next Generation) SSE**](https://www.nexusmods.com/skyrimspecialedition/mods/31126)
+- [**CBPC - Physics with Collisions for SSE and VR**](https://www.nexusmods.com/skyrimspecialedition/mods/21224)
+- [**BodySlide and Outfit Studio**](https://www.nexusmods.com/skyrimspecialedition/mods/201)
 
-### Recomendados (Co-op e Cabelos com Capuzes)
-- [**Skyrim Together Reborn**](https://www.nexusmods.com/skyrimspecialedition/mods/69993) *(co-op — manter a mesma versão e ordem de carga em todos os PCs)*
-- [**Dynamic Helmet Hair**](https://www.nexusmods.com/skyrimspecialedition/mods/201462) *(Hood Mode mantém a franja visível e corta o cabelo traseiro sob capuzes)*
-- [**Hair Suppression Fix**](https://www.nexusmods.com/skyrimspecialedition/mods/179400) *(corrige ocultação de cabelos SMP multi-slot sob elmos/capuzes)*
-
----
-
-## Estrutura dos 3 Mods Independentes
-
-### 1. `appearance/` — Mod 1: Corpo, Texturas, Cabelos e Presets (`AcalyphaAppearance.esp`)
-- **Corpo 4K UNP nativo da Acalypha:** proporções exatas da follower original, pele porcelana, tanquinho e relevo 3D da coluna (`_msn`), pés porcelana, antebraços/mãos escuras e **unhas de bruxa aparadas** para não atravessar os dedos em punho fechado.
-- **3 estilos de cabelo (+ variantes *drape*) com física Faster HDT-SMP:** `BSDismemberSkinInstance` corrigido para **`131 (SBP_131_HAIR)`** em `hair1`, `hair2` e `hair3` para funcionar perfeitamente com capuzes e com o **Hood Mode** do Dynamic Helmet Hair.
-- **6 presets RaceMenu (`.jslot`)** limpos (cabelo preto carvão `0x202424`, sem warpaints vanilla).
-- **Suporte nativo a Skyrim Together Reborn:** `AcalyphaPeer168.dll` + `AcalyphaPeerAppearance.pex` inclusos no núcleo (`00_Core`) sem Dark Face Bug e sem crash no RaceMenu.
-
-### 2. `items/` — Mod 2: Roupas e Gear UNP Estático (`AcalyphaItems.esp`)
-- **100% limpo — apenas roupas e gear estáticos** *(zero magias, buffs, debuffs, encantamentos, scripts mágicos, cajado, física nas roupas ou necessidade de BodySlide)*.
-- **Corpo interno UNP estático (23 ossos)** completo (mesmo esqueleto das roupas, zero física 3BBB nos seios/barriga e sem buracos nas costas abertas do *Witch's outfit*).
-- **7 receitas na Mesa de Curtimento (*Tanning Rack*)** — cada outfit custa **1 Leather Strip**:
-  - `Royal outfit`, `Royal outfit capeless`, `Royal outfit peltless`
-  - `Shearling outfit` *(capuz com slots `31 Hair + 41 LongHair` para Hood Mode; vestido `HHChest_0/1.nif` estático com coxa direita corrigida)*, `Shearling outfit hoodless`
-  - `Witch's outfit`, `Witch's outfit unshod`
-- Todos os NIFs SSE com índices globais de ossos corrigidos.
-
-### 3. `spells/` — Mod 3: Magias Corrigidas e Cajado (`AcalyphaSpells.esp`)
-- **100% standalone** *(não depende do Mod 1 nem do Mod 2)* — inclui `spells/build.py` e `spells/records.json`.
-- **4 receitas na Mesa de Curtimento (*Tanning Rack*)** — cada item custa **1 Leather Strip**:
-  - `Spell tome: Umbral` → ensina **Prismatic Beam** *(dano escalável 10 → 200)*
-  - `Spell tome: Ominousness` → ensina **Stranglehold** *(`_knm_aca_magic_darkforce_script`, `SV3_Push = -6.5`, carga `1.0s` — ergue e levita o alvo à frente do conjurador)*
-  - `Spell tome: Ragnarök` → ensina **Umbral Mass** *(`_knm_aca_magic_um_script` + orbe singularidade 3D animado com fade-out/dissipação suave, `SV3_Height = 190.0`, `SV3_MinDist = 0.0`, carga `1.0s` — puxa alvos imediatamente para cima)*
-  - `Skull of the Ominous King` → cajado encantado com **Prismatic Beam**
-
-### 4. `witch_quest/` — Mod 4: *The Incomplete Ritual* (`AcalyphaWitchQuest.esp`, **Requer Mods 1, 2 e 3**)
-- **Questline ambiental em inglês (0 NPCs customizados, compatível com Co-op)** que trava aparência, outfits, magias e cajado até a progressão:
-  - **Ato I — Porão de Anise's Cabin:** leia a *Torn Covenant Page* ou ative o *Incomplete Ritual Circle* para se transformar automaticamente em Witch (corpo, rosto, olhos rúnicos, cabelo), receber o poder **`Aspect of the Witch`** (alternar Forma de Bruxa ↔ Forma Normal), o **`Witch's outfit`** e **`Stranglehold`** *(Tier 1 na Tanning Rack)*.
-  - **Ato II — Glenmoril Coven:** reivindique o *Coven Reliquary* (em Forma de Bruxa) para receber **`Shearling outfit`**, **`Royal outfit`** e **`Umbral Mass`** *(Tier 2 na Tanning Rack)*.
-  - **Ato III — Pântano de The Apprentice Stone:** sele o *Altar of the Ominous King* (em Forma de Bruxa) para receber **`Skull of the Ominous King`** e **`Prismatic Beam`** *(Tier 3 na Tanning Rack)*.
-- **Restrição em Forma Normal:** roupas do Mod 2, cajado e magias do Mod 3 são bloqueados/desequipados automaticamente fora da Forma de Bruxa.
-- **Ordem obrigatória:** `AcalyphaAppearance.esp` → `AcalyphaItems.esp` → `AcalyphaSpells.esp` → `AcalyphaWitchQuest.esp`.
+### Recomendados (Co-op e Cabelos)
+- [**Skyrim Together Reborn**](https://www.nexusmods.com/skyrimspecialedition/mods/69993)
+- [**Dynamic Helmet Hair**](https://www.nexusmods.com/skyrimspecialedition/mods/201462)
+- [**Hair Suppression Fix**](https://www.nexusmods.com/skyrimspecialedition/mods/179400)
 
 ---
 
 ## Instalação no MO2
 
-1. **Desative todos os mods CBBE** (`CBBE`, `HDT-SMP Vanilla Armors CBBE fix`, presets/outputs CBBE e versões antigas da Acalypha).
-2. **Instale o ecossistema UNP / BHUNP** ([**BHUNP #31126**](https://www.nexusmods.com/skyrimspecialedition/mods/31126) + [**CBPC #21224**](https://www.nexusmods.com/skyrimspecialedition/mods/21224) opcional).
-3. **Instale os 3 ZIPs da pré-release [`v0.4.3-husband`](https://github.com/asbatatasquevoam/witchy/releases/tag/v0.4.3-husband):**
-   - **Mod 1 (`Appearance`):** no FOMOD, escolha **Eu jogo como Acalypha (Solo e Co-op)** no PC da jogadora e **Co-op Viewer** no PC dos amigos.
-   - **Mod 2 (`Gear & Outfits`):** instalação direta.
-   - **Mod 3 (`Spells & Staff`):** instalação direta.
-4. **Ordem de Plugins (lado direito do MO2):** mantenha `AcalyphaAppearance.esp`, `AcalyphaItems.esp` e `AcalyphaSpells.esp` na **mesma ordem em todos os PCs**.
-5. **No jogo:** abra o RaceMenu (`showracemenu`), aba **Presets** (`F9`), e carregue um dos 6 presets `Acalypha 1..6` (Nord, feminino, peso 0).
-
----
-
-## Skyrim Together Reborn (Co-op)
-
-- Instale a **mesma versão** dos 3 mods e mantenha a **mesma ordem de plugins** nos dois PCs.
-- **Diagnóstico manual:** mire no outro jogador com menus fechados e aperte **`Shift + F8`**.
+1. Faça um **save separado** antes de atualizar.
+2. **Desative** os 4 pacotes antigos separados da Acalypha (e qualquer mod CBBE antigo).
+3. Instale **`Witchy v0.7.0-husband.zip`** pelo MO2 e escolha o corpo inicial no FOMOD:
+   - **Human / Humano** *(Recomendado)* — começa com `Witch - Human` e corpo humano UNP 4K.
+   - **Witch / Bruxa** — começa já com o corpo de bruxa (mãos escuras, cicatriz e garras).
+   - **Co-op Viewer** — para outros jogadores verem a Acalypha no Skyrim Together Reborn.
+4. **Ordem de carga (lado direito do MO2):**
+   - `AcalyphaAppearance.esp`
+   - `AcalyphaItems.esp`
+   - `AcalyphaSpells.esp`
+   - `AcalyphaWitchQuest.esp` *(sempre depois dos três acima)*
+   - `Hunger.esp` *(ESL light plugin — deixe ativo)*
 
 ---
 
 ## Créditos
 - Assets originais da follower **Acalypha** por **Teylin** e **Mr.Cat** (*KumoNekoMods*) — [Nexus Mods #80283](https://www.nexusmods.com/skyrim/mods/80283).
-- Correções de gravidade **Stranglehold / Umbral Mass** (`AcalyphaGravityEffect`) portadas da branch `princess`.
+- Correções de gravidade **Ominousness / Ragnarök** (`AcalyphaGravityEffect`) portadas da branch `princess`.

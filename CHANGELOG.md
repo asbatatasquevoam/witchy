@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.7.0-husband (Mod Único All-in-One + Hunger 1.1.2 + AcaGemMeals + Todos os Fixes v0.6.x)
+- **Reestruturação completa em mod único (`Witchy`):** pastas reorganizadas exatamente conforme o pacote unificado (`docs/`, `fomod/`, `human_appearance/`, `hunger/`, `items/`, `multiplayer/`, `questline/`, `spells/`, `witch_appearance/`), com um único instalador FOMOD (`fomod/ModuleConfig.xml` corrigido para caminhos com `_` e incluindo `hunger/`).
+- **Novo sistema `Hunger 1.1.2` (`hunger/Hunger.esp` ESL):**
+  - Substitui 100% a mecânica de fome anterior do Mod 4 (funções antigas viram *no-op stubs* compatíveis com saves e as 4 abilities + poder *Devour Soul Gem* antigos são removidos ao carregar).
+  - Barra HUD cinza acima da Stamina (`Fullness.swf`), drenagem em 24h acordado (`1.75x` sprint, `2.25x` combate, `3x` ambos, dormir não consome fome), comida `+30`/`+15` só para não-vampiros, sangue via `Necks Bitten` (Sacrosanct) restaura 100%, tecla `F8` para testar fome (`Shift+F8` preservado para co-op).
+- **`AcaGemMeals` (`[E] Eat` em gemas de alma cheias):** integrado ao inventário SkyUI via `AcaGemMeals.dll` + `AcaQ_PlayerAliasScript` após o Ato I, restaurando Magicka e disparando `AcaGemEaten` para o `Hunger 1.1.2`.
+- **Atualizações AIO preservadas:** magias renomeadas (**Ominousness**, **Ragnarök**, **Umbral**) em `spells/`, `questline/` e `BOOK 0x06000821..23`; *Royal outfit* liberado para vampiros e Forma de Bruxa; *Witch's outfit* (+ *unshod*) guardado no guarda-roupa privado (`REFR 0x06000900`) fora da Forma de Bruxa com 2 CTDAs nas receitas `0x04001302`/`0x0400130E`.
+- **Todos os fixes `v0.6.0`–`v0.6.7` aplicados no pacote unificado (`questline/`):**
+  - Werewolf (`0x000CDD87`) e Vampire Lord (`0x020023F4`) visíveis nos 3 `AcalyphaAppearance.esp`.
+  - 8 raças `*RaceVampire` humanoides com `Overlay Head Part List` (`0x04000000`) desativado, `FULL`/`DESC` UTF-8 limpos, `TINL`/`HCLF`/`HEAD`/`MPAV`/`DFTF` mortais e keyword `Vampire` (`0x000A82BB`).
+  - `VampireMorph` neutralizado em `questline/meshes/actors/character/character assets/femaleheadchargen.tri` e `maleheadcustomizations.tri`.
+  - 10 `HDPT`s únicos de olhos vampiros (`0x06000861` `DATA=0x05`, `0x06000862` `DATA=0x03`, `FULL="Vampire Red Eyes"`, `EyesFemale/Male.nif` + Eye 128 `Quirk\Eyes\32_Red.dds`).
+  - `AcaQ_PlayerAliasScript` com `RegisterForUpdate(1.5)` → `PollPlayerState(p)` + `AcqSyncOutfits(p)` (sem `OnRaceSwitchComplete` falso em `ReferenceAlias`).
+  - `AcaQ_QuestScript` com zero chamadas a `PO3_SKSEFunctions.SetSkinColor()` (zero CTD no `showracemenu`), `!hp.IsExtraPart()`, presets exatos `[0, -1, 0, 0]`, troca cirúrgica e auto-correção do Eye 128, restauração limpa ao curar vampirismo e `DumpHeadDebug()`.
+
 ## v0.6.4-husband (Fix Definitivo de Cabeça Dupla — Deduplicação Estrita de `HeadParts[]` por Tipo)
 - **Causa comprovada no close-up:** o corte diagonal simétrico nas bochechas, fenda vertical no rosto, queixo duplicado e pálpebra cobrindo os olhos vermelhos eram **duas malhas `Type_Face (1)` renderizadas ao mesmo tempo** (`FemaleHeadNordVampire` + `AcaPl_HeadHuman_HP`).
   - `RestoreMortalHeadAndMorphs()` gravava `akBase.SetNthHeadPart(OrigHeadParts[hi], hi)` pelo índice bruto `hi` após `SetRace(NordRaceVampire)` reorganizar o array `HeadParts[]` (de 5/6 slots em `NordRace` para 3 slots em `NordRaceVampire`), criando entradas duplicadas de `Type_Face (1)`.

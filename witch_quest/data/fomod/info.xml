@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<fomod>
-  <Name>Acalypha - 4. The Incomplete Ritual (Witch Quest) v0.6.7-husband</Name>
-  <Author>asbatatasquevoam</Author>
-  <Version>0.6.7-husband</Version>
-  <Website>https://github.com/asbatatasquevoam/witchy/tree/husband</Website>
-  <Description>Mod 4 (Requires Mods 1, 2 &amp; 3): Fixes Eye 128 (Quirk_Eyes_Red) application on vampires (Playable HDPT flags 0x05/0x03, clean FULL names, explicit AcaPl_EyesHuman_HP/OrigEyes replacement, self-healing poll check, clean eye/tint restore on cure). Includes neutral VampireMorph TRIs, clean humanoid *RaceVampire records (Overlay Head Part List cleared), zero-CTD native SkinTone, Hunger + Devour Soul Gem.</Description>
-</fomod>

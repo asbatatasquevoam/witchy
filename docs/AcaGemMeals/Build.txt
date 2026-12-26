@@ -1,0 +1,15 @@
+AcaGemMeals 1.0 for Steam Skyrim SE 1.7.104 + SKSE64 2.3.1
+
+The DLL is included in the questline install files. Use this directory only for rebuilding or reviewing it. Build with the matching SKSE source from the game's src folder, with skse64 and skse64_common under sdk, and Zig 0.14.1 for the Microsoft x64 ABI.
+
+zig dlltool -m i386:x86-64 -d kernel32.def -l kernel32.lib
+zig clang -target x86_64-pc-windows-msvc -std=c++20 -ffreestanding -fno-exceptions -fno-rtti -fno-strict-aliasing -Wall -Wextra -O2 -Isdk -c AcaGemMeals.cpp -o AcaGemMeals.obj
+zig lld-link /dll /noentry /machine:x64 /dynamicbase /nxcompat /nodefaultlib /Brepro /out:AcaGemMeals.dll AcaGemMeals.obj kernel32.lib
+
+The DLL registers an SKSE inventory callback. The selection key expires when the game is reloaded. AcaGemRequest is sent on E after the permanent transformation unlock. An SKSE task checks the player's live item and removes one matching gem through the game inventory API. AcaGemEaten is dispatched only if the item count falls by one. The Witchy alias restores Magicka. Hunger listens separately and adds the corresponding amount to fullness.
+
+The SDK version and game layout are fixed. Verify the API and game structures again for any port. The SDK's TESObjectREFR header leaves slot 56 unnamed. The RemoveItem member signature follows CommonLibSSE-NG's TESObjectREFR and the Windows x64 calling convention.
+https://github.com/ianpatt/skse64
+https://github.com/CharmedBaryon/CommonLibSSE-NG/blob/main/include/RE/T/TESObjectREFR.h
+
+Alias additions.txt contains only the new Papyrus functions linked into the existing quest alias. Keep the original alias and its other functions. RegisterListeners calls AcaGemRegister, OnMenuOpen calls AcaGemMenu and OnMenuClose calls AcaGemClose before continuing with their original instructions. The standalone Hunger source includes its own listener.

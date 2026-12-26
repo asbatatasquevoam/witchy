@@ -1,1 +1,0 @@
-Scriptname ShaderParticleGeometry extends Form native
