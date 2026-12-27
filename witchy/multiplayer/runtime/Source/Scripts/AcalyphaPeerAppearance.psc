@@ -1,25 +1,37 @@
 Scriptname AcalyphaPeerAppearance extends ReferenceAlias
 
-; The observer is attached to the local PlayerRef. Only a separate
-; Skyrim Together remote player's temporary actor base may be changed.
-Armor PeerSkin
-Armor OriginalSkin
-HeadPart AcalyphaFace
-HeadPart LegacyFace
-HeadPart BlueEyes
-HeadPart WhiteEyes
-HeadPart Brow
-FormList CompatibleRaces
-Bool Enabled
-Int Cursor
-TextureSet FaceTextures
-Int[] RefreshIds
-Float[] RetryAt
-Int NextId
-Float NextManual
-Bool Refreshing
-Int PendingRef
-Int ReplyCode
+; Witchy v0.8.0 — 100% Papyrus + RaceMenu NiOverride multiplayer appearance sync.
+; Zero external DLL required (eliminates Windows 11 Smart App Control 000011C7 errors).
+; Zero QueueNiNodeUpdate() on remote 0xFFxxxxxx proxies (eliminates Dark Face bug).
+; Reads natively synchronized equipment/beacons from Skyrim Together Reborn 1.8.4.
+
+Armor WitchHorns
+Armor SyncTorsoPlain
+Armor SyncTorsoHuman
+Armor SyncTorsoWitch
+Armor SyncHandsHuman
+Armor SyncHandsWitch
+Armor BeaconHuman
+Armor BeaconVamp
+Armor BeaconWitch
+
+TextureSet WitchHeadTex
+TextureSet HumanHeadTex
+TextureSet WitchEyeBlueTex
+TextureSet VampEyeRedTex
+TextureSet HumanEyeTex
+Keyword VampireKW
+
+Bool Enabled = False
+Bool Refreshing = False
+Int Cursor = 0
+Float NextManual = 0.0
+
+; Tracks last applied state per remote FormID (up to 16 simultaneous peers)
+Int[] PeerIds
+Int[] PeerStates
+Float[] PeerApplyTime
+Int PeerSlotCount = 0
 
 Event OnInit()
     Initialize()
@@ -34,457 +46,349 @@ Function Initialize()
     UnregisterForUpdate()
     UnregisterForCrosshairRef()
     UnregisterForKey(66)
-    UnregisterForModEvent("AcalyphaPeerResult168")
-    PendingRef = 0
-    ReplyCode = 0
-    RefreshIds = New Int[32]
-    RetryAt = New Float[32]
-    NextId = 0
-    NextManual = 0.0
     Refreshing = False
     Cursor = 0
+    NextManual = 0.0
+    PeerIds = new Int[16]
+    PeerStates = new Int[16]
+    PeerApplyTime = new Float[16]
+    PeerSlotCount = 0
+
     If !Game.IsPluginInstalled("SkyrimTogether.esp")
         Return
     EndIf
-    String plugin = "AcalyphaAppearance.esp"
-    FaceTextures = Game.GetFormFromFile(0x803, plugin) as TextureSet
-    OriginalSkin = Game.GetFormFromFile(0x823, plugin) as Armor
-    PeerSkin = Game.GetFormFromFile(0x8A4, plugin) as Armor
-    AcalyphaFace = Game.GetFormFromFile(0x810, plugin) as HeadPart
-    LegacyFace = Game.GetFormFromFile(0x890, plugin) as HeadPart
-    BlueEyes = Game.GetFormFromFile(0x812, plugin) as HeadPart
-    WhiteEyes = Game.GetFormFromFile(0x813, plugin) as HeadPart
-    Brow = Game.GetFormFromFile(0x814, plugin) as HeadPart
-    If !OriginalSkin || !PeerSkin || !AcalyphaFace
-        Return
-    EndIf
-    CompatibleRaces = AcalyphaFace.GetValidRaces()
-    If !CompatibleRaces
-        Return
-    EndIf
+
+    String questEsp = "AcalyphaWitchQuest.esp"
+    String appEsp = "AcalyphaAppearance.esp"
+
+    WitchHorns = Game.GetFormFromFile(0x000890, questEsp) as Armor
+    SyncTorsoPlain = Game.GetFormFromFile(0x000891, questEsp) as Armor
+    SyncTorsoHuman = Game.GetFormFromFile(0x000892, questEsp) as Armor
+    SyncTorsoWitch = Game.GetFormFromFile(0x000893, questEsp) as Armor
+    SyncHandsHuman = Game.GetFormFromFile(0x000894, questEsp) as Armor
+    SyncHandsWitch = Game.GetFormFromFile(0x000895, questEsp) as Armor
+    BeaconHuman = Game.GetFormFromFile(0x000897, questEsp) as Armor
+    BeaconVamp = Game.GetFormFromFile(0x000899, questEsp) as Armor
+    BeaconWitch = Game.GetFormFromFile(0x00089A, questEsp) as Armor
+
+    WitchHeadTex = Game.GetFormFromFile(0x000803, appEsp) as TextureSet
+    HumanHeadTex = Game.GetFormFromFile(0x0008B7, appEsp) as TextureSet
+    WitchEyeBlueTex = Game.GetFormFromFile(0x000804, appEsp) as TextureSet
+    VampEyeRedTex = Game.GetFormFromFile(0x000860, questEsp) as TextureSet
+    HumanEyeTex = Game.GetFormFromFile(0x000899B0, "Skyrim.esm") as TextureSet
+    VampireKW = Game.GetFormFromFile(0x000A82BB, "Skyrim.esm") as Keyword
+
     Enabled = True
-    RegisterForModEvent("AcalyphaPeerResult168", "OnPeerResult168")
     RegisterForCrosshairRef()
-    RegisterForKey(66)
-    RegisterForSingleUpdate(1.5)
+    RegisterForKey(66) ; Shift+F8 manual force refresh
+    RegisterForSingleUpdate(1.0)
 EndFunction
 
-; SKSE returns signed IDs. FF denotes a temporary form. Never write
-; to a plugin NPC, a shared race or either installation's local Player.
-Bool Function Temporary(Form item)
-    If !item
+Bool Function IsTemporaryRemote(Actor peer)
+    If !peer || peer == Game.GetPlayer()
         Return False
     EndIf
-    Int id = item.GetFormID()
-    Return id < 0 && id >= -16777216
-EndFunction
-
-HeadPart Function Part(ActorBase who, Int kind)
-    Int index = who.GetIndexOfHeadPartByType(kind)
-    If index >= 0
-        Return who.GetNthHeadPart(index)
-    EndIf
-    Return None
-EndFunction
-
-Bool Function AcalyphaHair(Actor peer)
-    ; FaceGen can use the head part EditorID in place of the NIF shape name.
-    If NetImmerse.HasNode(peer, "AcaPl_Hair1_HP", False) || NetImmerse.HasNode(peer, "AcaPl_Hair2_HP", False) || NetImmerse.HasNode(peer, "AcaPl_Hair3_HP", False)
-        Return True
-    EndIf
-    If NetImmerse.HasNode(peer, "AcaPl_Drape1_HP", False) || NetImmerse.HasNode(peer, "AcaPl_Drape2_HP", False) || NetImmerse.HasNode(peer, "AcaPl_Drape3_HP", False)
-        Return True
-    EndIf
-    If NetImmerse.HasNode(peer, "AcalyphaHair1", False) || NetImmerse.HasNode(peer, "AcalyphaHair2", False) || NetImmerse.HasNode(peer, "AcalyphaHair3", False)
-        Return True
-    EndIf
-    Return NetImmerse.HasNode(peer, "AcalyphaDrape1", False) || NetImmerse.HasNode(peer, "AcalyphaDrape2", False) || NetImmerse.HasNode(peer, "AcalyphaDrape3", False)
-EndFunction
-
-Bool Function HasAppearance(ActorBase who, Actor peer)
-    HeadPart head = Part(who, 1)
-    If head && (head == AcalyphaFace || head == LegacyFace)
-        Return True
-    EndIf
-    HeadPart eyes = Part(who, 2)
-    Bool knownEyes = eyes && (eyes == WhiteEyes || eyes == BlueEyes)
-    Bool knownBrows = Brow && Part(who, 6) == Brow
-    If knownEyes && knownBrows
-        Return True
-    EndIf
-    ; The head can be a race default or not yet present in the base array.
-    ; Require another identifying part if relying on the texture set.
-    If (knownEyes || knownBrows) && FaceTextures && who.GetFaceTextureSet() == FaceTextures
-        Return True
-    EndIf
-    If NetImmerse.HasNode(peer, "AcaPl_Head_HP", False) || NetImmerse.HasNode(peer, "AcaPl_PresetFace_HP", False)
-        Return True
-    EndIf
-    Bool eyeMesh = NetImmerse.HasNode(peer, "DawnEyesFemaleV2", False) || NetImmerse.HasNode(peer, "AcaPl_EyesBlue_HP", False) || NetImmerse.HasNode(peer, "AcaPl_EyesWhite_HP", False)
-    Return eyeMesh || AcalyphaHair(peer)
-EndFunction
-
-ActorBase Function ModelBase(Actor peer)
-    ActorBase resolved = peer.GetLeveledActorBase()
-    If resolved
-        Return resolved
-    EndIf
-    Return peer.GetBaseObject() as ActorBase
-EndFunction
-
-Bool Function PrivateBase(ActorBase who, Actor player)
-    If !who || !player || who == player.GetBaseObject() || who == player.GetLeveledActorBase()
+    Int id = peer.GetFormID()
+    If !(id < 0 && id >= -16777216)
         Return False
     EndIf
-    Return who.GetFormID() == 0 || Temporary(who)
+    Return SkyrimTogetherUtils.IsRemotePlayer(peer)
 EndFunction
 
-; Hilda is the confirmed name in this pair's save. This fallback is
-; restricted to a viewer with a different name and ordinary local skin.
-; The caller must also verify the private base and Together player flag.
-Bool Function NamedPeer(Actor peer)
-    If !peer || peer.GetDisplayName() != "Hilda"
+Bool Function IsBeastForm(Actor peer)
+    If !peer
         Return False
     EndIf
-    Actor viewer = Game.GetPlayer()
-    If !viewer || peer == viewer || viewer.GetDisplayName() == "Hilda"
+    Race r = peer.GetRace()
+    If !r
         Return False
     EndIf
-    ActorBase own = viewer.GetBaseObject() as ActorBase
-    Return own && own.GetSkin() != PeerSkin
+    Race ww = Game.GetFormFromFile(0x000CDD84, "Skyrim.esm") as Race
+    Race vl = Game.GetFormFromFile(0x0200283A, "Dawnguard.esm") as Race
+    Return (r == ww || r == vl)
 EndFunction
 
-Bool Function Matches(Actor peer, ActorBase who, ActorBase original, Bool direct)
-    If NamedPeer(peer)
-        Return True
+; Returns: 0 = not Acalypha / beast, 1 = Human Normal, 2 = Vampire Normal, 3 = Witch Form
+Int Function DetectPeerState(Actor peer)
+    If !peer || IsBeastForm(peer)
+        Return 0
     EndIf
-    If HasAppearance(who, peer) || (original != who && HasAppearance(original, peer))
-        Return True
+    If (BeaconWitch && peer.IsEquipped(BeaconWitch)) || (WitchHorns && peer.IsEquipped(WitchHorns)) || (SyncTorsoWitch && peer.IsEquipped(SyncTorsoWitch)) || (SyncHandsWitch && peer.IsEquipped(SyncHandsWitch))
+        Return 3
     EndIf
-    ; A direct request can use a visible female head and Acalypha hair
-    ; if the game omitted the individual eye and face data.
-    If direct && AcalyphaHair(peer)
-        Return NetImmerse.HasNode(peer, "FemaleHead", False) || who.GetSex() == 1
+    If BeaconVamp && peer.IsEquipped(BeaconVamp)
+        Return 2
     EndIf
-    Return False
+    If (BeaconHuman && peer.IsEquipped(BeaconHuman)) || (SyncTorsoHuman && peer.IsEquipped(SyncTorsoHuman)) || (SyncTorsoPlain && peer.IsEquipped(SyncTorsoPlain)) || (SyncHandsHuman && peer.IsEquipped(SyncHandsHuman))
+        If VampireKW && (peer.HasKeyword(VampireKW) || (peer.GetRace() && peer.GetRace().HasKeyword(VampireKW)))
+            Return 2
+        EndIf
+        Return 1
+    EndIf
+    Return 0
 EndFunction
 
-Bool Function SafeToRefresh(Actor peer)
-    Return peer && peer.Is3DLoaded() && !peer.IsDisabled() && !peer.IsDead() && !peer.IsOnMount() && !peer.IsInKillMove() && peer.GetSitState() == 0 && peer.GetSleepState() == 0
+Int Function FindPeerSlot(Int refId)
+    Int i = 0
+    While i < PeerSlotCount
+        If PeerIds[i] == refId
+            Return i
+        EndIf
+        i += 1
+    EndWhile
+    Return -1
 EndFunction
 
-Function Remember(Int id)
-    ; Allow one delayed automatic retry if the skin is overwritten or
-    ; the exposed hand mesh is still missing after the initial load.
-    Int slot = RefreshIds.Find(id)
-    If slot >= 0
-        RetryAt[slot] = -1.0
+Function RecordPeerState(Int refId, Int stateVal, Float now)
+    Int slot = FindPeerSlot(refId)
+    If slot < 0
+        If PeerSlotCount < 16
+            slot = PeerSlotCount
+            PeerSlotCount += 1
+        Else
+            slot = 0
+        EndIf
+        PeerIds[slot] = refId
+    EndIf
+    PeerStates[slot] = stateVal
+    PeerApplyTime[slot] = now
+EndFunction
+
+Function ApplyHairColorBlack(Actor peer, Bool isFemale)
+    ; Apply jet black (#000000) to all known Acalypha hair shapes
+    String[] knownHair = new String[18]
+    knownHair[0] = "AcaPl_Hair1_HP"
+    knownHair[1] = "AcaPl_Hair2_HP"
+    knownHair[2] = "AcaPl_Hair3_HP"
+    knownHair[3] = "AcaPl_Hair1HL_HP"
+    knownHair[4] = "AcaPl_Hair2HL_HP"
+    knownHair[5] = "AcaPl_Hair3HL_HP"
+    knownHair[6] = "AcaPl_Hair1Scalp_HP"
+    knownHair[7] = "AcaPl_Hair2Scalp_HP"
+    knownHair[8] = "AcaPl_Hair3Scalp_HP"
+    knownHair[9] = "AcaPl_Drape1_HP"
+    knownHair[10] = "AcaPl_Drape2_HP"
+    knownHair[11] = "AcaPl_Drape3_HP"
+    knownHair[12] = "AcalyphaHair1"
+    knownHair[13] = "AcalyphaHair2"
+    knownHair[14] = "AcalyphaHair3"
+    knownHair[15] = "AcalyphaDrape1"
+    knownHair[16] = "AcalyphaDrape2"
+    knownHair[17] = "AcalyphaDrape3"
+    Int h = 0
+    While h < 18
+        String sn = knownHair[h]
+        If NetImmerse.HasNode(peer, sn, False)
+            NiOverride.AddNodeOverrideInt(peer, isFemale, sn, 7, -1, 0x000000, False)
+        EndIf
+        h += 1
+    EndWhile
+
+    ; Also dynamically paint any active Hair HeadPart (type=3) and its ExtraParts (KS Hairdos / Vanilla / custom)
+    ActorBase kb = peer.GetLeveledActorBase()
+    If !kb
+        kb = peer.GetBaseObject() as ActorBase
+    EndIf
+    If kb
+        Int count = kb.GetNumHeadParts()
+        Int i = 0
+        While i < count
+            HeadPart hp = kb.GetNthHeadPart(i)
+            If hp && (hp.GetType() == 3 || hp.IsExtraPart())
+                String pn = hp.GetPartName()
+                If pn != "" && NetImmerse.HasNode(peer, pn, False)
+                    NiOverride.AddNodeOverrideInt(peer, isFemale, pn, 7, -1, 0x000000, False)
+                EndIf
+            EndIf
+            i += 1
+        EndWhile
+    EndIf
+    NiOverride.AddSkinOverrideInt(peer, isFemale, False, 0x02, 7, -1, 0x000000, False) ; Hair slot 31
+    NiOverride.AddSkinOverrideInt(peer, isFemale, False, 0x0800, 7, -1, 0x000000, False) ; LongHair slot 41
+EndFunction
+
+Function ApplyTextureToNodes(Actor peer, Bool isFemale, String[] nodes, TextureSet tex)
+    If !tex
         Return
     EndIf
-    RefreshIds[NextId] = id
-    RetryAt[NextId] = Utility.GetCurrentRealTime() + 4.0
-    NextId += 1
-    If NextId >= 32
-        NextId = 0
-    EndIf
-EndFunction
-
-Bool Function NailsPresent(Actor peer)
-    ; Third-person shape names from the two shipped hand meshes.
-    Return NetImmerse.HasNode(peer, "for ALL_0 V8-g WITCH", False) || NetImmerse.HasNode(peer, "for ALL_1 V8-g WITCH", False)
-EndFunction
-
-Function OnPeerResult168(String eventName, String token, Float result, Form sender)
-    If Enabled && PendingRef != 0 && sender && sender.GetFormID() == PendingRef && eventName == "AcalyphaPeerResult168"
-        ReplyCode = result as Int
-    EndIf
-EndFunction
-
-; Only Hilda, only on the viewing PC. The SKSE receiver resolves the live
-; Actor and returns its own readback independent of the VM's base handle.
-Int Function LiveSkin(Actor peer, String operation)
-    If SKSE.GetPluginVersion("AcalyphaPeer168") != 168
-        Return -9
-    EndIf
-    Int packed = PeerSkin.GetFormID() + 33554432
-    If packed < 0 || packed > 16777215
-        Return -5
-    EndIf
-    If !Enabled || !SafeToRefresh(peer) || !Temporary(peer) || !SkyrimTogetherUtils.IsRemotePlayer(peer) || Utility.IsInMenuMode()
-        Return -1
-    EndIf
-    PendingRef = peer.GetFormID()
-    ReplyCode = 0
-    peer.SendModEvent("AcalyphaPeerRequest168", operation, packed as Float)
-    Int tries = 24
-    While ReplyCode == 0 && tries > 0 && Enabled && PendingRef != 0
-        Utility.Wait(0.08)
-        tries -= 1
+    Int i = 0
+    While i < nodes.Length
+        String n = nodes[i]
+        If n != "" && NetImmerse.HasNode(peer, n, False)
+            NetImmerse.SetNodeTextureSet(peer, n, tex, False)
+            NiOverride.AddNodeOverrideTextureSet(peer, isFemale, n, 6, -1, tex, False)
+        EndIf
+        i += 1
     EndWhile
-    PendingRef = 0
-    Return ReplyCode
 EndFunction
 
-String Function BridgeError(Int code)
-    If code == -9
-        Return "viewer DLL missing or wrong version"
-    ElseIf code == 0
-        Return "viewer DLL did not reply"
-    ElseIf code == -5
-        Return "check appearance plugin and skin"
-    ElseIf code == -6
-        Return "skin replaced after refresh"
-    ElseIf code == -7
-        Return "another custom skin is active"
-    ElseIf code == -8
-        Return "live skin write failed"
+Function ApplyPeerVisualState(Actor peer, Int stateVal)
+    If !peer || !peer.Is3DLoaded() || stateVal <= 0
+        Return
     EndIf
-    Return "live target check failed " + code
+    Bool isFemale = True
+    ActorBase kb = peer.GetActorBase()
+    If kb
+        isFemale = (kb.GetSex() == 1)
+    EndIf
+
+    TextureSet headTex = HumanHeadTex
+    TextureSet eyeTex = HumanEyeTex
+    Int skinRGB = 0x00D3CDBD ; Human default (Witch - Human.jslot)
+    Float eyeEmissive = 0.0
+    Int eyeEmissiveCol = 0x000000
+
+    If stateVal == 3
+        headTex = WitchHeadTex
+        eyeTex = WitchEyeBlueTex
+        skinRGB = 0x0094BAD1 ; Witch porcelain blue
+        eyeEmissive = 3.5
+        eyeEmissiveCol = 0x0066EEFF
+    ElseIf stateVal == 2
+        headTex = HumanHeadTex
+        eyeTex = VampEyeRedTex
+        skinRGB = 0x00DFE0E3 ; Vampire pale (matches ComputeVampirePaleARGB)
+        eyeEmissive = 0.0
+        eyeEmissiveCol = 0x000000
+    EndIf
+
+    ; 1. Head texture (eliminates witch mark leak in human/vampire & missing mark/lipstick in witch)
+    String[] headNodes = new String[4]
+    headNodes[0] = "FemaleHead"
+    headNodes[1] = "AcaPl_Head_HP"
+    headNodes[2] = "AcaPl_HeadHuman_HP"
+    headNodes[3] = "MaleHead"
+    ApplyTextureToNodes(peer, isFemale, headNodes, headTex)
+
+    ; 2. Eye texture + emissive glow (Witch blue glowing vs Vampire red vs Human blue)
+    String[] eyeNodes = new String[6]
+    eyeNodes[0] = "DawnEyesFemaleV2"
+    eyeNodes[1] = "EyesFemale"
+    eyeNodes[2] = "AcaPl_EyesBlue_HP"
+    eyeNodes[3] = "AcaPl_EyesWhite_HP"
+    eyeNodes[4] = "AcaPl_EyesHuman_HP"
+    eyeNodes[5] = "AcaQ_VampireEyesRedF_HP"
+    ApplyTextureToNodes(peer, isFemale, eyeNodes, eyeTex)
+    Int ei = 0
+    While ei < eyeNodes.Length
+        String en = eyeNodes[ei]
+        If NetImmerse.HasNode(peer, en, False)
+            NiOverride.AddNodeOverrideInt(peer, isFemale, en, 0, -1, eyeEmissiveCol, False)
+            NiOverride.AddNodeOverrideFloat(peer, isFemale, en, 1, -1, eyeEmissive, False)
+        EndIf
+        ei += 1
+    EndWhile
+
+    ; 3. Unified skin tint across Head + Body + Hands + Feet (eliminates neck seam & witch desync!)
+    Int hi = 0
+    While hi < headNodes.Length
+        String hn = headNodes[hi]
+        If NetImmerse.HasNode(peer, hn, False)
+            NiOverride.AddNodeOverrideInt(peer, isFemale, hn, 7, -1, skinRGB, False)
+        EndIf
+        hi += 1
+    EndWhile
+    If NetImmerse.HasNode(peer, "Body", False)
+        NiOverride.AddNodeOverrideInt(peer, isFemale, "Body", 7, -1, skinRGB, False)
+    EndIf
+    NiOverride.AddSkinOverrideInt(peer, isFemale, False, 0x04, 7, -1, skinRGB, False) ; Body
+    NiOverride.AddSkinOverrideInt(peer, isFemale, False, 0x08, 7, -1, skinRGB, False) ; Hands
+    NiOverride.AddSkinOverrideInt(peer, isFemale, False, 0x80, 7, -1, skinRGB, False) ; Feet
+
+    ; 4. Jet black hair (#000000) across any equipped hair mesh
+    ApplyHairColorBlack(peer, isFemale)
+
+    ; Commit all overrides cleanly WITHOUT calling QueueNiNodeUpdate() (zero Dark Face!)
+    NiOverride.ApplyNodeOverrides(peer)
 EndFunction
 
-String Function Inspect(Actor peer, Bool manual)
-    If !Enabled || !PeerSkin || !CompatibleRaces
-        Return "observer inactive"
+String Function StateLabel(Int s)
+    If s == 3
+        Return "Witch"
+    ElseIf s == 2
+        Return "Vampire"
+    ElseIf s == 1
+        Return "Human"
     EndIf
-    Actor player = Game.GetPlayer()
-    If !player || GetReference() != player || Utility.IsInMenuMode()
-        Return "close menus and try again"
+    Return "None"
+EndFunction
+
+Function ProcessPeer(Actor peer, Bool force)
+    If !Enabled || !peer || !peer.Is3DLoaded() || !IsTemporaryRemote(peer)
+        Return
     EndIf
-    If !peer
-        Return "aim at your friend up close"
-    EndIf
-    If peer == player || !Temporary(peer)
-        Return "target is not a temporary remote actor"
+    Int stateVal = DetectPeerState(peer)
+    If stateVal <= 0
+        Return
     EndIf
     Int refId = peer.GetFormID()
-    ActorBase original = peer.GetBaseObject() as ActorBase
-    ActorBase who = ModelBase(peer)
-    If !PrivateBase(original, player) || !PrivateBase(who, player)
-        Return "protected shared actor base"
+    Float now = Utility.GetCurrentRealTime()
+    Int slot = FindPeerSlot(refId)
+    ; Re-apply on state change, first sight, manual refresh, or periodic 6s safety refresh
+    If force || slot < 0 || PeerStates[slot] != stateVal || (now - PeerApplyTime[slot]) >= 6.0
+        ApplyPeerVisualState(peer, stateVal)
+        RecordPeerState(refId, stateVal, now)
     EndIf
-    Bool nativePath = original.GetFormID() == 0
-    If !manual
-        Int slot = RefreshIds.Find(refId)
-        If slot >= 0
-            If RetryAt[slot] < 0.0 || Utility.GetCurrentRealTime() < RetryAt[slot]
-                Return "already checked"
-            EndIf
-            If (nativePath || original.GetSkin() == PeerSkin) && peer.Is3DLoaded() && (peer.GetWornForm(8) || NailsPresent(peer))
-                Return "already visible or covered"
-            EndIf
-        EndIf
-    EndIf
-    If !SafeToRefresh(peer)
-        Return "stand on foot with menus closed"
-    EndIf
-    Race species = peer.GetRace()
-    If !species || !CompatibleRaces.HasForm(species)
-        Return "unsupported race or transformation"
-    EndIf
-    If who.GetNumOverlayHeadParts() > 0
-        Int overlay = who.GetIndexOfOverlayHeadPartByType(1)
-        If overlay >= 0
-            HeadPart displayed = who.GetNthOverlayHeadPart(overlay)
-            If displayed && displayed != Part(who, 1) && displayed != AcalyphaFace && displayed != LegacyFace
-                Return "transformed face active"
-            EndIf
-        EndIf
-    EndIf
-    ; GetBaseObject supplies the actor's skin. The second base can help
-    ; identify a face, but writing to it alone can miss the visible body.
-    Armor prior = original.GetSkin()
-    Armor resolvedSkin = who.GetSkin()
-    Bool identified = Matches(peer, who, original, manual)
-    If !manual && !identified
-        Return "face data not matched"
-    EndIf
-    ; A temporary actor is not necessarily a player. Always require
-    ; both an identity match and Together's confirmation.
-    If !peer || !SkyrimTogetherUtils.IsRemotePlayer(peer)
-        Return "remote player not confirmed"
-    EndIf
-    If !identified
-        Return "no Acalypha match"
-    EndIf
-    If !manual && prior && prior != PeerSkin && prior != OriginalSkin && prior != species.GetSkin()
-        Return "another custom skin is active"
-    EndIf
-    If !manual && resolvedSkin && resolvedSkin != PeerSkin && resolvedSkin != OriginalSkin && resolvedSkin != species.GetSkin()
-        Return "another custom skin is active"
-    EndIf
-    If !Enabled || !SafeToRefresh(peer) || !original || !who || peer.GetBaseObject() != original || ModelBase(peer) != who || peer.GetRace() != species || original.GetSkin() != prior || who.GetSkin() != resolvedSkin || Utility.IsInMenuMode()
-        Return "target changed, try again"
-    EndIf
-    If !PrivateBase(who, player) || !PrivateBase(original, player) || !Matches(peer, who, original, manual)
-        Return "target changed, try again"
-    EndIf
-    If !peer || !SkyrimTogetherUtils.IsRemotePlayer(peer) || !SafeToRefresh(peer) || !original || !who || peer.GetBaseObject() != original || ModelBase(peer) != who || peer.GetRace() != species || original.GetSkin() != prior || who.GetSkin() != resolvedSkin || Utility.IsInMenuMode()
-        Return "target changed, try again"
-    EndIf
-    If nativePath
-        String op = "Hilda.apply"
-        If manual
-            op = "Hilda.manual"
-        EndIf
-        Int result = LiveSkin(peer, op)
-        If result != 1 && result != 2
-            Remember(refId)
-            Return BridgeError(result)
-        EndIf
-        If !Enabled || !SafeToRefresh(peer) || peer.GetFormID() != refId || !SkyrimTogetherUtils.IsRemotePlayer(peer) || peer.GetRace() != species || Utility.IsInMenuMode()
-            Return "target changed before refresh"
-        EndIf
-    Else
-        If prior != PeerSkin
-            original.SetSkin(PeerSkin)
-        EndIf
-        If !original || original.GetSkin() != PeerSkin
-            Remember(refId)
-            If original && original.GetFormID() == 0
-                Return "skin write failed on base 0"
-            EndIf
-            Return "skin write failed"
-        EndIf
-    EndIf
-    ; The skin pointer alone cannot prove the currently loaded meshes match.
-    ; Refresh once even for preassigned skins and after a deliberate retry.
-    If !peer || !peer.Is3DLoaded() || peer.IsOnMount() || peer.GetBaseObject() != original || ModelBase(peer) != who
-        Return "waiting for character model"
-    EndIf
-    If !manual && prior == PeerSkin && NailsPresent(peer)
-        Remember(refId)
-        Return "nail mesh present"
-    EndIf
-    Remember(refId)
-    ; peer.QueueNiNodeUpdate() omitted to preserve remote FaceGen tint on 0xFF actors
-    If !manual
-        Return "refresh requested"
-    EndIf
-    Utility.Wait(1.2)
-    If !peer || !peer.Is3DLoaded() || peer.GetBaseObject() != original || ModelBase(peer) != who
-        Return "target left view"
-    EndIf
-    If nativePath
-        Int verified = LiveSkin(peer, "Hilda.verify")
-        If verified != 2
-            Return BridgeError(verified)
-        EndIf
-        If !peer || !peer.Is3DLoaded() || peer.GetFormID() != refId
-            Return "target left view"
-        EndIf
-    ElseIf !original || original.GetSkin() != PeerSkin
-        Return "another change replaced the skin"
-    EndIf
-    If NailsPresent(peer)
-        Return "nail mesh detected"
-    EndIf
-    If peer.GetWornForm(8)
-        Return "skin set, hand slot occupied"
-    EndIf
-    Return "skin set, nail mesh unconfirmed"
 EndFunction
 
-; Some clients do not let the crosshair pick another player. Only use
-; a nearby fallback if exactly one confirmed Acalypha matches in range.
-Actor Function NearbyMatch()
-    Actor player = Game.GetPlayer()
-    If !player || GetReference() != player
-        Return None
-    EndIf
-    Cell area = player.GetParentCell()
-    If !area
-        Return None
-    EndIf
-    Int count = area.GetNumRefs(43)
-    If count > 48
-        Return None
-    EndIf
-    Actor found = None
-    While count > 0 && Enabled
-        count -= 1
-        Actor candidate = area.GetNthRef(count, 43) as Actor
-        If candidate && candidate != player && Temporary(candidate) && candidate.Is3DLoaded() && player.GetDistance(candidate) < 512.0
-            ActorBase original = candidate.GetBaseObject() as ActorBase
-            ActorBase who = ModelBase(candidate)
-            If PrivateBase(original, player) && PrivateBase(who, player) && Matches(candidate, who, original, False) && candidate && SkyrimTogetherUtils.IsRemotePlayer(candidate)
-                If found && candidate != found
-                    Return None
-                EndIf
-                found = candidate
-            EndIf
+Event OnCrosshairRefChange(ObjectReference ref)
+    If Enabled && ref && !Refreshing && !Utility.IsInMenuMode()
+        Actor target = ref as Actor
+        If target
+            Refreshing = True
+            ProcessPeer(target, False)
+            Refreshing = False
         EndIf
-    EndWhile
-    Return found
-EndFunction
-
-Function CheckPeer(Actor peer)
-    If !Enabled || !peer || Refreshing || !Temporary(peer)
-        Return
     EndIf
-    Refreshing = True
-    Inspect(peer, False)
-    Refreshing = False
-EndFunction
+EndEvent
 
 Event OnKeyDown(Int keyCode)
-    ; Shift + F8. No equipment changes, no console commands.
+    ; Shift + F8: manual force refresh on crosshair target or nearby remote player
     If keyCode != 66 || !Enabled || Utility.IsInMenuMode() || !(Input.IsKeyPressed(42) || Input.IsKeyPressed(54))
         Return
     EndIf
-    Float stamp = Utility.GetCurrentRealTime()
-    If stamp < NextManual
+    Float now = Utility.GetCurrentRealTime()
+    If now < NextManual || Refreshing
         Return
     EndIf
-    If Refreshing
-        Debug.Notification("Acalypha - still checking, try again")
-        Return
-    EndIf
-    NextManual = stamp + 3.0
+    NextManual = now + 2.0
     Refreshing = True
     Actor target = Game.GetCurrentCrosshairRef() as Actor
-    If !target || target == Game.GetPlayer() || !Temporary(target) || !SkyrimTogetherUtils.IsRemotePlayer(target)
-        Actor nearby = NearbyMatch()
-        If nearby
-            target = nearby
+    If !target || !IsTemporaryRemote(target)
+        Actor player = Game.GetPlayer()
+        Cell area = player.GetParentCell()
+        If area
+            Int n = area.GetNumRefs(43)
+            Int i = 0
+            While i < n && !target
+                Actor cand = area.GetNthRef(i, 43) as Actor
+                If cand && IsTemporaryRemote(cand) && DetectPeerState(cand) > 0
+                    target = cand
+                EndIf
+                i += 1
+            EndWhile
         EndIf
     EndIf
-    String label = ""
-    String details = ""
     If target
-        label = target.GetDisplayName() + " "
-        ActorBase original = target.GetBaseObject() as ActorBase
-        ActorBase active = ModelBase(target)
-        If original && active
-            label = label + "[" + original.GetSex() + "/" + active.GetSex() + "] "
-            details = " ref=" + target.GetFormID() + " base=" + original.GetFormID() + " active=" + active.GetFormID() + " named=" + NamedPeer(target)
-        EndIf
+        Int s = DetectPeerState(target)
+        ProcessPeer(target, True)
+        Debug.Notification("Witchy Sync - " + target.GetDisplayName() + ": " + StateLabel(s))
+    Else
+        Debug.Notification("Witchy Sync - nenhum jogador Acalypha encontrado")
     EndIf
-    String status = Inspect(target, True)
     Refreshing = False
-    Debug.Notification("Acalypha - " + label + status)
-    Debug.Trace("Acalypha 1.6.7 " + label + status + details, 0)
 EndEvent
 
-Event OnCrosshairRefChange(ObjectReference ref)
-    If Enabled && ref && !Utility.IsInMenuMode()
-        CheckPeer(ref as Actor)
-    EndIf
-EndEvent
-
-; Check at most ten character references per pass. No retained references
-; to transient players, no effects on NPCs, no inventory or network writes.
 Event OnUpdate()
     If !Enabled
         Return
     EndIf
     Actor player = Game.GetPlayer()
-    Float delay = 3.0
-    If player && GetReference() == player && player.Is3DLoaded() && !Utility.IsInMenuMode()
-        CheckPeer(Game.GetCurrentCrosshairRef() as Actor)
-        ; Cover nearby exterior actors across a cell edge as well.
-        Actor nearby = Game.FindRandomActor(player.GetPositionX(), player.GetPositionY(), player.GetPositionZ(), 1000.0)
-        If nearby
-            CheckPeer(nearby)
+    If player && player.Is3DLoaded() && !Utility.IsInMenuMode() && !Refreshing
+        Refreshing = True
+        Actor xhair = Game.GetCurrentCrosshairRef() as Actor
+        If xhair
+            ProcessPeer(xhair, False)
         EndIf
         Cell area = player.GetParentCell()
         If area
@@ -492,25 +396,22 @@ Event OnUpdate()
             If Cursor >= total
                 Cursor = 0
             EndIf
-            Int left = 10
-            While Cursor < total && left > 0 && Enabled
-                Actor candidate = area.GetNthRef(Cursor, 43) as Actor
+            Int budget = 10
+            While Cursor < total && budget > 0
+                Actor cand = area.GetNthRef(Cursor, 43) as Actor
                 Cursor += 1
-                left -= 1
-                If candidate
-                    CheckPeer(candidate)
+                budget -= 1
+                If cand
+                    ProcessPeer(cand, False)
                 EndIf
             EndWhile
-            If Cursor < total
-                delay = 1.5
-            Else
+            If Cursor >= total
                 Cursor = 0
             EndIf
         EndIf
+        Refreshing = False
     EndIf
     If Enabled
-        RegisterForSingleUpdate(delay)
+        RegisterForSingleUpdate(1.0)
     EndIf
 EndEvent
-
-

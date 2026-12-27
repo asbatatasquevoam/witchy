@@ -2,7 +2,7 @@
 <fomod>
   <Name>Witchy - Acalypha All in One</Name>
   <Author>asbatatasquevoam</Author>
-  <Version>0.7.4-local</Version>
+  <Version>0.8.0</Version>
   <Website>https://github.com/asbatatasquevoam/witchy/tree/main/witchy</Website>
-  <Description>Pacote completo de Witchy v0.7.4-local. Inclui as cores de pele e os pelos pretos da atualização 1.0.1. Na opção Human, a cicatriz nas costas aparece ao aprender Aspect of the Witch. A transformação mantém o cabelo escolhido e equipa o traje de bruxa com botas. Ao voltar à forma normal, vampiros recuperam os olhos vermelhos de Pocky's Quirk Eyes e equipam o traje Royal. As três versões do traje Royal ficam sem chifres. A forma de bruxa mantém os olhos azuis rúnicos. As três magias aprendidas aparecem apenas na forma de bruxa. O instalador mantém as opções de multijogador e de consumo de gemas de alma. Instale Hunger separadamente. Desative o pacote de cores 1.0.1 e as versões anteriores de Witchy. Mantenha AcalyphaWitchQuest.esp depois dos outros três ESPs da Acalypha.</Description>
+  <Description>Pacote único Witchy v0.8.0 (All-in-One). Corrige os 5 bugs locais (Royal outfit sem malha de pele nas costas, tom de pele unificado cabeça/pescoço/corpo/mãos/pés, chifres exclusivos da transformação Aspect of the Witch, troca de roupa instantânea sem ficar nua e bloqueio de vazamento da textura facial de bruxa) e os 4 bugs de sincronia no Skyrim Together Reborn 1.8.4 via estados/beacons nativos + RaceMenu NiOverride (sem precisar mais da AcalyphaPeer168.dll — fim do erro 000011C7 do Smart App Control). Substitui o efeito de choque por uma névoa sombria editável (Docs/TransformFog). Instale Hunger separadamente. Mantenha AcalyphaWitchQuest.esp depois dos outros três ESPs da Acalypha.</Description>
 </fomod>

@@ -1,4 +1,16 @@
-# Acalypha · Folder guide
+# Acalypha · Folder guide (Witchy v0.8.0)
+
+This folder is the source for one Mod Organizer 2 installer (**Witchy v0.8.0**). To rebuild the ZIP, select the eight top-level folders together (`docs`, `fomod`, `human_appearance`, `items`, `multiplayer`, `questline`, `spells`, `witch_appearance`). The `Hunger` mod is distributed separately (`hungry/`).
+
+## Highlights in `v0.8.0`
+
+- **Royal outfit back fix:** `WWTorso_0/1.nif` no longer embed `BodyFemaleBigCompleteBody`; clothing uses Slot `52` so the player's real Slot `32` skin shows cleanly (smooth pre-ritual, scarred post-ritual human, dark witch mark in Witch Form).
+- **Unified skin tone:** `ApplyNativeSkinTone()` matches body/hands/feet (`NiOverride` `Key=7`) to the head/neck tint RGB with zero `PO3_SKSEFunctions.SetSkinColor()`.
+- **Horns exclusive to transformation:** `KNMP_WearHornsAA` and Slot `51` removed from all 4 outfits and moved to `AcaQ_WitchHorns_ARMO` (`0x06000890`).
+- **Seamless outfit swaps:** Vampire equips `Royal outfit` and non-vampire human restores prior equipped armor *before* unequipping Witch gear.
+- **Editable dark fog (`docs/TransformFog/`):** replaces the shock effect during transformations; tweak `fog_config.json` and run `python apply_fog_config.py`, or change `AcaQ_TransformFogDuration` live in console.
+- **Zero-DLL Skyrim Together Reborn `1.8.4` sync:** `AcalyphaPeerAppearance` rewritten in pure Papyrus + `NiOverride` reading natively synced `AcaQ_Sync*` armor/beacons (`0x06000890`–`0x0600089A`) — no `AcalyphaPeer168.dll` needed (eliminating Windows 11 Smart App Control `000011C7`).
+
 
 This folder is the source for one Mod Organizer 2 installer (**Witchy v0.7.4-local**). To rebuild the ZIP, select the eight top-level folders together. The ZIP should open directly to those folders, including `fomod/`. Install through MO2 and use only one copy of the mod at a time.
 

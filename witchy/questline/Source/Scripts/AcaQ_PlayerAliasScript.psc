@@ -34,6 +34,7 @@ Event OnInit()
         MainQuest.EnforceNormalFormLoadCheck(p)
         MainQuest.AcqSyncSpells(p)
         MainQuest.AcqSyncOutfits(p)
+        MainQuest.AcqSyncMultiplayerBodyAndHorns(p)
     endif
 EndEvent
 
@@ -44,6 +45,7 @@ Event OnPlayerLoadGame()
         MainQuest.EnforceNormalFormLoadCheck(p)
         MainQuest.AcqSyncSpells(p)
         MainQuest.AcqSyncOutfits(p)
+        MainQuest.AcqSyncMultiplayerBodyAndHorns(p)
     endif
 EndEvent
 
@@ -53,6 +55,10 @@ Event OnUpdate()
         MainQuest.AcqSyncSpells(p)
         MainQuest.PollPlayerState(p)
         MainQuest.AcqSyncOutfits(p)
+        MainQuest.AcqSyncMultiplayerBodyAndHorns(p)
+        if p.GetActorBase() != None
+            MainQuest.EnsureCleanHumanHeadTexture(p, p.GetActorBase())
+        endif
     endif
 EndEvent
 
@@ -105,13 +111,37 @@ Event OnObjectEquipped(Form akBaseObject, ObjectReference akReference)
         return
     endif
 
+    if MainQuest != None && !MainQuest.IsSyncArmor(akBaseObject)
+        ; Prevent Royal outfit (Slot 52) from overlapping normal Slot 32 armor
+        Armor royal = MainQuest.RewardRoyalOutfit
+        Armor royalCL = Game.GetFormFromFile(0x001109, "AcalyphaItems.esp") as Armor
+        Armor royalPL = Game.GetFormFromFile(0x00110A, "AcalyphaItems.esp") as Armor
+        if akBaseObject == royal || akBaseObject == royalCL || akBaseObject == royalPL
+            Form w32 = p.GetWornForm(0x04)
+            if w32 != None && !MainQuest.IsSyncArmor(w32)
+                p.UnequipItem(w32, false, true)
+            endif
+        elseif (akBaseObject as Armor) != None
+            int mask = (akBaseObject as Armor).GetSlotMask()
+            if Math.LogicalAnd(mask, 0x04) != 0
+                if royal != None && p.IsEquipped(royal)
+                    p.UnequipItem(royal, false, true)
+                endif
+                if royalCL != None && p.IsEquipped(royalCL)
+                    p.UnequipItem(royalCL, false, true)
+                endif
+                if royalPL != None && p.IsEquipped(royalPL)
+                    p.UnequipItem(royalPL, false, true)
+                endif
+            endif
+        endif
+        MainQuest.AcqSyncMultiplayerBodyAndHorns(p)
+    endif
+
     if AcaQ_IsWitchForm.GetValue() >= 1.0
         return
     endif
 
-    if MainQuest != None && akBaseObject == MainQuest.RewardRoyalOutfit
-        MainQuest.AcqRoyalBack(p)
-    endif
     if WitchArmorsList != None && MainQuest != None && MainQuest.AcqRejectArmor(p, akBaseObject, WitchArmorsList)
         p.UnequipItem(akBaseObject, false, true)
         MainQuest.AcqExplainRestriction(akBaseObject)
@@ -128,6 +158,22 @@ Event OnObjectEquipped(Form akBaseObject, ObjectReference akReference)
             endif
         endif
         Debug.Notification("The dark art refuses your mortal form. Invoke Aspect of the Witch first.")
+    endif
+EndEvent
+
+Event OnObjectUnequipped(Form akBaseObject, ObjectReference akReference)
+    if akBaseObject == None || MainQuest == None
+        return
+    endif
+    if (akBaseObject as Armor) == None || MainQuest.IsSyncArmor(akBaseObject)
+        return
+    endif
+    int mask = (akBaseObject as Armor).GetSlotMask()
+    if Math.LogicalAnd(mask, 0x0000008C) != 0
+        Actor p = GetActorReference()
+        if p != None
+            MainQuest.AcqSyncMultiplayerBodyAndHorns(p)
+        endif
     endif
 EndEvent
 

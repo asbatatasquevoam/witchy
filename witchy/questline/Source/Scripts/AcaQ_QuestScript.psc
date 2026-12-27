@@ -97,6 +97,12 @@ bool acqEyeFollowup = false
 bool acqRoyalGranted = false
 bool acqWitchPairGranted = false
 
+Armor SavedNormalBodyArmor
+Armor SavedNormalHandsArmor
+Armor SavedNormalFeetArmor
+Armor SavedNormalHeadArmor
+bool bSavedNormalArmor = false
+
 ; ---------------------------------------------------------------------------
 ; Form hydration & safe fallbacks (ensures existing saves always work)
 ; ---------------------------------------------------------------------------
@@ -358,6 +364,231 @@ Function ApplyNativeSkinTone(Actor akPlayer, int aiARGB)
     if Game.GetNumTintMasks() > 0 && Game.GetNthTintMaskType(0) == 6
         Game.SetNthTintMaskColor(0, aiARGB)
     endif
+    ; Match body/hands/feet ShaderTintColor (NiOverride Key=7) to the exact same RGB as head/neck!
+    int rgb = Math.LogicalAnd(aiARGB, 0x00FFFFFF)
+    bool isFemale = true
+    ActorBase kb = akPlayer.GetActorBase()
+    if kb != None
+        isFemale = (kb.GetSex() == 1)
+    endif
+    NiOverride.AddSkinOverrideInt(akPlayer, isFemale, false, 0x04, 7, -1, rgb, false)
+    NiOverride.AddSkinOverrideInt(akPlayer, isFemale, false, 0x08, 7, -1, rgb, false)
+    NiOverride.AddSkinOverrideInt(akPlayer, isFemale, false, 0x80, 7, -1, rgb, false)
+    NiOverride.AddSkinOverrideInt(akPlayer, isFemale, true, 0x08, 7, -1, rgb, false)
+    NiOverride.AddNodeOverrideInt(akPlayer, isFemale, "Body", 7, -1, rgb, false)
+    NiOverride.ApplyNodeOverrides(akPlayer)
+EndFunction
+
+Function EnsureCleanHumanHeadTexture(Actor akPlayer, ActorBase akBase)
+    if akPlayer == None || akBase == None
+        return
+    endif
+    if AcaQ_IsWitchForm == None || AcaQ_IsWitchForm.GetValue() >= 1.0 || IsBeastOrNonNPCRace(akPlayer)
+        return
+    endif
+    HeadPart humanHead = Game.GetFormFromFile(0x0008B0, "AcalyphaAppearance.esp") as HeadPart
+    TextureSet humanTex = Game.GetFormFromFile(0x0008B7, "AcalyphaAppearance.esp") as TextureSet
+    if humanHead == None || humanTex == None
+        return
+    endif
+    bool hasHumanHead = false
+    int n = akBase.GetNumHeadParts()
+    int i = 0
+    while i < n
+        HeadPart hp = akBase.GetNthHeadPart(i)
+        if hp == humanHead
+            hasHumanHead = true
+        endif
+        i += 1
+    endwhile
+    if !hasHumanHead
+        return
+    endif
+    if OrigHeadTex == None || OrigHeadTex == WitchHeadTex
+        OrigHeadTex = humanTex
+    endif
+    if akBase.GetFaceTextureSet() == None || akBase.GetFaceTextureSet() == WitchHeadTex
+        akBase.SetFaceTextureSet(humanTex)
+    endif
+    if akPlayer.Is3DLoaded()
+        bool isFemale = (akBase.GetSex() == 1)
+        NetImmerse.SetNodeTextureSet(akPlayer, "FemaleHead", humanTex, false)
+        NetImmerse.SetNodeTextureSet(akPlayer, "AcaPl_HeadHuman_HP", humanTex, false)
+        NiOverride.AddNodeOverrideTextureSet(akPlayer, isFemale, "FemaleHead", 6, -1, humanTex, false)
+        NiOverride.AddNodeOverrideTextureSet(akPlayer, isFemale, "AcaPl_HeadHuman_HP", 6, -1, humanTex, false)
+        NiOverride.ApplyNodeOverrides(akPlayer)
+    endif
+EndFunction
+
+Function PlayTransformFog(Actor akPlayer, bool abDramatic = false)
+    if akPlayer == None
+        return
+    endif
+    GlobalVariable fogDur = Game.GetFormFromFile(0x000882, "AcalyphaWitchQuest.esp") as GlobalVariable
+    float dur = 1.9
+    if fogDur != None && fogDur.GetValue() > 0.3
+        dur = fogDur.GetValue()
+    endif
+    if abDramatic
+        dur += 0.7
+    endif
+    if BurstExplosion != None
+        akPlayer.PlaceAtMe(BurstExplosion, 1, false, false)
+    endif
+    if VortexShader != None
+        VortexShader.Play(akPlayer, dur)
+    endif
+    ; Wait so the dark fog fully engulfs the character before swapping textures/outfits!
+    Utility.Wait(0.35)
+EndFunction
+
+bool Function IsSyncArmor(Form akItem)
+    if akItem == None
+        return false
+    endif
+    int id = Math.LogicalAnd(akItem.GetFormID(), 0x00FFFFFF)
+    return (id >= 0x000890 && id <= 0x00089A)
+EndFunction
+
+Function AcqEnsureSyncItem(Actor p, Armor item, bool shouldWear)
+    if p == None || item == None
+        return
+    endif
+    if shouldWear
+        if p.GetItemCount(item) < 1
+            p.AddItem(item, 1, true)
+        endif
+        if !p.IsEquipped(item)
+            p.EquipItem(item, true, true)
+        endif
+    else
+        if p.IsEquipped(item)
+            p.UnequipItem(item, false, true)
+        endif
+    endif
+EndFunction
+
+Function AcqSyncMultiplayerBodyAndHorns(Actor akPlayer)
+    if akPlayer == None || AcaQ_IsWitchForm == None
+        return
+    endif
+    Armor horns = Game.GetFormFromFile(0x000890, "AcalyphaWitchQuest.esp") as Armor
+    Armor torsoPlain = Game.GetFormFromFile(0x000891, "AcalyphaWitchQuest.esp") as Armor
+    Armor torsoHuman = Game.GetFormFromFile(0x000892, "AcalyphaWitchQuest.esp") as Armor
+    Armor torsoWitch = Game.GetFormFromFile(0x000893, "AcalyphaWitchQuest.esp") as Armor
+    Armor handsHuman = Game.GetFormFromFile(0x000894, "AcalyphaWitchQuest.esp") as Armor
+    Armor handsWitch = Game.GetFormFromFile(0x000895, "AcalyphaWitchQuest.esp") as Armor
+    Armor feetShared = Game.GetFormFromFile(0x000896, "AcalyphaWitchQuest.esp") as Armor
+    Armor beaconHuman = Game.GetFormFromFile(0x000897, "AcalyphaWitchQuest.esp") as Armor
+    Armor beaconVamp = Game.GetFormFromFile(0x000899, "AcalyphaWitchQuest.esp") as Armor
+    Armor beaconWitch = Game.GetFormFromFile(0x00089A, "AcalyphaWitchQuest.esp") as Armor
+
+    if IsBeastOrNonNPCRace(akPlayer)
+        AcqEnsureSyncItem(akPlayer, horns, false)
+        AcqEnsureSyncItem(akPlayer, beaconHuman, false)
+        AcqEnsureSyncItem(akPlayer, beaconVamp, false)
+        AcqEnsureSyncItem(akPlayer, beaconWitch, false)
+        AcqEnsureSyncItem(akPlayer, torsoPlain, false)
+        AcqEnsureSyncItem(akPlayer, torsoHuman, false)
+        AcqEnsureSyncItem(akPlayer, torsoWitch, false)
+        AcqEnsureSyncItem(akPlayer, handsHuman, false)
+        AcqEnsureSyncItem(akPlayer, handsWitch, false)
+        AcqEnsureSyncItem(akPlayer, feetShared, false)
+        return
+    endif
+
+    bool isWitch = (AcaQ_IsWitchForm.GetValue() >= 1.0)
+    bool isVamp = IsPlayerVampire(akPlayer)
+    bool hasRitual = (AspectToggleSpell != None && akPlayer.HasSpell(AspectToggleSpell))
+
+    ; Horns belong exclusively to Witch Form
+    AcqEnsureSyncItem(akPlayer, horns, isWitch)
+
+    ; Invisible state beacons (Slot 61) synced natively by Skyrim Together Reborn
+    AcqEnsureSyncItem(akPlayer, beaconWitch, isWitch)
+    AcqEnsureSyncItem(akPlayer, beaconVamp, !isWitch && isVamp)
+    AcqEnsureSyncItem(akPlayer, beaconHuman, !isWitch && !isVamp)
+
+    ; Body/Hands/Feet sync pieces (only occupy slots that are empty or already hold a sync piece)
+    Form worn32 = akPlayer.GetWornForm(0x04)
+    bool slot32Free = (worn32 == None || IsSyncArmor(worn32))
+    if isWitch
+        AcqEnsureSyncItem(akPlayer, torsoPlain, false)
+        AcqEnsureSyncItem(akPlayer, torsoHuman, false)
+        if slot32Free
+            AcqEnsureSyncItem(akPlayer, torsoWitch, true)
+        endif
+    else
+        AcqEnsureSyncItem(akPlayer, torsoWitch, false)
+        if hasRitual
+            AcqEnsureSyncItem(akPlayer, torsoPlain, false)
+            if slot32Free
+                AcqEnsureSyncItem(akPlayer, torsoHuman, true)
+            endif
+        else
+            AcqEnsureSyncItem(akPlayer, torsoHuman, false)
+            if slot32Free
+                AcqEnsureSyncItem(akPlayer, torsoPlain, true)
+            endif
+        endif
+    endif
+
+    Form worn33 = akPlayer.GetWornForm(0x08)
+    bool slot33Free = (worn33 == None || IsSyncArmor(worn33))
+    if isWitch
+        AcqEnsureSyncItem(akPlayer, handsHuman, false)
+        if slot33Free
+            AcqEnsureSyncItem(akPlayer, handsWitch, true)
+        endif
+    else
+        AcqEnsureSyncItem(akPlayer, handsWitch, false)
+        if slot33Free
+            AcqEnsureSyncItem(akPlayer, handsHuman, true)
+        endif
+    endif
+
+    Form worn37 = akPlayer.GetWornForm(0x80)
+    bool slot37Free = (worn37 == None || IsSyncArmor(worn37))
+    if slot37Free
+        AcqEnsureSyncItem(akPlayer, feetShared, true)
+    endif
+EndFunction
+
+Function SaveNormalOutfitBeforeWitch(Actor akPlayer)
+    if akPlayer == None
+        return
+    endif
+    Armor royal = RewardRoyalOutfit
+    Armor royalCL = Game.GetFormFromFile(0x001109, "AcalyphaItems.esp") as Armor
+    Armor royalPL = Game.GetFormFromFile(0x00110A, "AcalyphaItems.esp") as Armor
+
+    SavedNormalBodyArmor = None
+    SavedNormalHandsArmor = None
+    SavedNormalFeetArmor = None
+    SavedNormalHeadArmor = None
+
+    Form w52 = akPlayer.GetWornForm(0x00400000)
+    if w52 != None && !IsSyncArmor(w52) && (w52 == royal || w52 == royalCL || w52 == royalPL)
+        SavedNormalBodyArmor = w52 as Armor
+    else
+        Form w32 = akPlayer.GetWornForm(0x04)
+        if w32 != None && !IsSyncArmor(w32) && (WitchArmorsList == None || !WitchArmorsList.HasForm(w32))
+            SavedNormalBodyArmor = w32 as Armor
+        endif
+    endif
+    Form w33 = akPlayer.GetWornForm(0x08)
+    if w33 != None && !IsSyncArmor(w33) && (WitchArmorsList == None || !WitchArmorsList.HasForm(w33))
+        SavedNormalHandsArmor = w33 as Armor
+    endif
+    Form w37 = akPlayer.GetWornForm(0x80)
+    if w37 != None && !IsSyncArmor(w37) && (WitchArmorsList == None || !WitchArmorsList.HasForm(w37))
+        SavedNormalFeetArmor = w37 as Armor
+    endif
+    Form w30 = akPlayer.GetWornForm(0x01)
+    if w30 != None && !IsSyncArmor(w30) && (WitchArmorsList == None || !WitchArmorsList.HasForm(w30))
+        SavedNormalHeadArmor = w30 as Armor
+    endif
+    bSavedNormalArmor = true
 EndFunction
 
 bool Function IsDawnguardVampireHead(HeadPart akHead)
@@ -471,25 +702,8 @@ EndFunction
 ; A pre-ritual vampire can already wear Royal. Its bodice has its own
 ; skin material. Change only its normal on this player after the mesh loads.
 Function AcqRoyalBack(Actor p)
-    if p == None || RewardRoyalOutfit == None || !p.IsEquipped(RewardRoyalOutfit) || !IsPlayerVampire(p)
-        return
-    endif
-    if AspectToggleSpell == None || p.HasSpell(AspectToggleSpell)
-        return
-    endif
-    Utility.Wait(0.25)
-    if AcaQ_IsWitchForm.GetValue() >= 1.0 || !p.IsEquipped(RewardRoyalOutfit) || IsBeastOrNonNPCRace(p)
-        return
-    endif
-    ActorBase baseNPC = p.GetActorBase()
-    Armor plain = Game.GetFormFromFile(0x0008BA, "AcalyphaAppearance.esp") as Armor
-    if baseNPC != None && plain != None && baseNPC.GetSkin() == plain
-        TextureSet sourceTex = Game.GetFormFromFile(0x001001, "AcalyphaItems.esp") as TextureSet
-        TextureSet targetTex = Game.GetFormFromFile(0x0008B8, "AcalyphaAppearance.esp") as TextureSet
-        if sourceTex != None && targetTex != None
-            PO3_SKSEFunctions.ReplaceArmorTextureSet(p, RewardRoyalOutfit, sourceTex, targetTex, 1)
-        endif
-    endif
+    ; Obsolete in v0.8.0: Royal outfit now uses Slot 52 with its embedded skin mesh detached,
+    ; so the player's real Slot 32 body renders automatically with zero back-mark bleed!
 EndFunction
 
 Function EnsureHumanSkinIfHumanPreset(Actor akPlayer)
@@ -523,6 +737,9 @@ Function EnsureHumanSkinIfHumanPreset(Actor akPlayer)
         endif
     endif
     AcqSyncHumanBack(akPlayer)
+    if AcaQ_IsWitchForm.GetValue() < 1.0 && !IsBeastOrNonNPCRace(akPlayer) && akPlayer.GetActorBase() != None
+        EnsureCleanHumanHeadTexture(akPlayer, akPlayer.GetActorBase())
+    endif
 EndFunction
 
 Function ReplaceVanillaVampireEyes(Actor akPlayer, HeadPart akNewEyes)
@@ -1099,6 +1316,9 @@ Function PollPlayerState(Actor akPlayer)
     endif
 
     AcqSyncHumanBack(akPlayer)
+    if AcaQ_IsWitchForm.GetValue() < 1.0 && !IsBeastOrNonNPCRace(akPlayer) && akPlayer.GetActorBase() != None
+        EnsureCleanHumanHeadTexture(akPlayer, akPlayer.GetActorBase())
+    endif
 
     if acqEyeFollowup && akPlayer.Is3DLoaded()
         acqEyeFollowup = false
@@ -1472,22 +1692,13 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
 
     if !IsBeastOrNonNPCRace(akPlayer)
         SaveOriginalAppearance(akPlayer, false)
+        SaveNormalOutfitBeforeWitch(akPlayer)
     endif
 
-    if BurstExplosion != None
-        akPlayer.PlaceAtMe(BurstExplosion, 1, false, false)
-    endif
-    if VortexShader != None
-        if abDramatic
-            VortexShader.Play(akPlayer, 2.2)
-        else
-            VortexShader.Play(akPlayer, 1.2)
-        endif
-    endif
+    PlayTransformFog(akPlayer, abDramatic)
 
     if abDramatic
         Game.ShakeCamera(akPlayer, 0.45, 1.5)
-        Utility.Wait(0.5)
     endif
 
     bool bIsVamp = IsPlayerVampire(akPlayer)
@@ -1611,13 +1822,15 @@ Function ApplyWitchForm(Actor akPlayer, bool abDramatic = false)
     LastObservedRace = akPlayer.GetRace()
     bInitObservedRace = true
     bWasVampire = bIsVamp
-    if AcaQ_IsWitchForm.GetValue() < 1.0
-        acqDressPending = 1
-    endif
+    acqDressPending = 0
     AcaQ_IsWitchForm.SetValue(1.0)
     AcqSyncSpells(akPlayer)
     bBusy = false
     AcqSyncOutfits(akPlayer)
+    if RewardWitchOutfit != None && akPlayer.GetItemCount(RewardWitchOutfit) > 0 && !akPlayer.IsEquipped(RewardWitchOutfit)
+        akPlayer.EquipItem(RewardWitchOutfit, false, true)
+    endif
+    AcqSyncMultiplayerBodyAndHorns(akPlayer)
     AcqAfterEyeRebuild(akPlayer, true)
 EndFunction
 
@@ -1629,17 +1842,43 @@ Function ApplyNormalForm(Actor akPlayer)
     acqEyeFollowup = false
     EnsureForms()
 
-    UnequipAllWitchGear(akPlayer)
-    Utility.Wait(0.15)
+    ; Play dark fog FIRST so it fully hides texture/outfit swaps (zero naked frames!)
+    PlayTransformFog(akPlayer, false)
 
-    if BurstExplosion != None
-        akPlayer.PlaceAtMe(BurstExplosion, 1, false, false)
+    bool bIsVamp = IsPlayerVampire(akPlayer)
+
+    ; Equip destination outfit BEFORE unequipping Witch gear so the player is NEVER naked
+    if bIsVamp
+        if RewardRoyalOutfit != None
+            AcqGiveRoyal(akPlayer)
+            if akPlayer.GetItemCount(RewardRoyalOutfit) > 0 && !akPlayer.IsEquipped(RewardRoyalOutfit)
+                akPlayer.EquipItem(RewardRoyalOutfit, false, true)
+            endif
+        endif
+    elseif bSavedNormalArmor
+        if SavedNormalBodyArmor != None && akPlayer.GetItemCount(SavedNormalBodyArmor) > 0
+            akPlayer.EquipItem(SavedNormalBodyArmor, false, true)
+        endif
+        if SavedNormalHandsArmor != None && akPlayer.GetItemCount(SavedNormalHandsArmor) > 0
+            akPlayer.EquipItem(SavedNormalHandsArmor, false, true)
+        endif
+        if SavedNormalFeetArmor != None && akPlayer.GetItemCount(SavedNormalFeetArmor) > 0
+            akPlayer.EquipItem(SavedNormalFeetArmor, false, true)
+        endif
+        if SavedNormalHeadArmor != None && akPlayer.GetItemCount(SavedNormalHeadArmor) > 0
+            akPlayer.EquipItem(SavedNormalHeadArmor, false, true)
+        endif
+    endif
+
+    UnequipAllWitchGear(akPlayer)
+    Armor horns = Game.GetFormFromFile(0x000890, "AcalyphaWitchQuest.esp") as Armor
+    if horns != None && akPlayer.IsEquipped(horns)
+        akPlayer.UnequipItem(horns, false, true)
     endif
 
     ; Strip PO3_SKINTINT before race revert so kFaceGenRGBTint is never stuck on Normal Form
     PO3_SKSEFunctions.ResetActor3D(akPlayer, "PO3_SKINTINT")
 
-    bool bIsVamp = IsPlayerVampire(akPlayer)
     Race baseMortal = OrigMortalRace
     if baseMortal == None
         baseMortal = GetMortalRaceFor(OrigRace)
@@ -1807,15 +2046,17 @@ Function ApplyNormalForm(Actor akPlayer)
     LastObservedRace = akPlayer.GetRace()
     bInitObservedRace = true
     bWasVampire = bIsVamp
-    if AcaQ_IsWitchForm.GetValue() >= 1.0
-        acqDressPending = 2
-    endif
+    acqDressPending = 0
     AcaQ_IsWitchForm.SetValue(0.0)
     EnsureHumanSkinIfHumanPreset(akPlayer)
+    if akPlayer.GetActorBase() != None
+        EnsureCleanHumanHeadTexture(akPlayer, akPlayer.GetActorBase())
+    endif
     AcqSyncSpells(akPlayer)
     Debug.Notification("Your mortal form returns. The Covenant's relics fall dormant.")
     bBusy = false
     AcqSyncOutfits(akPlayer)
+    AcqSyncMultiplayerBodyAndHorns(akPlayer)
     AcqAfterEyeRebuild(akPlayer, false)
 EndFunction
 
@@ -1851,6 +2092,9 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
 
         if AcaQ_IsWitchForm.GetValue() < 1.0
             EnsureHumanSkinIfHumanPreset(akPlayer)
+            if akPlayer.GetActorBase() != None
+                EnsureCleanHumanHeadTexture(akPlayer, akPlayer.GetActorBase())
+            endif
             if !bSavedOriginal
                 SaveOriginalAppearance(akPlayer, false)
             else
@@ -1858,6 +2102,13 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
             endif
             if IsPlayerVampire(akPlayer)
                 ApplyVampireNormalAppearance(akPlayer)
+            else
+                int humanTone = -2896451
+                if bSavedSkinTint0 && OrigSkinTint0 != 0
+                    humanTone = OrigSkinTint0
+                endif
+                ApplyNativeSkinTone(akPlayer, humanTone)
+                Game.UpdateTintMaskColors()
             endif
             UnequipAllWitchGear(akPlayer)
         else
@@ -1882,6 +2133,7 @@ Function EnforceNormalFormLoadCheck(Actor akPlayer)
         endif
     endif
 
+    AcqSyncMultiplayerBodyAndHorns(akPlayer)
     LastObservedRace = akPlayer.GetRace()
     bInitObservedRace = true
 
@@ -2097,12 +2349,7 @@ Function TriggerAct2Reliquary(Actor akPlayer)
         return
     endif
 
-    if BurstExplosion != None
-        akPlayer.PlaceAtMe(BurstExplosion, 1, false, false)
-    endif
-    if VortexShader != None
-        VortexShader.Play(akPlayer, 1.5)
-    endif
+    PlayTransformFog(akPlayer, false)
     Game.ShakeCamera(akPlayer, 0.35, 1.0)
 
     AcaQ_UnlockTier.SetValue(2.0)
@@ -2144,12 +2391,7 @@ Function TriggerAct3Altar(Actor akPlayer)
         return
     endif
 
-    if BurstExplosion != None
-        akPlayer.PlaceAtMe(BurstExplosion, 1, false, false)
-    endif
-    if VortexShader != None
-        VortexShader.Play(akPlayer, 2.5)
-    endif
+    PlayTransformFog(akPlayer, true)
     Game.ShakeCamera(akPlayer, 0.5, 1.8)
 
     AcaQ_UnlockTier.SetValue(3.0)
