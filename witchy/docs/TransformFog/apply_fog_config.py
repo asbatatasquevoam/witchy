@@ -6,6 +6,8 @@ Registros atualizados:
   - EXPL 0x06000881 (AcaQ_TransformFogBurst)
   - GLOB 0x06000882 (AcaQ_TransformFogDuration)
 
+Offsets verificados contra CommonLibSSE-NG (RE::TESEffectShader::EffectShaderData).
+
 Uso:
   python apply_fog_config.py
 """
@@ -50,40 +52,56 @@ def pack_subs(subs: list[tuple[bytes, bytes]]) -> bytes:
 
 
 def apply_cfg_to_efsh_data(data: bytearray, cfg: dict) -> bytes:
-    """Atualiza os campos oficiais SSE do subrecord DATA (400 B) de EFSH."""
-    assert len(data) >= 340, f"Unexpected EFSH DATA size: {len(data)}"
+    """Atualiza os campos oficiais SSE do subrecord DATA (400 B) de EFSH.
+
+    Os blend modes D3D (0x004..0x00C e 0x05C..0x06C) e flags (0x180) do
+    registro clonado (DA02ArmorShadow) são preservados intactos.
+    """
+    assert len(data) == 400, f"Unexpected EFSH DATA size: {len(data)}"
     p = cfg["particles"]
 
-    # Fill / Membrane (offsets padrão SSE EFSH DATA)
-    struct.pack_into("<I", data, 0x0C, 3)  # fillTexBlendOp = D3DBLEND_SRCALPHA
-    data[0x10:0x14] = pack_rgba(cfg["membrane_color_rgb"], 0)
-    struct.pack_into("<f", data, 0x14, float(cfg["membrane_fade_in"]))
-    struct.pack_into("<f", data, 0x18, float(cfg["membrane_full_alpha_time"]))
-    struct.pack_into("<f", data, 0x1C, float(cfg["membrane_fade_out"]))
-    struct.pack_into("<f", data, 0x20, float(cfg["membrane_alpha"]))
+    # Fill / Membrane
+    data[0x010:0x014] = pack_rgba(cfg["membrane_color_rgb"], 0)
+    struct.pack_into("<f", data, 0x014, float(cfg["membrane_fade_in"]))
+    struct.pack_into("<f", data, 0x018, float(cfg["membrane_full_alpha_time"]))
+    struct.pack_into("<f", data, 0x01C, float(cfg["membrane_fade_out"]))
+    struct.pack_into("<f", data, 0x020, float(cfg["membrane_alpha"]))
+    struct.pack_into("<f", data, 0x054, float(cfg["membrane_alpha"]))
 
     # Edge Effect
-    data[0x34:0x38] = pack_rgba(cfg["edge_color_rgb"], 0)
-    struct.pack_into("<f", data, 0x38, float(cfg["edge_fade_in"]))
-    struct.pack_into("<f", data, 0x3C, float(cfg["edge_full_alpha_time"]))
-    struct.pack_into("<f", data, 0x40, float(cfg["edge_fade_out"]))
-    struct.pack_into("<f", data, 0x44, float(cfg["edge_alpha_ratio"]))
-    struct.pack_into("<f", data, 0x48, float(cfg["edge_falloff"]))
+    struct.pack_into("<f", data, 0x034, float(cfg["edge_falloff"]))
+    data[0x038:0x03C] = pack_rgba(cfg["edge_color_rgb"], 0)
+    struct.pack_into("<f", data, 0x03C, float(cfg["edge_fade_in"]))
+    struct.pack_into("<f", data, 0x040, float(cfg["edge_full_alpha_time"]))
+    struct.pack_into("<f", data, 0x044, float(cfg["edge_fade_out"]))
+    struct.pack_into("<f", data, 0x048, float(cfg["edge_alpha_ratio"]))
+    struct.pack_into("<f", data, 0x058, float(cfg["edge_alpha_ratio"]))
 
-    # Particles
-    struct.pack_into("<f", data, 0x6C, float(p["birth_rate"]))
-    struct.pack_into("<f", data, 0x70, float(p["ramp_up_time"]))
-    struct.pack_into("<f", data, 0x74, float(p["ramp_down_time"]))
-    struct.pack_into("<f", data, 0x78, float(p["lifespan"]))
-    struct.pack_into("<f", data, 0x7C, float(p["lifespan_variance"]))
-    struct.pack_into("<f", data, 0x80, float(p["speed_normal"]))
-    struct.pack_into("<f", data, 0x84, float(p["speed_variance"]))
-    struct.pack_into("<f", data, 0x88, float(p["accel_normal"]))
-    struct.pack_into("<f", data, 0x8C, float(p["scale_start"]))
-    struct.pack_into("<f", data, 0x90, float(p["scale_end"]))
-    data[0xA4:0xA8] = pack_rgba(p["color_1_rgb"], p["color_1_alpha"])
-    data[0xA8:0xAC] = pack_rgba(p["color_2_rgb"], p["color_2_alpha"])
-    data[0xAC:0xB0] = pack_rgba(p["color_3_rgb"], p["color_3_alpha"])
+    # Particles (preserva D3D blend modes em 0x060..0x06F)
+    struct.pack_into("<f", data, 0x070, float(p["ramp_up_time"]))
+    struct.pack_into("<f", data, 0x074, float(cfg["membrane_full_alpha_time"]))
+    struct.pack_into("<f", data, 0x078, float(p["ramp_down_time"]))
+    struct.pack_into("<f", data, 0x07C, float(p["birth_rate"]))
+    struct.pack_into("<f", data, 0x080, float(p["birth_rate"]))
+    struct.pack_into("<f", data, 0x084, float(p["lifespan"]))
+    struct.pack_into("<f", data, 0x088, float(p["lifespan_variance"]))
+    struct.pack_into("<f", data, 0x08C, float(p["speed_normal"]))
+    struct.pack_into("<f", data, 0x090, float(p["accel_normal"]))
+    struct.pack_into("<f", data, 0x0A8, float(p.get("rise_accel_z", 45.0)))
+    struct.pack_into("<f", data, 0x0AC, float(p["scale_start"]))
+    struct.pack_into("<f", data, 0x0B0, float(p["scale_end"]))
+    struct.pack_into("<f", data, 0x0B4, 0.0)
+    struct.pack_into("<f", data, 0x0B8, 1.0)
+    data[0x0BC:0x0C0] = pack_rgba(p["color_1_rgb"], 0)
+    data[0x0C0:0x0C4] = pack_rgba(p["color_2_rgb"], 0)
+    data[0x0C4:0x0C8] = pack_rgba(p["color_3_rgb"], 0)
+    struct.pack_into("<f", data, 0x0C8, max(0.0, min(1.0, float(p["color_1_alpha"]) / 255.0)))
+    struct.pack_into("<f", data, 0x0CC, max(0.0, min(1.0, float(p["color_2_alpha"]) / 255.0)))
+    struct.pack_into("<f", data, 0x0D0, max(0.0, min(1.0, float(p["color_3_alpha"]) / 255.0)))
+    struct.pack_into("<f", data, 0x0D4, 0.0)
+    struct.pack_into("<f", data, 0x0D8, 0.5)
+    struct.pack_into("<f", data, 0x0DC, 1.0)
+    struct.pack_into("<f", data, 0x0E0, float(p["speed_variance"]))
     return bytes(data)
 
 

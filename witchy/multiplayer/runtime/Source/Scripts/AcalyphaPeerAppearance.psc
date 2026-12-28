@@ -156,7 +156,7 @@ EndFunction
 
 Function ApplyHairColorBlack(Actor peer, Bool isFemale)
     ; Apply jet black (#000000) to all known Acalypha hair shapes
-    String[] knownHair = new String[18]
+    String[] knownHair = new String[23]
     knownHair[0] = "AcaPl_Hair1_HP"
     knownHair[1] = "AcaPl_Hair2_HP"
     knownHair[2] = "AcaPl_Hair3_HP"
@@ -175,8 +175,13 @@ Function ApplyHairColorBlack(Actor peer, Bool isFemale)
     knownHair[15] = "AcalyphaDrape1"
     knownHair[16] = "AcalyphaDrape2"
     knownHair[17] = "AcalyphaDrape3"
+    knownHair[18] = "Hairline11"
+    knownHair[19] = "groupname"
+    knownHair[20] = "group_0"
+    knownHair[21] = "newsea sims2 hair j05"
+    knownHair[22] = "hairspotlight"
     Int h = 0
-    While h < 18
+    While h < 23
         String sn = knownHair[h]
         If NetImmerse.HasNode(peer, sn, False)
             NiOverride.AddNodeOverrideInt(peer, isFemale, sn, 7, -1, 0x000000, False)
@@ -184,12 +189,12 @@ Function ApplyHairColorBlack(Actor peer, Bool isFemale)
         h += 1
     EndWhile
 
-    ; Also dynamically paint any active Hair HeadPart (type=3) and its ExtraParts (KS Hairdos / Vanilla / custom)
+    ; Also dynamically paint any active Hair HeadPart (type=3) and its ExtraParts (guard FormID == 0 proxy ActorBase)
     ActorBase kb = peer.GetLeveledActorBase()
     If !kb
         kb = peer.GetBaseObject() as ActorBase
     EndIf
-    If kb
+    If kb && kb.GetFormID() != 0
         Int count = kb.GetNumHeadParts()
         Int i = 0
         While i < count
@@ -226,11 +231,8 @@ Function ApplyPeerVisualState(Actor peer, Int stateVal)
     If !peer || !peer.Is3DLoaded() || stateVal <= 0
         Return
     EndIf
-    Bool isFemale = True
-    ActorBase kb = peer.GetActorBase()
-    If kb
-        isFemale = (kb.GetSex() == 1)
-    EndIf
+    ; STR remote proxies have FormID == 0 ActorBase (no native Papyrus handle): never call kb.GetSex()!
+    Bool isFemale = !NetImmerse.HasNode(peer, "MaleHead", False)
 
     TextureSet headTex = HumanHeadTex
     TextureSet eyeTex = HumanEyeTex
@@ -253,21 +255,25 @@ Function ApplyPeerVisualState(Actor peer, Int stateVal)
     EndIf
 
     ; 1. Head texture (eliminates witch mark leak in human/vampire & missing mark/lipstick in witch)
-    String[] headNodes = new String[4]
+    String[] headNodes = new String[6]
     headNodes[0] = "FemaleHead"
     headNodes[1] = "AcaPl_Head_HP"
     headNodes[2] = "AcaPl_HeadHuman_HP"
-    headNodes[3] = "MaleHead"
+    headNodes[3] = "FemaleHeadNord"
+    headNodes[4] = "FemaleHeadNordVampire"
+    headNodes[5] = "MaleHead"
     ApplyTextureToNodes(peer, isFemale, headNodes, headTex)
 
     ; 2. Eye texture + emissive glow (Witch blue glowing vs Vampire red vs Human blue)
-    String[] eyeNodes = new String[6]
+    String[] eyeNodes = new String[8]
     eyeNodes[0] = "DawnEyesFemaleV2"
     eyeNodes[1] = "EyesFemale"
-    eyeNodes[2] = "AcaPl_EyesBlue_HP"
-    eyeNodes[3] = "AcaPl_EyesWhite_HP"
-    eyeNodes[4] = "AcaPl_EyesHuman_HP"
-    eyeNodes[5] = "AcaQ_VampireEyesRedF_HP"
+    eyeNodes[2] = "FemaleEyesHuman"
+    eyeNodes[3] = "FemaleEyesHumanVampire"
+    eyeNodes[4] = "AcaPl_EyesBlue_HP"
+    eyeNodes[5] = "AcaPl_EyesWhite_HP"
+    eyeNodes[6] = "AcaPl_EyesHuman_HP"
+    eyeNodes[7] = "AcaQ_VampireEyesRedF_HP"
     ApplyTextureToNodes(peer, isFemale, eyeNodes, eyeTex)
     Int ei = 0
     While ei < eyeNodes.Length
@@ -288,9 +294,24 @@ Function ApplyPeerVisualState(Actor peer, Int stateVal)
         EndIf
         hi += 1
     EndWhile
-    If NetImmerse.HasNode(peer, "Body", False)
-        NiOverride.AddNodeOverrideInt(peer, isFemale, "Body", 7, -1, skinRGB, False)
-    EndIf
+    String[] bodyNodes = new String[9]
+    bodyNodes[0] = "Body"
+    bodyNodes[1] = "Litheria V4_0"
+    bodyNodes[2] = "Litheria V4_1"
+    bodyNodes[3] = "for ALL_0 V8-g WITCH"
+    bodyNodes[4] = "for ALL_1 V8-g WITCH"
+    bodyNodes[5] = "phygitfeet_0"
+    bodyNodes[6] = "phygitfeet_1"
+    bodyNodes[7] = "FemaleHands"
+    bodyNodes[8] = "FemaleFeet"
+    Int bi = 0
+    While bi < bodyNodes.Length
+        String bn = bodyNodes[bi]
+        If NetImmerse.HasNode(peer, bn, False)
+            NiOverride.AddNodeOverrideInt(peer, isFemale, bn, 7, -1, skinRGB, False)
+        EndIf
+        bi += 1
+    EndWhile
     NiOverride.AddSkinOverrideInt(peer, isFemale, False, 0x04, 7, -1, skinRGB, False) ; Body
     NiOverride.AddSkinOverrideInt(peer, isFemale, False, 0x08, 7, -1, skinRGB, False) ; Hands
     NiOverride.AddSkinOverrideInt(peer, isFemale, False, 0x80, 7, -1, skinRGB, False) ; Feet
@@ -300,6 +321,7 @@ Function ApplyPeerVisualState(Actor peer, Int stateVal)
 
     ; Commit all overrides cleanly WITHOUT calling QueueNiNodeUpdate() (zero Dark Face!)
     NiOverride.ApplyNodeOverrides(peer)
+    NiOverride.ApplySkinOverrides(peer)
 EndFunction
 
 String Function StateLabel(Int s)
@@ -317,17 +339,29 @@ Function ProcessPeer(Actor peer, Bool force)
     If !Enabled || !peer || !peer.Is3DLoaded() || !IsTemporaryRemote(peer)
         Return
     EndIf
-    Int stateVal = DetectPeerState(peer)
-    If stateVal <= 0
-        Return
-    EndIf
     Int refId = peer.GetFormID()
     Float now = Utility.GetCurrentRealTime()
     Int slot = FindPeerSlot(refId)
+    Int stateVal = DetectPeerState(peer)
+    If stateVal <= 0
+        If slot >= 0 && PeerStates[slot] > 0
+            NiOverride.RemoveAllReferenceNodeOverrides(peer)
+            NiOverride.RemoveAllReferenceSkinOverrides(peer)
+            NiOverride.ApplyOverrides(peer)
+            RecordPeerState(refId, 0, now)
+            Debug.Trace("[WitchySync] Cleared overrides on peer=" + refId)
+        EndIf
+        Return
+    EndIf
     ; Re-apply on state change, first sight, manual refresh, or periodic 6s safety refresh
     If force || slot < 0 || PeerStates[slot] != stateVal || (now - PeerApplyTime[slot]) >= 6.0
+        Bool isTransition = (force || slot < 0 || PeerStates[slot] != stateVal)
         ApplyPeerVisualState(peer, stateVal)
         RecordPeerState(refId, stateVal, now)
+        If isTransition
+            Bool isFemale = !NetImmerse.HasNode(peer, "MaleHead", False)
+            Debug.Trace("[WitchySync] Applied state=" + StateLabel(stateVal) + " isFemale=" + isFemale + " to peer=" + refId)
+        EndIf
     EndIf
 EndFunction
 
