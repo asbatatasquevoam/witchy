@@ -254,7 +254,9 @@ Function ApplyPeerVisualState(Actor peer, Int stateVal)
         eyeEmissiveCol = 0x000000
     EndIf
 
-    ; 1. Head texture (eliminates witch mark leak in human/vampire & missing mark/lipstick in witch)
+    ; 1. Head texture — use ONLY NetImmerse.SetNodeTextureSet on kFaceGen head nodes!
+    ; NEVER call NiOverride.AddNodeOverrideTextureSet or AddNodeOverrideInt(Key=7) on head nodes:
+    ; skee64.dll's NIOVTaskSetShaderProperty crashes in BSLightingShaderMaterialFacegenTint on SSE 1.7.104!
     String[] headNodes = new String[6]
     headNodes[0] = "FemaleHead"
     headNodes[1] = "AcaPl_Head_HP"
@@ -262,7 +264,16 @@ Function ApplyPeerVisualState(Actor peer, Int stateVal)
     headNodes[3] = "FemaleHeadNord"
     headNodes[4] = "FemaleHeadNordVampire"
     headNodes[5] = "MaleHead"
-    ApplyTextureToNodes(peer, isFemale, headNodes, headTex)
+    If headTex
+        Int hiTex = 0
+        While hiTex < headNodes.Length
+            String htn = headNodes[hiTex]
+            If htn != "" && NetImmerse.HasNode(peer, htn, False)
+                NetImmerse.SetNodeTextureSet(peer, htn, headTex, False)
+            EndIf
+            hiTex += 1
+        EndWhile
+    EndIf
 
     ; 2. Eye texture + emissive glow (Witch blue glowing vs Vampire red vs Human blue)
     String[] eyeNodes = new String[8]
@@ -285,15 +296,7 @@ Function ApplyPeerVisualState(Actor peer, Int stateVal)
         ei += 1
     EndWhile
 
-    ; 3. Unified skin tint across Head + Body + Hands + Feet (eliminates neck seam & witch desync!)
-    Int hi = 0
-    While hi < headNodes.Length
-        String hn = headNodes[hi]
-        If NetImmerse.HasNode(peer, hn, False)
-            NiOverride.AddNodeOverrideInt(peer, isFemale, hn, 7, -1, skinRGB, False)
-        EndIf
-        hi += 1
-    EndWhile
+    ; 3. Unified skin tint on kSkinTint body/hands/feet ONLY (never on kFaceGen head nodes!)
     String[] bodyNodes = new String[9]
     bodyNodes[0] = "Body"
     bodyNodes[1] = "Litheria V4_0"
